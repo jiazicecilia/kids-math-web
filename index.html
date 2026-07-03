@@ -6,20 +6,22 @@
   <title>佐佐的40以内加减法</title>
   <style>
     :root {
-      --ink: #233142;
-      --muted: #667085;
-      --paper: #fffaf0;
-      --panel: #ffffff;
-      --sky: #d9f3ff;
-      --mint: #b8efd5;
-      --sun: #ffd166;
-      --coral: #ff7a66;
-      --blue: #3777c8;
-      --green: #2f9e6d;
-      --purple: #8b5cf6;
-      --pink: #ff8cc6;
-      --line: rgba(35, 49, 66, 0.12);
-      --shadow: 0 18px 45px rgba(40, 61, 91, 0.14);
+      --ink: #243244;
+      --muted: #66766f;
+      --paper: #fff8e8;
+      --panel: rgba(255, 254, 248, 0.92);
+      --sky: #cdeeff;
+      --mint: #aee8c3;
+      --sun: #ffd463;
+      --coral: #ff7f68;
+      --blue: #3f8bdc;
+      --green: #2fa873;
+      --purple: #8b6be8;
+      --pink: #ff91bd;
+      --leaf: #6fc37b;
+      --wood: #9a6b39;
+      --line: rgba(71, 95, 75, 0.16);
+      --shadow: 0 18px 45px rgba(54, 82, 65, 0.16);
     }
 
     * {
@@ -33,10 +35,13 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
         "Microsoft YaHei", sans-serif;
       background:
-        radial-gradient(circle at 8% 8%, rgba(255, 209, 102, 0.5), transparent 24rem),
-        radial-gradient(circle at 92% 18%, rgba(255, 140, 198, 0.38), transparent 18rem),
-        radial-gradient(circle at 42% 95%, rgba(139, 92, 246, 0.18), transparent 20rem),
+        linear-gradient(180deg, rgba(255, 248, 232, 0.54), rgba(255, 248, 232, 0.88) 48%, rgba(236, 250, 229, 0.9)),
+        url("assets/animal-park-bg.png"),
         linear-gradient(145deg, var(--sky), var(--paper) 48%, #e9f8ef);
+      background-attachment: fixed;
+      background-position: center top;
+      background-repeat: no-repeat;
+      background-size: cover;
     }
 
     button,
@@ -51,9 +56,9 @@
 
     .app {
       position: relative;
-      width: min(1120px, calc(100% - 32px));
+      width: min(1180px, calc(100% - 32px));
       margin: 0 auto;
-      padding: 28px 0;
+      padding: 24px 0 32px;
       z-index: 1;
     }
 
@@ -68,14 +73,14 @@
       position: absolute;
       display: grid;
       place-items: center;
-      width: 58px;
-      height: 58px;
+      width: 66px;
+      height: 66px;
       border-radius: 18px;
-      color: rgba(35, 49, 66, 0.62);
-      background: rgba(255, 255, 255, 0.55);
-      border: 1px solid rgba(255, 255, 255, 0.9);
-      box-shadow: 0 12px 32px rgba(40, 61, 91, 0.08);
-      font-size: 1.8rem;
+      color: rgba(67, 80, 52, 0.68);
+      background: rgba(255, 252, 236, 0.72);
+      border: 2px solid rgba(255, 255, 255, 0.72);
+      box-shadow: 0 14px 34px rgba(54, 82, 65, 0.12);
+      font-size: 2rem;
       font-weight: 900;
       animation: floaty 7s ease-in-out infinite;
     }
@@ -105,8 +110,8 @@
       right: 1.5vw;
       bottom: 3vh;
       width: min(230px, 28vw);
-      opacity: 0.22;
-      filter: drop-shadow(0 18px 24px rgba(40, 61, 91, 0.14));
+      opacity: 0.32;
+      filter: drop-shadow(0 18px 24px rgba(54, 82, 65, 0.16));
       animation: floaty 8s ease-in-out infinite;
     }
 
@@ -114,13 +119,13 @@
       position: absolute;
       display: grid;
       place-items: center;
-      width: 54px;
-      height: 54px;
+      width: 62px;
+      height: 62px;
       border-radius: 16px;
-      background: rgba(255, 255, 255, 0.58);
-      border: 1px solid rgba(255, 255, 255, 0.9);
-      box-shadow: 0 12px 28px rgba(40, 61, 91, 0.08);
-      font-size: 2rem;
+      background: rgba(255, 254, 248, 0.76);
+      border: 2px solid rgba(255, 255, 255, 0.78);
+      box-shadow: 0 14px 30px rgba(54, 82, 65, 0.12);
+      font-size: 2.2rem;
       animation: floaty 6.5s ease-in-out infinite;
     }
 
@@ -141,6 +146,18 @@
       animation-delay: -4s;
     }
 
+    .animal-sticker.cat {
+      left: 14vw;
+      top: 12vh;
+      animation-delay: -3s;
+    }
+
+    .animal-sticker.fox {
+      right: 16vw;
+      bottom: 10vh;
+      animation-delay: -5s;
+    }
+
     @keyframes floaty {
       0%,
       100% {
@@ -153,17 +170,33 @@
     }
 
     .hero {
+      position: relative;
       display: grid;
       grid-template-columns: minmax(0, 1.2fr) minmax(240px, 0.8fr);
       align-items: center;
       gap: 26px;
-      min-height: 210px;
-      padding: 26px clamp(18px, 3vw, 36px);
-      border: 2px solid rgba(255, 255, 255, 0.75);
+      min-height: 250px;
+      padding: 30px clamp(18px, 3vw, 42px);
+      border: 2px solid rgba(255, 255, 255, 0.86);
       border-radius: 8px;
-      background: rgba(255, 255, 255, 0.72);
+      background:
+        linear-gradient(90deg, rgba(255, 251, 235, 0.94), rgba(255, 251, 235, 0.58) 58%, rgba(255, 255, 255, 0.18)),
+        url("assets/animal-park-bg.png");
+      background-position: center;
+      background-size: cover;
       box-shadow: var(--shadow);
       overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      left: -4%;
+      right: -4%;
+      bottom: -38px;
+      height: 88px;
+      border-radius: 50%;
+      background: rgba(111, 195, 123, 0.32);
     }
 
     .hero-badges {
@@ -174,15 +207,17 @@
     }
 
     .hero-badges span {
-      padding: 8px 12px;
+      padding: 9px 13px;
       border-radius: 999px;
-      color: #28445f;
-      background: rgba(255, 255, 255, 0.74);
-      border: 1px solid rgba(35, 49, 66, 0.1);
+      color: #31533a;
+      background: rgba(255, 255, 255, 0.82);
+      border: 2px solid rgba(255, 255, 255, 0.88);
+      box-shadow: inset 0 -3px 0 rgba(111, 195, 123, 0.16);
       font-weight: 900;
     }
 
     .hero h1 {
+      position: relative;
       margin: 0;
       font-size: clamp(2.2rem, 5vw, 4.5rem);
       line-height: 1.03;
@@ -192,42 +227,74 @@
     .hero p {
       max-width: 38rem;
       margin: 14px 0 0;
-      color: #3f5368;
+      color: #405345;
       font-size: clamp(1rem, 2vw, 1.2rem);
       line-height: 1.7;
+      font-weight: 800;
     }
 
     .mascot-wrap {
-      display: flex;
-      justify-content: center;
+      position: relative;
+      display: grid;
+      place-items: center;
       min-width: 0;
     }
 
-    .mascot {
-      width: min(270px, 70vw);
-      aspect-ratio: 1;
-      object-fit: contain;
-      filter: drop-shadow(0 18px 22px rgba(35, 49, 66, 0.16));
+    .hero-illustration {
+      position: relative;
+      width: min(340px, 78vw);
+      min-height: 210px;
+      border-radius: 8px;
+      background:
+        linear-gradient(90deg, rgba(255, 251, 235, 0.44), rgba(255, 251, 235, 0.04) 36%, rgba(255, 251, 235, 0.02)),
+        url("assets/hero-animal-path.png");
+      background-position: center right;
+      background-size: cover;
+      overflow: hidden;
+      -webkit-mask-image: radial-gradient(ellipse at 62% 58%, #000 0 58%, rgba(0, 0, 0, 0.86) 70%, transparent 100%);
+      mask-image: radial-gradient(ellipse at 62% 58%, #000 0 58%, rgba(0, 0, 0, 0.86) 70%, transparent 100%);
+    }
+
+    .hero-illustration::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 248, 232, 0.12));
+      pointer-events: none;
     }
 
     .workspace {
       display: grid;
       grid-template-columns: minmax(0, 1fr) 310px;
       gap: 18px;
-      margin-top: 18px;
+      margin-top: 20px;
       align-items: start;
     }
 
     .practice,
     .side {
-      border: 1px solid var(--line);
+      border: 2px solid rgba(255, 255, 255, 0.72);
       border-radius: 8px;
-      background: rgba(255, 255, 255, 0.86);
-      box-shadow: 0 12px 32px rgba(40, 61, 91, 0.1);
+      background: var(--panel);
+      box-shadow: 0 16px 34px rgba(54, 82, 65, 0.14);
+      backdrop-filter: blur(8px);
     }
 
     .practice {
+      position: relative;
       padding: clamp(18px, 3vw, 28px);
+      overflow: hidden;
+    }
+
+    .practice::before {
+      content: "🐾";
+      position: absolute;
+      right: 18px;
+      top: 14px;
+      color: rgba(47, 168, 115, 0.18);
+      font-size: 5rem;
+      transform: rotate(12deg);
+      pointer-events: none;
     }
 
     .toolbar {
@@ -237,6 +304,8 @@
       align-items: center;
       justify-content: space-between;
       margin-bottom: 22px;
+      position: relative;
+      z-index: 1;
     }
 
     .control-group {
@@ -256,35 +325,37 @@
     }
 
     .control-label {
-      color: var(--muted);
-      font-size: 0.78rem;
+      color: #45644d;
+      font-size: 0.82rem;
       font-weight: 900;
     }
 
     .segmented {
       display: inline-grid;
       grid-auto-flow: column;
-      gap: 4px;
-      padding: 4px;
-      border: 1px solid var(--line);
+      gap: 6px;
+      padding: 6px;
+      border: 2px solid rgba(255, 255, 255, 0.86);
       border-radius: 8px;
-      background: #f8fbfd;
+      background: rgba(255, 255, 255, 0.68);
+      box-shadow: inset 0 -4px 0 rgba(111, 195, 123, 0.09);
     }
 
     .segmented button {
       min-width: 68px;
-      min-height: 38px;
+      min-height: 46px;
       padding: 0 12px;
       border-radius: 6px;
       color: var(--ink);
-      background: transparent;
-      font-weight: 700;
+      background: rgba(255, 252, 240, 0.7);
+      font-weight: 900;
+      box-shadow: inset 0 -3px 0 rgba(36, 50, 68, 0.06);
     }
 
     .segmented button.is-active {
       color: #fff;
       background: var(--blue);
-      box-shadow: 0 7px 16px rgba(55, 119, 200, 0.24);
+      box-shadow: 0 9px 16px rgba(63, 139, 220, 0.24), inset 0 -4px 0 rgba(36, 50, 68, 0.12);
     }
 
     .segmented button[data-difficulty].is-active {
@@ -301,25 +372,38 @@
       position: relative;
       display: grid;
       place-items: center;
-      min-height: 178px;
-      border: 2px dashed rgba(55, 119, 200, 0.28);
+      min-height: 220px;
+      border: 3px solid rgba(255, 255, 255, 0.86);
       border-radius: 8px;
       background:
-        radial-gradient(circle at 92% 16%, rgba(255, 209, 102, 0.32), transparent 8rem),
-        linear-gradient(90deg, rgba(184, 239, 213, 0.34), transparent 48%),
-        #fff;
+        linear-gradient(180deg, rgba(255, 252, 238, 0.82), rgba(255, 252, 238, 0.72) 58%, rgba(218, 244, 207, 0.84) 58%),
+        url("assets/animal-park-bg.png");
+      background-position: center 58%;
+      background-size: cover;
+      box-shadow: inset 0 -8px 0 rgba(111, 195, 123, 0.16);
       overflow: hidden;
     }
 
     .problem-panel::before {
+      content: "🐕  🐰  🐼";
+      position: absolute;
+      right: 16px;
+      bottom: 12px;
+      color: rgba(36, 50, 68, 0.74);
+      font-size: clamp(1.6rem, 5vw, 2.6rem);
+      letter-spacing: 0;
+      filter: drop-shadow(0 6px 8px rgba(54, 82, 65, 0.18));
+    }
+
+    .problem-panel::after {
       content: "";
       position: absolute;
-      left: -18px;
-      right: -18px;
-      bottom: -34px;
-      height: 62px;
-      border-radius: 50%;
-      background: rgba(55, 119, 200, 0.1);
+      left: 7%;
+      right: 7%;
+      bottom: 0;
+      height: 18px;
+      border-radius: 18px 18px 0 0;
+      background: rgba(47, 168, 115, 0.28);
     }
 
     .type-pill {
@@ -327,12 +411,14 @@
       left: 14px;
       top: 14px;
       z-index: 1;
-      padding: 6px 10px;
+      padding: 7px 12px;
       border-radius: 999px;
-      color: #426079;
-      background: rgba(255, 255, 255, 0.76);
+      color: #2f5e43;
+      background: rgba(255, 255, 255, 0.84);
+      border: 2px solid rgba(255, 255, 255, 0.8);
       font-size: 0.82rem;
       font-weight: 900;
+      box-shadow: 0 8px 16px rgba(54, 82, 65, 0.1);
     }
 
     .problem {
@@ -344,11 +430,12 @@
       justify-content: center;
       gap: clamp(10px, 2vw, 18px);
       width: 100%;
-      padding: 14px;
+      padding: 24px 16px 34px;
       font-size: clamp(3.4rem, 11vw, 7.5rem);
       font-weight: 900;
       line-height: 1;
       letter-spacing: 0;
+      text-shadow: 0 4px 0 rgba(255, 255, 255, 0.7);
     }
 
     .problem span {
@@ -394,9 +481,9 @@
       min-height: 58px;
       border-radius: 8px;
       color: #21405b;
-      background: rgba(255, 255, 255, 0.88);
-      border: 2px solid rgba(47, 158, 109, 0.24);
-      box-shadow: inset 0 -4px 0 rgba(47, 158, 109, 0.12);
+      background: rgba(255, 255, 255, 0.9);
+      border: 2px solid rgba(47, 168, 115, 0.34);
+      box-shadow: inset 0 -4px 0 rgba(47, 168, 115, 0.12), 0 8px 14px rgba(54, 82, 65, 0.08);
       font-size: clamp(1.55rem, 5vw, 2.5rem);
       font-weight: 900;
     }
@@ -425,9 +512,9 @@
       gap: 3px;
       padding: 8px 10px;
       border-radius: 8px;
-      background: rgba(255, 255, 255, 0.82);
+      background: rgba(255, 255, 255, 0.88);
       border: 2px solid rgba(255, 209, 102, 0.65);
-      box-shadow: inset 0 -4px 0 rgba(123, 79, 0, 0.08);
+      box-shadow: inset 0 -4px 0 rgba(123, 79, 0, 0.08), 0 8px 14px rgba(54, 82, 65, 0.08);
       font-size: clamp(1.35rem, 4.2vw, 2.2rem);
     }
 
@@ -445,8 +532,9 @@
       padding: 0 0.16em;
       border-radius: 8px;
       color: var(--blue);
-      background: rgba(255, 255, 255, 0.8);
-      border: 4px dashed rgba(55, 119, 200, 0.32);
+      background: rgba(255, 255, 255, 0.88);
+      border: 4px dashed rgba(63, 139, 220, 0.38);
+      box-shadow: inset 0 -4px 0 rgba(63, 139, 220, 0.08);
     }
 
     .answer-row {
@@ -459,16 +547,17 @@
 
     .answer-input {
       width: 100%;
-      height: 56px;
-      border: 2px solid rgba(35, 49, 66, 0.16);
+      height: 60px;
+      border: 3px solid rgba(111, 195, 123, 0.32);
       border-radius: 8px;
       color: var(--ink);
-      background: #fff;
+      background: rgba(255, 255, 255, 0.94);
       appearance: textfield;
       font-size: 1.9rem;
       font-weight: 900;
       text-align: center;
       outline: none;
+      box-shadow: inset 0 -4px 0 rgba(111, 195, 123, 0.1);
     }
 
     .answer-input::-webkit-outer-spin-button,
@@ -484,16 +573,16 @@
 
     .primary,
     .secondary {
-      min-height: 56px;
+      min-height: 60px;
       padding: 0 18px;
       border-radius: 8px;
       font-weight: 900;
+      box-shadow: inset 0 -5px 0 rgba(36, 50, 68, 0.1), 0 10px 18px rgba(54, 82, 65, 0.12);
     }
 
     .primary {
       color: #fff;
       background: var(--coral);
-      box-shadow: 0 10px 18px rgba(255, 122, 102, 0.25);
     }
 
     .secondary {
@@ -521,25 +610,27 @@
     .number-pad {
       display: grid;
       grid-template-columns: repeat(7, minmax(0, 1fr));
-      gap: 8px;
+      gap: 9px;
       margin-top: 14px;
     }
 
     .number-pad button {
       aspect-ratio: 1.25;
-      min-height: 42px;
-      border: 1px solid rgba(35, 49, 66, 0.1);
+      min-height: 46px;
+      border: 2px solid rgba(255, 255, 255, 0.86);
       border-radius: 8px;
       color: var(--ink);
-      background: #f8fbfd;
+      background: rgba(255, 255, 255, 0.78);
       font-size: 1.15rem;
       font-weight: 900;
+      box-shadow: inset 0 -4px 0 rgba(63, 139, 220, 0.1);
     }
 
     .number-pad button:hover,
     .number-pad button:focus-visible {
       background: var(--mint);
       outline: none;
+      transform: translateY(-1px);
     }
 
     .hint {
@@ -547,7 +638,9 @@
       margin-top: 18px;
       padding: 14px;
       border-radius: 8px;
-      background: #fff7df;
+      background: rgba(255, 247, 223, 0.92);
+      border: 2px solid rgba(255, 212, 99, 0.5);
+      box-shadow: inset 0 -4px 0 rgba(123, 79, 0, 0.06);
     }
 
     .hint.is-visible {
@@ -598,6 +691,9 @@
 
     .side {
       padding: 18px;
+      background:
+        linear-gradient(180deg, rgba(255, 254, 248, 0.94), rgba(240, 251, 230, 0.9)),
+        rgba(255, 255, 255, 0.82);
     }
 
     .task-box {
@@ -605,9 +701,12 @@
       padding: 16px;
       border-radius: 8px;
       background:
-        linear-gradient(145deg, rgba(255, 140, 198, 0.2), rgba(255, 255, 255, 0.74)),
-        #fff;
-      border: 1px solid var(--line);
+        linear-gradient(145deg, rgba(255, 145, 189, 0.22), rgba(255, 252, 240, 0.88)),
+        url("assets/animal-park-bg.png");
+      background-position: center 70%;
+      background-size: 170%;
+      border: 2px solid rgba(255, 255, 255, 0.86);
+      box-shadow: inset 0 -6px 0 rgba(255, 145, 189, 0.12);
     }
 
     .task-head {
@@ -617,6 +716,15 @@
       align-items: center;
       margin-bottom: 12px;
       font-weight: 900;
+      color: #31533a;
+    }
+
+    .task-head span:last-child {
+      padding: 5px 10px;
+      border-radius: 999px;
+      color: #fff;
+      background: var(--coral);
+      box-shadow: inset 0 -3px 0 rgba(36, 50, 68, 0.12);
     }
 
     .mission-card {
@@ -627,8 +735,9 @@
       margin-bottom: 12px;
       padding: 10px;
       border-radius: 8px;
-      background: rgba(255, 255, 255, 0.68);
-      border: 1px solid rgba(35, 49, 66, 0.1);
+      background: rgba(255, 255, 255, 0.82);
+      border: 2px solid rgba(255, 255, 255, 0.82);
+      box-shadow: 0 8px 16px rgba(54, 82, 65, 0.08);
     }
 
     .mission-icon {
@@ -665,11 +774,11 @@
     .task-goal input {
       min-width: 0;
       height: 40px;
-      border: 2px solid rgba(35, 49, 66, 0.14);
+      border: 2px solid rgba(111, 195, 123, 0.32);
       border-radius: 8px;
       padding: 0 10px;
       color: var(--ink);
-      background: #fff;
+      background: rgba(255, 255, 255, 0.92);
       font-weight: 900;
     }
 
@@ -680,6 +789,7 @@
       color: #fff;
       background: var(--purple);
       font-weight: 900;
+      box-shadow: inset 0 -4px 0 rgba(36, 50, 68, 0.12);
     }
 
     .progress {
@@ -712,7 +822,7 @@
       margin-top: 10px;
       padding: 9px 10px;
       border-radius: 8px;
-      background: rgba(184, 239, 213, 0.48);
+      background: rgba(174, 232, 195, 0.58);
       color: #25553f;
       font-weight: 900;
     }
@@ -736,9 +846,10 @@
       padding: 9px 6px;
       border-radius: 8px;
       text-align: center;
-      background: rgba(255, 255, 255, 0.7);
-      border: 1px solid rgba(35, 49, 66, 0.1);
+      background: rgba(255, 255, 255, 0.78);
+      border: 2px solid rgba(255, 255, 255, 0.8);
       font-weight: 900;
+      box-shadow: inset 0 -4px 0 rgba(63, 139, 220, 0.08);
     }
 
     .checkin-pill b {
@@ -766,7 +877,7 @@
       padding: 8px 4px;
       border-radius: 8px;
       color: #77869a;
-      background: rgba(255, 255, 255, 0.62);
+      background: rgba(255, 255, 255, 0.72);
       text-align: center;
       font-size: 0.82rem;
       font-weight: 900;
@@ -783,8 +894,12 @@
       padding: 14px;
       border-radius: 8px;
       background:
-        linear-gradient(180deg, rgba(234, 247, 255, 0.95) 0 58%, rgba(216, 242, 216, 0.95) 58% 100%);
-      border: 1px solid var(--line);
+        linear-gradient(180deg, rgba(234, 247, 255, 0.84) 0 58%, rgba(216, 242, 216, 0.92) 58% 100%),
+        url("assets/animal-park-bg.png");
+      background-position: center bottom;
+      background-size: 155%;
+      border: 2px solid rgba(255, 255, 255, 0.82);
+      box-shadow: inset 0 -6px 0 rgba(111, 195, 123, 0.12);
       overflow: hidden;
     }
 
@@ -810,7 +925,7 @@
       aspect-ratio: 1;
       border-radius: 8px;
       color: #a7b3c1;
-      background: rgba(255, 255, 255, 0.62);
+      background: rgba(255, 255, 255, 0.7);
       border: 1px dashed rgba(35, 49, 66, 0.16);
       font-size: 1.4rem;
       filter: grayscale(1);
@@ -818,8 +933,8 @@
 
     .sticker.is-unlocked {
       color: var(--ink);
-      background: #fff;
-      border-style: solid;
+      background: rgba(255, 255, 255, 0.96);
+      border: 2px solid rgba(255, 212, 99, 0.72);
       filter: none;
       box-shadow: inset 0 -3px 0 rgba(35, 49, 66, 0.08);
     }
@@ -831,8 +946,19 @@
       background:
         radial-gradient(circle at 18% 72%, rgba(47, 158, 109, 0.28), transparent 3.4rem),
         radial-gradient(circle at 82% 74%, rgba(255, 209, 102, 0.44), transparent 3.2rem),
-        linear-gradient(180deg, rgba(255, 255, 255, 0.54), rgba(255, 255, 255, 0.18));
+        linear-gradient(180deg, rgba(255, 255, 255, 0.62), rgba(255, 255, 255, 0.24));
       overflow: hidden;
+    }
+
+    .map-scene::before {
+      content: "";
+      position: absolute;
+      left: -18px;
+      right: -18px;
+      bottom: -18px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(47, 168, 115, 0.32);
     }
 
     .map-animal {
@@ -876,8 +1002,9 @@
       margin-top: 16px;
       padding: 14px;
       border-radius: 8px;
-      background: #f8fbfd;
-      border: 1px solid var(--line);
+      background: rgba(255, 252, 240, 0.9);
+      border: 2px solid rgba(255, 255, 255, 0.82);
+      box-shadow: inset 0 -5px 0 rgba(255, 212, 99, 0.12);
     }
 
     .calendar-head {
@@ -901,7 +1028,7 @@
       min-height: 31px;
       border-radius: 8px;
       color: #65758a;
-      background: #fff;
+      background: rgba(255, 255, 255, 0.86);
       font-size: 0.82rem;
       font-weight: 900;
     }
@@ -934,8 +1061,9 @@
       min-height: 88px;
       padding: 14px;
       border-radius: 8px;
-      background: #f8fbfd;
-      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.78);
+      border: 2px solid rgba(255, 255, 255, 0.82);
+      box-shadow: inset 0 -5px 0 rgba(63, 139, 220, 0.08);
     }
 
     .stat b {
@@ -956,7 +1084,8 @@
       margin-top: 16px;
       padding: 16px;
       border-radius: 8px;
-      background: linear-gradient(145deg, rgba(255, 209, 102, 0.36), rgba(184, 239, 213, 0.44));
+      background: linear-gradient(145deg, rgba(255, 209, 102, 0.45), rgba(174, 232, 195, 0.58));
+      border: 2px solid rgba(255, 255, 255, 0.76);
     }
 
     .badge-title {
@@ -975,7 +1104,7 @@
       place-items: center;
       aspect-ratio: 1;
       border-radius: 8px;
-      background: rgba(255, 255, 255, 0.68);
+      background: rgba(255, 255, 255, 0.78);
       color: #b0bdc9;
       font-size: 1.55rem;
       font-weight: 900;
@@ -1014,7 +1143,7 @@
       gap: 12px;
       padding: 10px 12px;
       border-radius: 8px;
-      background: #f8fbfd;
+      background: rgba(255, 255, 255, 0.76);
       color: var(--muted);
       font-weight: 800;
     }
@@ -1033,7 +1162,10 @@
       display: none;
       place-items: center;
       padding: 24px;
-      background: rgba(35, 49, 66, 0.28);
+      background:
+        linear-gradient(180deg, rgba(36, 50, 68, 0.12), rgba(36, 50, 68, 0.32)),
+        rgba(255, 248, 232, 0.58);
+      backdrop-filter: blur(6px);
       z-index: 10;
     }
 
@@ -1043,12 +1175,12 @@
 
     .reward-card {
       position: relative;
-      width: min(520px, 100%);
+      width: min(560px, 100%);
       padding: 28px;
       border-radius: 8px;
       text-align: center;
-      background: #fff;
-      border: 2px solid rgba(255, 255, 255, 0.9);
+      background: rgba(255, 254, 248, 0.96);
+      border: 3px solid rgba(255, 255, 255, 0.92);
       box-shadow: var(--shadow);
       animation: popIn 0.34s ease both;
       overflow: hidden;
@@ -1060,33 +1192,54 @@
       inset: 0;
       background:
         radial-gradient(circle at 20% 18%, rgba(255, 209, 102, 0.42), transparent 7rem),
-        radial-gradient(circle at 88% 28%, rgba(184, 239, 213, 0.58), transparent 8rem),
-        linear-gradient(180deg, #fff, #f6fbff);
+        radial-gradient(circle at 88% 28%, rgba(174, 232, 195, 0.58), transparent 8rem),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.8), rgba(246, 251, 255, 0.86));
       z-index: -1;
     }
 
     .reward-stage {
       position: relative;
-      height: 176px;
+      height: 220px;
       margin-bottom: 14px;
       border-radius: 8px;
       background:
-        radial-gradient(circle at 50% 18%, rgba(255, 255, 255, 0.86), transparent 6rem),
-        linear-gradient(180deg, #eaf7ff 0 62%, #d8f2d8 62% 100%);
+        linear-gradient(180deg, rgba(255, 255, 255, 0.28), rgba(255, 248, 232, 0.1) 54%, rgba(216, 242, 216, 0.5) 54%),
+        url("assets/animal-park-bg.png");
+      background-position: center 62%;
+      background-size: cover;
+      border: 2px solid rgba(255, 255, 255, 0.82);
+      box-shadow: inset 0 -8px 0 rgba(47, 168, 115, 0.14);
       overflow: hidden;
+    }
+
+    .reward-stage::after {
+      content: "";
+      position: absolute;
+      left: -10%;
+      right: -10%;
+      bottom: -30px;
+      height: 72px;
+      border-radius: 50%;
+      background: rgba(47, 168, 115, 0.34);
     }
 
     .reward[data-reward="ten"] .reward-stage {
       background:
         radial-gradient(circle at 50% 16%, rgba(255, 209, 102, 0.66), transparent 7rem),
-        linear-gradient(180deg, #fff1c7 0 62%, #d8f2d8 62% 100%);
+        linear-gradient(180deg, rgba(255, 241, 199, 0.4), rgba(216, 242, 216, 0.55)),
+        url("assets/animal-park-bg.png");
+      background-position: center 62%;
+      background-size: cover;
     }
 
     .reward[data-reward="combo"] .reward-stage {
       background:
         radial-gradient(circle at 28% 18%, rgba(255, 140, 198, 0.5), transparent 7rem),
         radial-gradient(circle at 74% 14%, rgba(139, 92, 246, 0.32), transparent 7rem),
-        linear-gradient(180deg, #edf2ff 0 62%, #e0f7e9 62% 100%);
+        linear-gradient(180deg, rgba(237, 242, 255, 0.42), rgba(224, 247, 233, 0.58)),
+        url("assets/animal-park-bg.png");
+      background-position: center 62%;
+      background-size: cover;
     }
 
     .reward-sun {
@@ -1099,20 +1252,22 @@
       border-radius: 50%;
       background: var(--sun);
       animation: spinStar 1.4s ease-in-out infinite;
+      box-shadow: 0 0 0 12px rgba(255, 212, 99, 0.18);
     }
 
     .reward-animal {
       position: absolute;
       display: grid;
       place-items: center;
-      width: 72px;
-      height: 72px;
+      width: 78px;
+      height: 78px;
       border-radius: 24px;
-      background: rgba(255, 255, 255, 0.76);
+      background: rgba(255, 255, 255, 0.82);
       border: 2px solid rgba(255, 255, 255, 0.9);
-      box-shadow: 0 14px 24px rgba(40, 61, 91, 0.12);
-      font-size: 2.75rem;
+      box-shadow: 0 14px 24px rgba(54, 82, 65, 0.16);
+      font-size: 3rem;
       animation: animalDance 4.2s ease-in-out both;
+      z-index: 1;
     }
 
     .reward-animal.dog {
@@ -1173,7 +1328,7 @@
 
     .reward-card h2 {
       margin: 0;
-      font-size: 2rem;
+      font-size: clamp(1.7rem, 5vw, 2.15rem);
     }
 
     .reward-card p {
@@ -1190,6 +1345,7 @@
       color: #fff;
       background: var(--green);
       font-weight: 900;
+      box-shadow: inset 0 -4px 0 rgba(36, 50, 68, 0.12);
     }
 
     .confetti {
@@ -1345,6 +1501,10 @@
       .toolbar {
         grid-template-columns: 1fr;
       }
+
+      .segmented {
+        width: 100%;
+      }
     }
 
     @media (max-width: 560px) {
@@ -1355,6 +1515,7 @@
 
       .hero {
         padding: 18px;
+        min-height: 0;
       }
 
       .toolbar,
@@ -1363,17 +1524,44 @@
         grid-template-columns: 1fr;
       }
 
-      .segmented {
+      .segmented,
+      .control-group:nth-child(3) .segmented {
         grid-auto-flow: row;
         grid-template-columns: repeat(2, 1fr);
       }
 
       .segmented button {
         min-width: 0;
+        min-height: 48px;
+        padding: 0 8px;
       }
 
       .number-pad {
         grid-template-columns: repeat(5, minmax(0, 1fr));
+      }
+
+      .problem-panel {
+        min-height: 190px;
+      }
+
+      .problem-panel::before {
+        right: 10px;
+        bottom: 10px;
+        font-size: 1.45rem;
+      }
+
+      .reward-stage {
+        height: 190px;
+      }
+
+      .animal-sticker {
+        opacity: 0.55;
+        transform: scale(0.82);
+      }
+
+      .animal-sticker.cat,
+      .animal-sticker.fox {
+        display: none;
       }
     }
   </style>
@@ -1386,6 +1574,8 @@
     <span class="animal-sticker dog">🐕</span>
     <span class="animal-sticker rabbit">🐰</span>
     <span class="animal-sticker panda">🐼</span>
+    <span class="animal-sticker cat">🐱</span>
+    <span class="animal-sticker fox">🦊</span>
     <img class="animal-cloud" src="assets/animal-friends.png" alt="">
   </div>
 
@@ -1393,15 +1583,15 @@
     <section class="hero" aria-labelledby="page-title">
       <div>
         <h1 id="page-title">佐佐的数学天地</h1>
-        <p>每天完成一点点动物任务，练20-40以内加减法、找规律、找神秘数和两步故事题。</p>
+        <p>今天和柴犬队长一起去动物乐园闯关，点亮星星小路。</p>
         <div class="hero-badges" aria-hidden="true">
-          <span>20-40以内</span>
-          <span>找规律</span>
-          <span>动物打卡</span>
+          <span>🐾 20-40以内</span>
+          <span>⭐ 星星奖励</span>
+          <span>🎒 动物小地图</span>
         </div>
       </div>
       <div class="mascot-wrap" aria-hidden="true">
-        <img class="mascot" src="assets/math-mascot.png" alt="">
+        <div class="hero-illustration"></div>
       </div>
     </section>
 
@@ -1411,30 +1601,30 @@
           <div class="control-group">
             <div class="control-label">难度</div>
             <div class="segmented" aria-label="选择难度">
-              <button type="button" class="is-active" data-difficulty="easy">启航</button>
-              <button type="button" data-difficulty="medium">巡航</button>
-              <button type="button" data-difficulty="hard">冲刺</button>
+              <button type="button" class="is-active" data-difficulty="easy">🐾 启航</button>
+              <button type="button" data-difficulty="medium">🌈 巡航</button>
+              <button type="button" data-difficulty="hard">🏅 冲刺</button>
             </div>
           </div>
           <div class="control-group">
             <div class="control-label">运算</div>
             <div class="segmented" aria-label="选择运算">
-              <button type="button" class="is-active" data-mode="mix">混合</button>
-              <button type="button" data-mode="add">加法</button>
-              <button type="button" data-mode="sub">减法</button>
+              <button type="button" class="is-active" data-mode="mix">🎲 混合</button>
+              <button type="button" data-mode="add">➕ 加法</button>
+              <button type="button" data-mode="sub">➖ 减法</button>
             </div>
           </div>
           <div class="control-group">
             <div class="control-label">题型</div>
             <div class="segmented" aria-label="选择题型">
-              <button type="button" class="is-active" data-kind="mix">随机</button>
-              <button type="button" data-kind="normal">算式</button>
-              <button type="button" data-kind="missing">找缺口</button>
-              <button type="button" data-kind="compare">比大小</button>
-              <button type="button" data-kind="story">故事</button>
-              <button type="button" data-kind="chain">两步题</button>
-              <button type="button" data-kind="pattern">规律</button>
-              <button type="button" data-kind="group">分组</button>
+              <button type="button" class="is-active" data-kind="mix">🎁 随机</button>
+              <button type="button" data-kind="normal">🧮 算式</button>
+              <button type="button" data-kind="missing">🔍 找缺口</button>
+              <button type="button" data-kind="compare">⚖️ 比大小</button>
+              <button type="button" data-kind="story">📖 故事</button>
+              <button type="button" data-kind="chain">🚂 两步题</button>
+              <button type="button" data-kind="pattern">🌈 规律</button>
+              <button type="button" data-kind="group">🍓 分组</button>
             </div>
           </div>
         </div>
@@ -1459,8 +1649,8 @@
             aria-label="答案"
             autocomplete="off"
           >
-          <button class="primary" type="button" id="checkButton">确认</button>
-          <button class="secondary" type="button" id="hintButton">提示</button>
+          <button class="primary" type="button" id="checkButton">✓ 确认</button>
+          <button class="secondary" type="button" id="hintButton">💡 提示</button>
         </div>
 
         <div class="feedback" id="feedback" aria-live="polite">准备好了吗？</div>
@@ -1476,7 +1666,7 @@
       <aside class="side" aria-label="练习记录">
         <div class="task-box">
           <div class="task-head">
-            <span>今日任务</span>
+            <span>🐕 今日任务</span>
             <span id="taskBadge">0/6</span>
           </div>
           <div class="mission-card">
@@ -1548,7 +1738,7 @@
         </div>
 
         <div class="badge-box">
-          <div class="badge-title">星星能量</div>
+          <div class="badge-title">⭐ 星星能量</div>
           <div class="stars" id="stars" aria-label="星星能量">
             <span class="star">1</span>
             <span class="star">2</span>
@@ -2173,7 +2363,7 @@
       els.feedback.textContent = "这一题是多少？";
       els.hintBox.classList.remove("is-visible");
       renderPad();
-      els.input.focus();
+      els.input.focus({ preventScroll: true });
     }
 
     function renderPad() {
@@ -2594,7 +2784,7 @@
         window.setTimeout(() => showReward(nextReward.type, nextReward.days, nextReward.sticker), 120);
         return;
       }
-      els.input.focus();
+      els.input.focus({ preventScroll: true });
     });
     els.saveTask.addEventListener("click", () => {
       const nextGoal = Math.max(5, Math.min(20, Number(els.taskGoalInput.value) || 6));
