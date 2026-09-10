@@ -2016,6 +2016,193 @@
       opacity: 0.72;
     }
 
+    .learning-sheet {
+      width: min(820px, 100%);
+    }
+
+    .learning-intro {
+      margin: -6px 0 18px;
+      color: var(--muted);
+      font-size: 0.88rem;
+      font-weight: 800;
+      line-height: 1.55;
+    }
+
+    .learning-metrics {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .learning-metric {
+      min-width: 0;
+      padding: 14px 10px;
+      border: 1px solid rgba(89, 142, 106, 0.2);
+      border-bottom: 4px solid #79bf8e;
+      border-radius: 6px;
+      background: rgba(235, 249, 237, 0.78);
+      text-align: center;
+    }
+
+    .learning-metric:nth-child(2) {
+      border-bottom-color: #ef927d;
+      background: rgba(255, 238, 231, 0.76);
+    }
+
+    .learning-metric:nth-child(3) {
+      border-bottom-color: #e6b94a;
+      background: rgba(255, 247, 216, 0.82);
+    }
+
+    .learning-metric:nth-child(4) {
+      border-bottom-color: #68a8d5;
+      background: rgba(231, 244, 252, 0.82);
+    }
+
+    .learning-metric b,
+    .learning-metric span {
+      display: block;
+    }
+
+    .learning-metric b {
+      color: #274f38;
+      font-size: 1.45rem;
+      line-height: 1.1;
+    }
+
+    .learning-metric span {
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: 0.76rem;
+      font-weight: 800;
+    }
+
+    .learning-section {
+      padding: 16px 0;
+      border-top: 1px solid rgba(91, 125, 100, 0.17);
+    }
+
+    .learning-section h3 {
+      margin: 0 0 10px;
+      color: #31533a;
+      font-size: 1rem;
+    }
+
+    .learning-skill-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
+    }
+
+    .learning-skill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-width: 0;
+      padding: 10px 12px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.72);
+      box-shadow: inset 0 0 0 1px rgba(91, 125, 100, 0.14);
+      font-size: 0.84rem;
+      font-weight: 900;
+    }
+
+    .learning-skill small {
+      flex: 0 0 auto;
+      color: var(--muted);
+      font-size: 0.7rem;
+    }
+
+    .learning-empty {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+
+    .learning-observations {
+      display: grid;
+      gap: 8px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .learning-observations li {
+      position: relative;
+      padding: 11px 12px 11px 38px;
+      border-radius: 6px;
+      background: rgba(255, 245, 210, 0.64);
+      color: #4c5f4f;
+      font-size: 0.84rem;
+      font-weight: 800;
+      line-height: 1.5;
+    }
+
+    .learning-observations li::before {
+      content: "🐕";
+      position: absolute;
+      left: 11px;
+      top: 10px;
+    }
+
+    .learning-debug {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 2px dashed rgba(75, 112, 85, 0.24);
+    }
+
+    .learning-debug[hidden] {
+      display: none;
+    }
+
+    .learning-debug-note {
+      margin: 0 0 10px;
+      color: var(--muted);
+      font-size: 0.76rem;
+      font-weight: 800;
+    }
+
+    .learning-debug-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .learning-debug-card {
+      padding: 13px;
+      border: 1px solid rgba(75, 112, 85, 0.2);
+      border-radius: 6px;
+      background: #fff;
+      font-size: 0.74rem;
+      line-height: 1.55;
+    }
+
+    .learning-debug-card h4 {
+      margin: 0 0 8px;
+      color: #31533a;
+      font-size: 0.88rem;
+    }
+
+    .learning-debug-card dl {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 4px 10px;
+      margin: 0;
+    }
+
+    .learning-debug-card dt {
+      color: var(--muted);
+    }
+
+    .learning-debug-card dd {
+      margin: 0;
+      font-weight: 900;
+      text-align: right;
+    }
+
     @media (max-width: 860px) {
       .workspace {
         grid-template-columns: 1fr;
@@ -2065,6 +2252,19 @@
       .settings-section .segmented,
       .settings-section.types .segmented {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .learning-metrics {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .learning-skill-list,
+      .learning-debug-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .learning-metric {
+        padding: 12px 8px;
       }
     }
     .hero {
@@ -2431,6 +2631,9 @@
         <button class="portal-button" type="button" id="openAchievements">
           <span class="portal-icon">🏆</span><span>我的成就<small>星星能量、连对和练习记录</small></span><span class="portal-arrow">›</span>
         </button>
+        <button class="portal-button" type="button" id="openLearning">
+          <span class="portal-icon">📊</span><span>学习成长<small>家长查看最近练习和系统观察</small></span><span class="portal-arrow">›</span>
+        </button>
         <button class="portal-button" type="button" id="openSettingsRail">
           <span class="portal-icon">⚙️</span><span>冒险设置<small>运算方式和综合题型</small></span><span class="portal-arrow">›</span>
         </button>
@@ -2529,8 +2732,31 @@
     </section>
   </div>
 
+  <div class="panel-modal" id="learningPanel" role="dialog" aria-modal="true" aria-labelledby="learningPanelTitle" hidden>
+    <section class="panel-sheet learning-sheet">
+      <div class="panel-sheet-head"><h2 id="learningPanelTitle">📊 学习成长</h2><button class="panel-close" type="button" data-close-panel aria-label="关闭">×</button></div>
+      <p class="learning-intro">这里记录最近的练习情况，帮助家长了解哪些技能已经稳定，哪些适合继续练习。数据只保存在当前浏览器。</p>
+      <div class="learning-metrics" aria-label="最近7天学习概览">
+        <div class="learning-metric"><b id="learningDays">0</b><span>练习天数</span></div>
+        <div class="learning-metric"><b id="learningQuestions">0</b><span>完成题数</span></div>
+        <div class="learning-metric"><b id="learningFirstTry">—</b><span>首次答对率</span></div>
+        <div class="learning-metric"><b id="learningHints">0</b><span>使用提示</span></div>
+      </div>
+      <section class="learning-section"><h3>已经很熟练</h3><div class="learning-skill-list" id="learningStrong"></div></section>
+      <section class="learning-section"><h3>正在进步</h3><div class="learning-skill-list" id="learningGrowing"></div></section>
+      <section class="learning-section"><h3>建议继续练</h3><div class="learning-skill-list" id="learningPractice"></div></section>
+      <section class="learning-section"><h3>系统观察</h3><ul class="learning-observations" id="learningObservations"></ul></section>
+      <section class="learning-debug" id="learningDebug" hidden>
+        <h3>开发调试详情</h3>
+        <p class="learning-debug-note">仅在网址带有 ?learningDebug=1 时显示，不影响儿童正常页面。</p>
+        <div class="learning-debug-grid" id="learningDebugGrid"></div>
+      </section>
+    </section>
+  </div>
+
   <script src="problem-generator.js"></script>
   <script src="app-state.js"></script>
+  <script src="learning-analytics.js"></script>
   <script>
     const memoryStore = {};
     const storage = {
@@ -2565,6 +2791,17 @@
       appendDigit
     } = window.MathProblemGenerator;
     const { clampDailyGoal, resolveDailyTask } = window.MathAppState;
+    const {
+      PROFICIENCY_LABELS,
+      PROFICIENCY_ICONS,
+      loadLearningProfile,
+      saveLearningProfile,
+      recordLearningEvent,
+      getLearningProfileSummary,
+      getSkillDebugDetails,
+      getSkillEvaluation,
+      getSkillPriorityScores
+    } = window.MathLearningAnalytics;
 
     const missionCatalog = [
       {
@@ -2640,7 +2877,14 @@
       streakRewards: {},
       rewardQueue: [],
       rewardActive: false,
-      lastEncouragement: ""
+      lastEncouragement: "",
+      learningProfile: null,
+      learningSessionId: createSessionId(),
+      learningEventCounter: 0,
+      hintsUsed: 0,
+      maxHintLevelUsed: 0,
+      problemCompleted: false,
+      questionTiming: null
     };
 
     const els = {
@@ -2698,12 +2942,196 @@
       mapPanel: document.querySelector("#mapPanel"),
       achievementPanel: document.querySelector("#achievementPanel"),
       settingsPanel: document.querySelector("#settingsPanel"),
+      learningPanel: document.querySelector("#learningPanel"),
       openMap: document.querySelector("#openMap"),
       openAchievements: document.querySelector("#openAchievements"),
+      openLearning: document.querySelector("#openLearning"),
       openSettings: document.querySelector("#openSettings"),
       openSettingsRail: document.querySelector("#openSettingsRail"),
-      panelCloseButtons: document.querySelectorAll("[data-close-panel]")
+      panelCloseButtons: document.querySelectorAll("[data-close-panel]"),
+      learningDays: document.querySelector("#learningDays"),
+      learningQuestions: document.querySelector("#learningQuestions"),
+      learningFirstTry: document.querySelector("#learningFirstTry"),
+      learningHints: document.querySelector("#learningHints"),
+      learningStrong: document.querySelector("#learningStrong"),
+      learningGrowing: document.querySelector("#learningGrowing"),
+      learningPractice: document.querySelector("#learningPractice"),
+      learningObservations: document.querySelector("#learningObservations"),
+      learningDebug: document.querySelector("#learningDebug"),
+      learningDebugGrid: document.querySelector("#learningDebugGrid")
     };
+
+    function createSessionId() {
+      if (window.crypto && typeof window.crypto.randomUUID === "function") {
+        return window.crypto.randomUUID();
+      }
+      return `session-${Date.now()}-${Math.random().toString(36).slice(2)}`;
+    }
+
+    function anyPanelOpen() {
+      return [els.mapPanel, els.achievementPanel, els.settingsPanel, els.learningPanel]
+        .some((panel) => panel.classList.contains("is-visible"));
+    }
+
+    function canRunQuestionTimer() {
+      return document.visibilityState === "visible" && document.hasFocus() && !anyPanelOpen() && !state.rewardActive;
+    }
+
+    function pauseQuestionTimer() {
+      const timing = state.questionTiming;
+      if (!timing || timing.activeStartedAt === null) return;
+      timing.activeMilliseconds += performance.now() - timing.activeStartedAt;
+      timing.activeStartedAt = null;
+    }
+
+    function resumeQuestionTimer() {
+      const timing = state.questionTiming;
+      if (!timing || timing.activeStartedAt !== null || state.problemCompleted || !canRunQuestionTimer()) return;
+      timing.activeStartedAt = performance.now();
+    }
+
+    function startQuestionTimer() {
+      state.questionTiming = {
+        wallStartedAt: Date.now(),
+        activeMilliseconds: 0,
+        activeStartedAt: null
+      };
+      resumeQuestionTimer();
+    }
+
+    function finishQuestionTimer() {
+      pauseQuestionTimer();
+      const timing = state.questionTiming || { wallStartedAt: Date.now(), activeMilliseconds: 0 };
+      return {
+        responseTimeSeconds: Math.round(timing.activeMilliseconds / 100) / 10,
+        rawResponseTimeSeconds: Math.round((Date.now() - timing.wallStartedAt) / 100) / 10
+      };
+    }
+
+    function initializeLearningProfile() {
+      state.learningProfile = loadLearningProfile(storage);
+      saveLearningProfile(storage, state.learningProfile);
+      window.zuozuoLearningDebug = {
+        getProfile: () => state.learningProfile,
+        getSkillEvaluation: (skillTag) => getSkillEvaluation(state.learningProfile, skillTag),
+        getSkillDetails: (skillTag) => getSkillDebugDetails(state.learningProfile, skillTag),
+        getSummary: () => getLearningProfileSummary(state.learningProfile),
+        getSkillPriorityScores: () => getSkillPriorityScores(state.learningProfile)
+      };
+    }
+
+    function recordCurrentLearningEvent() {
+      const metadata = state.problem.metadata;
+      const timing = finishQuestionTimer();
+      state.learningEventCounter += 1;
+      const timestamp = new Date().toISOString();
+      const result = recordLearningEvent(state.learningProfile, {
+        eventId: `${state.learningSessionId}:${state.learningEventCounter}:${Date.now()}`,
+        timestamp,
+        difficulty: state.difficulty,
+        questionType: metadata.questionType,
+        skillTags: metadata.skillTags,
+        difficultyBand: metadata.difficultyBand,
+        cognitiveLoad: metadata.cognitiveLoad,
+        stepCount: metadata.stepCount,
+        requiresCarry: metadata.requiresCarry,
+        requiresBorrow: metadata.requiresBorrow,
+        operationMode: metadata.operationMode,
+        firstTryCorrect: state.attempts === 0,
+        totalAttempts: state.attempts + 1,
+        hintsUsed: state.hintsUsed,
+        maxHintLevelUsed: state.maxHintLevelUsed,
+        finalCorrect: true,
+        responseTimeSeconds: timing.responseTimeSeconds,
+        rawResponseTimeSeconds: timing.rawResponseTimeSeconds,
+        sessionId: state.learningSessionId,
+        dateKey: todayKey()
+      });
+      state.learningProfile = result.profile;
+      saveLearningProfile(storage, state.learningProfile);
+    }
+
+    function formatLearningPercent(value, hasSamples = true) {
+      return hasSamples ? `${Math.round(value * 100)}%` : "—";
+    }
+
+    function renderLearningSkillList(container, skills, emptyText) {
+      container.innerHTML = "";
+      if (!skills.length) {
+        const empty = document.createElement("p");
+        empty.className = "learning-empty";
+        empty.textContent = emptyText;
+        container.appendChild(empty);
+        return;
+      }
+      skills.slice(0, 8).forEach((skill) => {
+        const row = document.createElement("div");
+        row.className = "learning-skill";
+        const label = document.createElement("span");
+        label.textContent = `${PROFICIENCY_ICONS[skill.proficiencyStatus]} ${skill.label}`;
+        const note = document.createElement("small");
+        const confidenceLabel = { low: "低", medium: "中", high: "高" }[skill.confidence];
+        note.textContent = `${skill.recentSampleCount}题 · ${confidenceLabel}信心`;
+        row.append(label, note);
+        container.appendChild(row);
+      });
+    }
+
+    function renderLearningDebugCard(skillTag) {
+      const details = getSkillDebugDetails(state.learningProfile, skillTag);
+      const card = document.createElement("article");
+      card.className = "learning-debug-card";
+      const history = details.recentHistory.map((event) => event.firstTryCorrect ? "✓" : `尝试${event.totalAttempts}`).join(" · ") || "暂无";
+      const bandText = ["warmup", "core", "challenge"].map((band) => {
+        const stats = details.difficultyBands[band];
+        return `${band}:${stats.sampleCount}/${formatLearningPercent(stats.firstTryRate, stats.sampleCount > 0)}`;
+      }).join(" · ");
+      card.innerHTML = `
+        <h4>${details.label}<br><code>${skillTag}</code></h4>
+        <dl>
+          <dt>样本 / 近期</dt><dd>${details.sampleCount} / ${details.recentSampleCount}</dd>
+          <dt>活跃天数（累计/近期）</dt><dd>${details.activeDays} / ${details.recentActiveDays}</dd>
+          <dt>首次答对</dt><dd>${formatLearningPercent(details.firstTryRate, details.recentSampleCount > 0)}</dd>
+          <dt>提示 / 高级提示</dt><dd>${formatLearningPercent(details.hintRate, details.recentSampleCount > 0)} / ${formatLearningPercent(details.highHintRate, details.recentSampleCount > 0)}</dd>
+          <dt>平均尝试</dt><dd>${details.averageAttempts || "—"}</dd>
+          <dt>熟练度</dt><dd>${PROFICIENCY_LABELS[details.proficiencyStatus]} (${details.proficiencyStatus})</dd>
+          <dt>难度匹配</dt><dd>${details.difficultyFit}</dd>
+          <dt>建议</dt><dd>${details.recommendedAction}</dd>
+          <dt>置信度</dt><dd>${details.confidence} (${details.confidenceScore})</dd>
+        </dl>
+        <p><b>难度分布：</b>${bandText}</p>
+        <p><b>近期：</b>${history}</p>`;
+      return card;
+    }
+
+    function renderLearningReport() {
+      const summary = getLearningProfileSummary(state.learningProfile);
+      const recent = summary.recentSevenDays;
+      els.learningDays.textContent = recent.practiceDays;
+      els.learningQuestions.textContent = recent.questionsCompleted;
+      els.learningFirstTry.textContent = formatLearningPercent(recent.firstTryCorrectRate, recent.questionsCompleted > 0);
+      els.learningHints.textContent = recent.hintsUsed;
+      renderLearningSkillList(els.learningStrong, summary.categories.strong, "积累更多跨日练习后，会在这里显示稳定掌握的技能。");
+      renderLearningSkillList(els.learningGrowing, summary.categories.growing, "目前还没有足够数据形成这一判断。");
+      renderLearningSkillList(els.learningPractice, summary.categories.practice, "目前还没有足够数据形成这一判断。");
+      els.learningObservations.innerHTML = "";
+      summary.observations.forEach((text) => {
+        const item = document.createElement("li");
+        item.textContent = text;
+        els.learningObservations.appendChild(item);
+      });
+
+      const debugEnabled = new URLSearchParams(window.location.search).get("learningDebug") === "1";
+      els.learningDebug.hidden = !debugEnabled;
+      els.learningDebugGrid.innerHTML = "";
+      if (debugEnabled) {
+        const priority = ["borrow_subtraction", "gap_two_step"];
+        const remaining = Object.keys(state.learningProfile.skillStats).filter((tag) => !priority.includes(tag));
+        [...priority, ...remaining].forEach((skillTag) => {
+          els.learningDebugGrid.appendChild(renderLearningDebugCard(skillTag));
+        });
+      }
+    }
 
     function randomInt(min, max) {
       return Math.floor(Math.random() * (max - min + 1)) + min;
@@ -2736,6 +3164,7 @@
     let panelReturnFocus = null;
 
     function openPanel(panel, trigger) {
+      pauseQuestionTimer();
       panelReturnFocus = trigger || document.activeElement;
       panel.hidden = false;
       panel.classList.add("is-visible");
@@ -2746,9 +3175,9 @@
     }
 
     function closePanels() {
-      const hadVisiblePanel = [els.mapPanel, els.achievementPanel, els.settingsPanel]
+      const hadVisiblePanel = [els.mapPanel, els.achievementPanel, els.settingsPanel, els.learningPanel]
         .some((panel) => panel.classList.contains("is-visible"));
-      [els.mapPanel, els.achievementPanel, els.settingsPanel].forEach((panel) => {
+      [els.mapPanel, els.achievementPanel, els.settingsPanel, els.learningPanel].forEach((panel) => {
         panel.classList.remove("is-visible");
         panel.hidden = true;
       });
@@ -2756,6 +3185,7 @@
       const focusTarget = panelReturnFocus && panelReturnFocus.isConnected ? panelReturnFocus : els.input;
       focusTarget.focus({ preventScroll: true });
       panelReturnFocus = null;
+      resumeQuestionTimer();
     }
 
     function todayKey() {
@@ -2848,6 +3278,9 @@
 
       state.problem = next;
       state.attempts = 0;
+      state.hintsUsed = 0;
+      state.maxHintLevelUsed = 0;
+      state.problemCompleted = false;
       els.typePill.textContent = `${difficultySettings[state.difficulty].label} · ${kindLabels[next.kind]}`;
       els.problemText.className = `problem ${["story", "pattern", "group", "chain", "compare"].includes(next.kind) ? next.kind : ""}`;
       els.problemText.innerHTML = next.html;
@@ -2858,11 +3291,11 @@
       els.hintBox.classList.remove("is-visible");
       delete els.hintBox.dataset.level;
       renderPad();
-      const panelIsOpen = [els.mapPanel, els.achievementPanel, els.settingsPanel]
-        .some((panel) => panel.classList.contains("is-visible"));
+      const panelIsOpen = anyPanelOpen();
       if (!panelIsOpen && !state.rewardActive) {
         els.input.focus({ preventScroll: true });
       }
+      startQuestionTimer();
     }
 
     function renderPad() {
@@ -3113,6 +3546,7 @@
     }
 
     function checkAnswer() {
+      if (state.problemCompleted) return;
       const raw = els.input.value.trim();
       if (raw === "") {
         els.feedback.className = "feedback try";
@@ -3135,6 +3569,8 @@
       }
 
       if (typed === state.problem.answer) {
+        state.problemCompleted = true;
+        recordCurrentLearningEvent();
         const points = state.attempts === 0 ? 10 : 5;
         state.score += points;
         state.streak += 1;
@@ -3240,6 +3676,7 @@
         return;
       }
 
+      pauseQuestionTimer();
       state.rewardActive = true;
       els.reward.dataset.reward = type;
 
@@ -3349,6 +3786,10 @@
       const p = state.problem;
       els.hintDots.innerHTML = "";
       const hint = getProgressiveHint(p, state.attempts || 1);
+      if (hint.level > state.maxHintLevelUsed) {
+        state.hintsUsed += 1;
+        state.maxHintLevelUsed = hint.level;
+      }
       els.hintBox.dataset.level = String(hint.level);
       els.hintTitle.textContent = hint.text;
 
@@ -3398,13 +3839,18 @@
         return;
       }
       els.input.focus({ preventScroll: true });
+      resumeQuestionTimer();
     });
     els.openMap.addEventListener("click", () => openPanel(els.mapPanel, els.openMap));
     els.openAchievements.addEventListener("click", () => openPanel(els.achievementPanel, els.openAchievements));
+    els.openLearning.addEventListener("click", () => {
+      renderLearningReport();
+      openPanel(els.learningPanel, els.openLearning);
+    });
     els.openSettings.addEventListener("click", () => openPanel(els.settingsPanel, els.openSettings));
     els.openSettingsRail.addEventListener("click", () => openPanel(els.settingsPanel, els.openSettingsRail));
     els.panelCloseButtons.forEach((button) => button.addEventListener("click", closePanels));
-    [els.mapPanel, els.achievementPanel, els.settingsPanel].forEach((panel) => {
+    [els.mapPanel, els.achievementPanel, els.settingsPanel, els.learningPanel].forEach((panel) => {
       panel.addEventListener("click", (event) => {
         if (event.target === panel) closePanels();
       });
@@ -3412,6 +3858,12 @@
     document.addEventListener("keydown", (event) => {
       if (event.key === "Escape") closePanels();
     });
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "hidden") pauseQuestionTimer();
+      else resumeQuestionTimer();
+    });
+    window.addEventListener("blur", pauseQuestionTimer);
+    window.addEventListener("focus", resumeQuestionTimer);
     els.saveTask.addEventListener("click", () => {
       const nextGoal = Math.max(5, Math.min(20, Number(els.taskGoalInput.value) || 6));
       state.task.goal = nextGoal;
@@ -3470,6 +3922,7 @@
     });
 
     loadTask();
+    initializeLearningProfile();
     syncDifficultyOptions();
     renderStats();
     nextProblem();

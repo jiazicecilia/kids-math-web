@@ -65,7 +65,7 @@ async function run() {
     assert.ok(await desktop.evaluate(() => document.activeElement.matches("[data-close-panel]")));
     await desktop.keyboard.press("Escape");
     assert.strictEqual(await desktop.evaluate(() => document.activeElement.id), "openSettings");
-    for (const triggerId of ["openMap", "openAchievements", "openSettingsRail"]) {
+    for (const triggerId of ["openMap", "openAchievements", "openLearning", "openSettingsRail"]) {
       await desktop.locator(`#${triggerId}`).click();
       await desktop.waitForTimeout(100);
       const focusState = await desktop.evaluate(() => ({
