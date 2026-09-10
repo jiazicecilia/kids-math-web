@@ -2078,6 +2078,85 @@
       font-weight: 800;
     }
 
+    .learning-today {
+      margin-bottom: 2px;
+      padding: 15px;
+      border: 1px solid rgba(89, 142, 106, 0.2);
+      border-radius: 6px;
+      background: rgba(238, 249, 232, 0.72);
+    }
+
+    .learning-today h3 {
+      margin-bottom: 5px;
+    }
+
+    .learning-plan-status {
+      margin: 0 0 12px;
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
+    .learning-plan-roles {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .learning-plan-role {
+      min-width: 0;
+      padding: 9px 6px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.76);
+      box-shadow: inset 0 0 0 1px rgba(91, 125, 100, 0.14);
+      text-align: center;
+      font-size: 0.74rem;
+      font-weight: 900;
+    }
+
+    .learning-plan-role b {
+      display: block;
+      margin-top: 3px;
+      color: #31533a;
+      font-size: 1rem;
+    }
+
+    .learning-plan-focus {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 12px;
+    }
+
+    .learning-plan-focus span {
+      padding: 6px 9px;
+      border-radius: 999px;
+      background: rgba(255, 245, 210, 0.82);
+      color: #4c5f4f;
+      font-size: 0.75rem;
+      font-weight: 900;
+    }
+
+    .adaptive-debug-list {
+      display: grid;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .adaptive-debug-item {
+      padding: 10px 12px;
+      border-radius: 6px;
+      background: rgba(246, 250, 244, 0.9);
+      box-shadow: inset 0 0 0 1px rgba(75, 112, 85, 0.16);
+      font-size: 0.74rem;
+      line-height: 1.5;
+    }
+
+    .adaptive-debug-item b,
+    .adaptive-debug-item code {
+      color: #31533a;
+    }
+
     .learning-section {
       padding: 16px 0;
       border-top: 1px solid rgba(91, 125, 100, 0.17);
@@ -2255,6 +2334,10 @@
       }
 
       .learning-metrics {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .learning-plan-roles {
         grid-template-columns: 1fr 1fr;
       }
 
@@ -2742,6 +2825,18 @@
         <div class="learning-metric"><b id="learningFirstTry">—</b><span>首次答对率</span></div>
         <div class="learning-metric"><b id="learningHints">0</b><span>使用提示</span></div>
       </div>
+      <section class="learning-section learning-today">
+        <h3>今天怎么练</h3>
+        <p class="learning-plan-status" id="learningPlanStatus">正在准备今天的均衡练习。</p>
+        <div class="learning-plan-roles" aria-label="今日练习安排">
+          <div class="learning-plan-role">🌱 热身<b id="learningPlanWarmup">0</b></div>
+          <div class="learning-plan-role">🎯 主练<b id="learningPlanCore">0</b></div>
+          <div class="learning-plan-role">🔄 复练<b id="learningPlanReview">0</b></div>
+          <div class="learning-plan-role">🚀 挑战<b id="learningPlanChallenge">0</b></div>
+        </div>
+        <div class="learning-plan-focus" id="learningPlanFocus"></div>
+        <ul class="learning-observations" id="learningPlanObservations"></ul>
+      </section>
       <section class="learning-section"><h3>已经很熟练</h3><div class="learning-skill-list" id="learningStrong"></div></section>
       <section class="learning-section"><h3>正在进步</h3><div class="learning-skill-list" id="learningGrowing"></div></section>
       <section class="learning-section"><h3>建议继续练</h3><div class="learning-skill-list" id="learningPractice"></div></section>
@@ -2749,6 +2844,7 @@
       <section class="learning-debug" id="learningDebug" hidden>
         <h3>开发调试详情</h3>
         <p class="learning-debug-note">仅在网址带有 ?learningDebug=1 时显示，不影响儿童正常页面。</p>
+        <div class="adaptive-debug-list" id="adaptiveDebugPlan"></div>
         <div class="learning-debug-grid" id="learningDebugGrid"></div>
       </section>
     </section>
@@ -2757,6 +2853,7 @@
   <script src="problem-generator.js"></script>
   <script src="app-state.js"></script>
   <script src="learning-analytics.js"></script>
+  <script src="adaptive-planner.js"></script>
   <script>
     const memoryStore = {};
     const storage = {
@@ -2777,6 +2874,17 @@
           // Fall back to memory storage when a browser blocks localStorage.
         }
         memoryStore[key] = value;
+      },
+      removeItem(key) {
+        try {
+          if (window.localStorage) {
+            window.localStorage.removeItem(key);
+            return;
+          }
+        } catch {
+          // Fall back to memory storage when a browser blocks localStorage.
+        }
+        delete memoryStore[key];
       }
     };
 
@@ -2802,6 +2910,18 @@
       getSkillEvaluation,
       getSkillPriorityScores
     } = window.MathLearningAnalytics;
+    const {
+      ADAPTIVE_CONFIG,
+      STORAGE_KEY: ADAPTIVE_PLAN_STORAGE_KEY,
+      readCurrentAdaptivePlan,
+      loadOrCreateAdaptivePlan,
+      saveCurrentAdaptivePlan,
+      getCurrentPlanProblem,
+      markCurrentPlanProblemCompleted,
+      isPlanComplete,
+      clearCurrentAdaptivePlan,
+      summarizeAdaptivePlan
+    } = window.MathAdaptivePlanner;
 
     const missionCatalog = [
       {
@@ -2868,6 +2988,7 @@
       attempts: 0,
       problemQueue: [],
       problemQueueKey: "",
+      adaptivePlan: null,
       history: [],
       problem: null,
       task: null,
@@ -2957,8 +3078,16 @@
       learningGrowing: document.querySelector("#learningGrowing"),
       learningPractice: document.querySelector("#learningPractice"),
       learningObservations: document.querySelector("#learningObservations"),
+      learningPlanStatus: document.querySelector("#learningPlanStatus"),
+      learningPlanWarmup: document.querySelector("#learningPlanWarmup"),
+      learningPlanCore: document.querySelector("#learningPlanCore"),
+      learningPlanReview: document.querySelector("#learningPlanReview"),
+      learningPlanChallenge: document.querySelector("#learningPlanChallenge"),
+      learningPlanFocus: document.querySelector("#learningPlanFocus"),
+      learningPlanObservations: document.querySelector("#learningPlanObservations"),
       learningDebug: document.querySelector("#learningDebug"),
-      learningDebugGrid: document.querySelector("#learningDebugGrid")
+      learningDebugGrid: document.querySelector("#learningDebugGrid"),
+      adaptiveDebugPlan: document.querySelector("#adaptiveDebugPlan")
     };
 
     function createSessionId() {
@@ -3018,6 +3147,11 @@
         getSummary: () => getLearningProfileSummary(state.learningProfile),
         getSkillPriorityScores: () => getSkillPriorityScores(state.learningProfile)
       };
+      window.zuozuoAdaptiveDebug = {
+        getCurrentPlan: () => state.adaptivePlan,
+        getPlanSummary: () => summarizeAdaptivePlan(state.adaptivePlan),
+        clearCurrentPlan: () => resetAdaptivePlan()
+      };
     }
 
     function recordCurrentLearningEvent() {
@@ -3026,7 +3160,9 @@
       state.learningEventCounter += 1;
       const timestamp = new Date().toISOString();
       const result = recordLearningEvent(state.learningProfile, {
-        eventId: `${state.learningSessionId}:${state.learningEventCounter}:${Date.now()}`,
+        eventId: metadata.adaptiveProblemId
+          ? `adaptive:${metadata.adaptiveProblemId}`
+          : `${state.learningSessionId}:${state.learningEventCounter}:${Date.now()}`,
         timestamp,
         difficulty: state.difficulty,
         questionType: metadata.questionType,
@@ -3045,7 +3181,8 @@
         responseTimeSeconds: timing.responseTimeSeconds,
         rawResponseTimeSeconds: timing.rawResponseTimeSeconds,
         sessionId: state.learningSessionId,
-        dateKey: todayKey()
+        dateKey: todayKey(),
+        problemId: metadata.adaptiveProblemId
       });
       state.learningProfile = result.profile;
       saveLearningProfile(storage, state.learningProfile);
@@ -3104,6 +3241,53 @@
       return card;
     }
 
+    function renderAdaptivePlanSummary() {
+      const summary = summarizeAdaptivePlan(state.adaptivePlan);
+      els.learningPlanWarmup.textContent = summary.counts.warmup || 0;
+      els.learningPlanCore.textContent = summary.counts.core || 0;
+      els.learningPlanReview.textContent = summary.counts.review || 0;
+      els.learningPlanChallenge.textContent = summary.counts.challenge || 0;
+      els.learningPlanStatus.textContent = summary.personalized
+        ? `今天共 ${state.adaptivePlan.targetCount} 题，学习记录已参与今天的安排。`
+        : "今天以均衡练习为主，随着练习积累会逐渐更懂佐佐。";
+
+      els.learningPlanFocus.innerHTML = "";
+      summary.focusSkills.forEach((skill) => {
+        const item = document.createElement("span");
+        item.textContent = `今日重点 · ${skill.label}`;
+        els.learningPlanFocus.appendChild(item);
+      });
+
+      els.learningPlanObservations.innerHTML = "";
+      summary.observations.forEach((text) => {
+        const item = document.createElement("li");
+        item.textContent = text;
+        els.learningPlanObservations.appendChild(item);
+      });
+    }
+
+    function renderAdaptiveDebugPlan() {
+      els.adaptiveDebugPlan.innerHTML = "";
+      if (!state.adaptivePlan) return;
+      state.adaptivePlan.items.forEach((item, index) => {
+        const metadata = item.problem.metadata;
+        const evaluation = metadata.skillEvaluation;
+        const sourceEvaluation = metadata.selectionSourceEvaluation;
+        const sourceText = metadata.selectionSourceSkill !== metadata.selectedSkillTag
+          ? `<br>source: <code>${metadata.selectionSourceSkill}</code> · ${sourceEvaluation.proficiencyStatus} · ${sourceEvaluation.difficultyFit} · ${sourceEvaluation.recommendedAction} · ${sourceEvaluation.confidence}`
+          : "";
+        const row = document.createElement("div");
+        row.className = "adaptive-debug-item";
+        row.innerHTML = `<b>Q${index + 1} · ${item.problem.prompt}</b><br>` +
+          `role: <code>${metadata.selectionRole}</code> · skill: <code>${metadata.selectedSkillTag}</code> · ` +
+          `band/load: <code>${metadata.difficultyBand}/${metadata.cognitiveLoad}</code><br>` +
+          `reason: ${metadata.selectionReason}<br>` +
+          `skill state: ${evaluation.proficiencyStatus} · ${evaluation.difficultyFit} · ` +
+          `${evaluation.recommendedAction} · ${evaluation.confidence}${sourceText}`;
+        els.adaptiveDebugPlan.appendChild(row);
+      });
+    }
+
     function renderLearningReport() {
       const summary = getLearningProfileSummary(state.learningProfile);
       const recent = summary.recentSevenDays;
@@ -3111,6 +3295,7 @@
       els.learningQuestions.textContent = recent.questionsCompleted;
       els.learningFirstTry.textContent = formatLearningPercent(recent.firstTryCorrectRate, recent.questionsCompleted > 0);
       els.learningHints.textContent = recent.hintsUsed;
+      renderAdaptivePlanSummary();
       renderLearningSkillList(els.learningStrong, summary.categories.strong, "积累更多跨日练习后，会在这里显示稳定掌握的技能。");
       renderLearningSkillList(els.learningGrowing, summary.categories.growing, "目前还没有足够数据形成这一判断。");
       renderLearningSkillList(els.learningPractice, summary.categories.practice, "目前还没有足够数据形成这一判断。");
@@ -3125,6 +3310,7 @@
       els.learningDebug.hidden = !debugEnabled;
       els.learningDebugGrid.innerHTML = "";
       if (debugEnabled) {
+        renderAdaptiveDebugPlan();
         const priority = ["borrow_subtraction", "gap_two_step"];
         const remaining = Object.keys(state.learningProfile.skillStats).filter((tag) => !priority.includes(tag));
         [...priority, ...remaining].forEach((skillTag) => {
@@ -3250,20 +3436,68 @@
       storage.setItem("zuozuoStreakRewards", JSON.stringify(state.streakRewards));
     }
 
-    function makeProblem() {
-      const options = {
+    function adaptiveOptions() {
+      return {
         mode: state.mode,
         difficulty: state.difficulty,
         kind: state.kind
       };
-      if (state.kind !== "mix") return generateProblem(options);
+    }
 
-      const queueKey = `${state.difficulty}:${state.mode}:${state.kind}`;
-      if (state.problemQueueKey !== queueKey || state.problemQueue.length === 0) {
-        state.problemQueue = generatePracticeSequence(options, 6);
-        state.problemQueueKey = queueKey;
-      }
-      return state.problemQueue.shift();
+    function syncActiveSettingButtons() {
+      els.modeButtons.forEach((button) => button.classList.toggle("is-active", button.dataset.mode === state.mode));
+      els.difficultyButtons.forEach((button) => button.classList.toggle("is-active", button.dataset.difficulty === state.difficulty));
+      els.kindButtons.forEach((button) => button.classList.toggle("is-active", button.dataset.kind === state.kind));
+    }
+
+    function restoreAdaptivePlanSettings() {
+      const saved = readCurrentAdaptivePlan(storage);
+      if (!saved || saved.dateKey !== todayKey() || saved.dailyGoal !== state.task.goal || isPlanComplete(saved)) return;
+      const settings = saved.settings || {};
+      if (!difficultySettings[settings.difficulty] || !["add", "sub", "mix"].includes(settings.mode)) return;
+      if (!getAllowedKinds(settings.difficulty, settings.mode).includes(settings.kind) && settings.kind !== "mix") return;
+      state.difficulty = settings.difficulty;
+      state.mode = settings.mode;
+      state.kind = settings.kind || "mix";
+      state.max = difficultySettings[state.difficulty].max;
+      state.adaptivePlan = saved;
+      syncActiveSettingButtons();
+    }
+
+    function resetAdaptivePlan() {
+      state.adaptivePlan = null;
+      state.problemQueue = [];
+      state.problemQueueKey = "";
+      clearCurrentAdaptivePlan(storage);
+    }
+
+    function nextAdaptivePlanSize() {
+      const remaining = Math.max(0, state.task.goal - state.task.done);
+      return remaining || ADAPTIVE_CONFIG.defaultPlanSize;
+    }
+
+    function ensureAdaptivePlan() {
+      if (state.adaptivePlan && isPlanComplete(state.adaptivePlan)) resetAdaptivePlan();
+      state.adaptivePlan = loadOrCreateAdaptivePlan(
+        storage,
+        adaptiveOptions(),
+        state.adaptivePlan ? state.adaptivePlan.targetCount : nextAdaptivePlanSize(),
+        state.task.goal,
+        state.learningProfile
+      );
+      return state.adaptivePlan;
+    }
+
+    function completeCurrentAdaptiveProblem() {
+      const problemId = state.problem && state.problem.metadata.adaptiveProblemId;
+      if (!problemId || !state.adaptivePlan) return;
+      markCurrentPlanProblemCompleted(state.adaptivePlan, problemId);
+      saveCurrentAdaptivePlan(storage, state.adaptivePlan);
+    }
+
+    function makeProblem() {
+      const plan = ensureAdaptivePlan();
+      return getCurrentPlanProblem(plan);
     }
 
     function nextProblem() {
@@ -3571,6 +3805,7 @@
       if (typed === state.problem.answer) {
         state.problemCompleted = true;
         recordCurrentLearningEvent();
+        completeCurrentAdaptiveProblem();
         const points = state.attempts === 0 ? 10 : 5;
         state.score += points;
         state.streak += 1;
@@ -3866,6 +4101,7 @@
     window.addEventListener("focus", resumeQuestionTimer);
     els.saveTask.addEventListener("click", () => {
       const nextGoal = Math.max(5, Math.min(20, Number(els.taskGoalInput.value) || 6));
+      const goalChanged = nextGoal !== state.task.goal;
       state.task.goal = nextGoal;
       state.task.rewarded = state.task.done >= nextGoal ? state.task.rewarded : false;
       els.taskGoalInput.value = nextGoal;
@@ -3875,6 +4111,10 @@
       renderCalendar();
       if (state.task.done >= state.task.goal && !state.task.rewarded) {
         handleCorrectAnswerRewards(false);
+      }
+      if (goalChanged) {
+        resetAdaptivePlan();
+        nextProblem();
       }
     });
 
@@ -3890,6 +4130,7 @@
           item.classList.toggle("is-active", item === button);
         });
         syncDifficultyOptions();
+        resetAdaptivePlan();
         nextProblem();
       });
     });
@@ -3906,6 +4147,7 @@
           item.classList.toggle("is-active", item === button);
         });
         syncDifficultyOptions();
+        resetAdaptivePlan();
         nextProblem();
       });
     });
@@ -3917,12 +4159,14 @@
         els.kindButtons.forEach((item) => {
           item.classList.toggle("is-active", item === button);
         });
+        resetAdaptivePlan();
         nextProblem();
       });
     });
 
     loadTask();
     initializeLearningProfile();
+    restoreAdaptivePlanSettings();
     syncDifficultyOptions();
     renderStats();
     nextProblem();
