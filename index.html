@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>佐佐的40以内加减法</title>
+  <title>佐佐的100以内加减法</title>
   <style>
     :root {
       --ink: #243244;
@@ -464,6 +464,16 @@
       gap: clamp(8px, 1.7vw, 14px);
       font-size: clamp(2.7rem, 8vw, 5.4rem);
       font-weight: 900;
+    }
+
+    .problem.chain,
+    .problem.compare {
+      font-size: 1rem;
+    }
+
+    .compare-line {
+      column-gap: clamp(8px, 1.4vw, 12px);
+      font-size: clamp(1.55rem, 4.7vw, 3.25rem);
     }
 
     .pattern-track {
@@ -1785,6 +1795,29 @@
       font-weight: 900;
     }
 
+    .place-value-guide {
+      display: grid;
+      gap: 8px;
+    }
+
+    .place-value-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      align-items: center;
+    }
+
+    .place-value-number {
+      min-width: 54px;
+      padding: 7px 9px;
+      border-radius: 8px;
+      color: #21405b;
+      background: rgba(255, 255, 255, 0.86);
+      border: 2px solid rgba(63, 139, 220, 0.2);
+      text-align: center;
+      font-weight: 900;
+    }
+
     .ten-frames {
       display: flex;
       flex-wrap: wrap;
@@ -2302,6 +2335,19 @@
       white-space: nowrap;
       border: 0;
     }
+
+    @media (max-width: 560px) {
+      .problem.chain {
+        padding-left: 8px;
+        padding-right: 8px;
+      }
+
+      .problem.chain .equation-line {
+        flex-wrap: nowrap;
+        gap: 4px;
+        font-size: 1.9rem;
+      }
+    }
   </style>
 </head>
 <body>
@@ -2329,11 +2375,11 @@
           <div class="control-group">
             <div class="control-label">难度</div>
             <div class="segmented" aria-label="选择难度">
-              <button type="button" class="is-active" data-difficulty="easy">🐾 启航</button>
-              <button type="button" data-difficulty="medium">🌈 巡航</button>
+              <button type="button" data-difficulty="easy">🐾 启航</button>
+              <button type="button" class="is-active" data-difficulty="medium">🌈 巡航</button>
               <button type="button" data-difficulty="hard">🏅 冲刺</button>
             </div>
-            <p class="control-helper" id="difficultyHelper">20 以内：算式、找缺口、规律和故事题。</p>
+            <p class="control-helper" id="difficultyHelper">100 以内日常主练：包含进位、退位、比大小和连续计算。</p>
           </div>
           <button class="settings-quick" type="button" id="openSettings">⚙️ 选题型和运算</button>
         </div>
@@ -2355,6 +2401,7 @@
             id="answerInput"
             type="text"
             inputmode="numeric"
+            maxlength="3"
             aria-label="答案"
             autocomplete="off"
           >
@@ -2482,6 +2529,8 @@
     </section>
   </div>
 
+  <script src="problem-generator.js"></script>
+  <script src="app-state.js"></script>
   <script>
     const memoryStore = {};
     const storage = {
@@ -2505,36 +2554,17 @@
       }
     };
 
-    const difficultySettings = {
-      easy: {
-        max: 20,
-        label: "启航",
-        description: "20 以内：算式、找缺口、规律和故事题。",
-        kinds: ["normal", "missing", "pattern", "story"]
-      },
-      medium: {
-        max: 40,
-        label: "巡航",
-        description: "40 以内：加入比大小和两步题，练习更灵活。",
-        kinds: ["normal", "missing", "compare", "pattern", "chain", "story"]
-      },
-      hard: {
-        max: 40,
-        label: "冲刺",
-        description: "40 以内综合闯关：挑战缺口、规律、两步题和分组。",
-        kinds: ["missing", "compare", "pattern", "chain", "group", "story"]
-      }
-    };
-
-    const kindLabels = {
-      normal: "普通算式",
-      missing: "找缺口",
-      compare: "比大小",
-      story: "故事题",
-      chain: "两步题",
-      pattern: "规律题",
-      group: "分组加法"
-    };
+    const {
+      MAX_NUMBER,
+      difficultySettings,
+      kindLabels,
+      generateProblem,
+      generatePracticeSequence,
+      getProgressiveHint,
+      getAllowedKinds,
+      appendDigit
+    } = window.MathProblemGenerator;
+    const { clampDailyGoal, resolveDailyTask } = window.MathAppState;
 
     const missionCatalog = [
       {
@@ -2592,13 +2622,15 @@
 
     const state = {
       mode: "mix",
-      difficulty: "easy",
+      difficulty: "medium",
       kind: "mix",
-      max: 20,
+      max: 100,
       score: 0,
       streak: 0,
       completed: 0,
       attempts: 0,
+      problemQueue: [],
+      problemQueueKey: "",
       history: [],
       problem: null,
       task: null,
@@ -2688,7 +2720,7 @@
 
     function syncDifficultyOptions() {
       const settings = difficultySettings[state.difficulty];
-      const allowedKinds = settings.kinds;
+      const allowedKinds = getAllowedKinds(state.difficulty, state.mode);
       els.difficultyHelper.textContent = settings.description;
       els.kindHelper.textContent = `综合随机会从 ${settings.label} 难度适合的题型里出题。`;
 
@@ -2701,17 +2733,29 @@
       });
     }
 
-    function openPanel(panel) {
+    let panelReturnFocus = null;
+
+    function openPanel(panel, trigger) {
+      panelReturnFocus = trigger || document.activeElement;
       panel.hidden = false;
       panel.classList.add("is-visible");
+      window.requestAnimationFrame(() => {
+        const focusTarget = panel.querySelector("[data-close-panel], button, input");
+        if (focusTarget) focusTarget.focus();
+      });
     }
 
     function closePanels() {
+      const hadVisiblePanel = [els.mapPanel, els.achievementPanel, els.settingsPanel]
+        .some((panel) => panel.classList.contains("is-visible"));
       [els.mapPanel, els.achievementPanel, els.settingsPanel].forEach((panel) => {
         panel.classList.remove("is-visible");
         panel.hidden = true;
       });
-      els.input.focus({ preventScroll: true });
+      if (!hadVisiblePanel) return;
+      const focusTarget = panelReturnFocus && panelReturnFocus.isConnected ? panelReturnFocus : els.input;
+      focusTarget.focus({ preventScroll: true });
+      panelReturnFocus = null;
     }
 
     function todayKey() {
@@ -2743,7 +2787,9 @@
 
     function loadTask() {
       const taskVersion = storage.getItem("zuozuoTaskVersion");
-      const savedGoal = taskVersion === "2" ? Number(storage.getItem("zuozuoDailyGoal")) || 6 : 6;
+      const savedGoal = taskVersion === "2"
+        ? clampDailyGoal(storage.getItem("zuozuoDailyGoal"), 6)
+        : 6;
       const date = todayKey();
       const saved = taskVersion === "2" ? JSON.parse(storage.getItem("zuozuoDailyTask") || "null") : null;
       state.checkins = JSON.parse(storage.getItem("zuozuoCheckins") || "[]");
@@ -2751,27 +2797,7 @@
       state.streakRewards = JSON.parse(storage.getItem("zuozuoStreakRewards") || "{}");
       state.dailyMission = getTodayMission();
 
-      if (saved && saved.date === date) {
-        state.task = {
-          date,
-          goal: saved.goal || Math.min(8, Math.max(5, savedGoal)),
-          done: saved.done || 0,
-          rewarded: Boolean(saved.rewarded),
-          bonusDone: saved.bonusDone || 0,
-          bonusRewarded: Boolean(saved.bonusRewarded),
-          stickerAwarded: Boolean(saved.stickerAwarded)
-        };
-      } else {
-        state.task = {
-          date,
-          goal: Math.min(8, Math.max(5, savedGoal)),
-          done: 0,
-          rewarded: false,
-          bonusDone: 0,
-          bonusRewarded: false,
-          stickerAwarded: false
-        };
-      }
+      state.task = resolveDailyTask(date, savedGoal, saved);
 
       els.taskGoalInput.value = state.task.goal;
       if (state.task.done >= state.task.goal) {
@@ -2795,305 +2821,19 @@
     }
 
     function makeProblem() {
-      const op = state.mode === "mix"
-        ? (Math.random() > 0.5 ? "add" : "sub")
-        : state.mode;
+      const options = {
+        mode: state.mode,
+        difficulty: state.difficulty,
+        kind: state.kind
+      };
+      if (state.kind !== "mix") return generateProblem(options);
 
-      const allowedKinds = difficultySettings[state.difficulty].kinds;
-      const kind = state.kind === "mix"
-        ? allowedKinds[randomInt(0, allowedKinds.length - 1)]
-        : state.kind;
-
-      if (kind === "compare") return makeCompareProblem(op);
-      if (kind === "story") return makeStoryProblem(op);
-      if (kind === "chain") return makeChainProblem();
-      if (kind === "pattern") return makePatternProblem();
-      if (kind === "group") return makeGroupProblem();
-      if (kind === "missing") return makeMissingProblem(op);
-      return makeNormalProblem(op);
-    }
-
-    function makeBaseNumbers(op) {
-      if (op === "add") {
-        const target = randomInt(Math.min(11, state.max), state.max);
-        const left = randomInt(Math.max(2, target - 18), target - 1);
-        const right = target - left;
-        return { left, right, operator: "+", answer: left + right };
+      const queueKey = `${state.difficulty}:${state.mode}:${state.kind}`;
+      if (state.problemQueueKey !== queueKey || state.problemQueue.length === 0) {
+        state.problemQueue = generatePracticeSequence(options, 6);
+        state.problemQueueKey = queueKey;
       }
-
-      const left = randomInt(Math.min(11, state.max), state.max);
-      const right = randomInt(1, left);
-      return { left, right, operator: "-", answer: left - right };
-    }
-
-    function makeNormalProblem(op) {
-      const base = makeBaseNumbers(op);
-      return {
-        ...base,
-        kind: "normal",
-        answerType: "number",
-        prompt: `${base.left} ${base.operator} ${base.right} = ?`,
-        html: `<span>${base.left}</span><span>${base.operator}</span><span>${base.right}</span><span>=</span><span>?</span>`
-      };
-    }
-
-    function makeMissingProblem(op) {
-      if (state.max >= 40 && Math.random() > 0.25) {
-        return makeTwoStepMissingProblem();
-      }
-
-      const base = makeBaseNumbers(op);
-      const missingSide = randomInt(0, 1) === 0 ? "left" : "right";
-      const answer = base[missingSide];
-      const left = missingSide === "left" ? `<span class="blank">?</span>` : `<span>${base.left}</span>`;
-      const right = missingSide === "right" ? `<span class="blank">?</span>` : `<span>${base.right}</span>`;
-
-      return {
-        ...base,
-        kind: "missing",
-        answer,
-        answerType: "number",
-        prompt: `${missingSide === "left" ? "?" : base.left} ${base.operator} ${missingSide === "right" ? "?" : base.right} = ${base.answer}`,
-        html: `${left}<span>${base.operator}</span>${right}<span>=</span><span>${base.answer}</span>`
-      };
-    }
-
-    function makeTwoStepMissingProblem() {
-      const patterns = [
-        () => {
-          const answer = randomInt(8, 20);
-          const a = randomInt(4, 14);
-          const b = randomInt(4, 14);
-          const total = answer + a + b;
-          if (total > state.max) return null;
-          return {
-            answer,
-            prompt: `? + ${a} + ${b} = ${total}`,
-            html: `<span class="blank">?</span><span>+</span><span>${a}</span><span>+</span><span>${b}</span><span>=</span><span>${total}</span>`,
-            hintText: `从 ${total} 往回想：先减 ${b}，再减 ${a}。`
-          };
-        },
-        () => {
-          const a = randomInt(8, 22);
-          const answer = randomInt(3, 14);
-          const b = randomInt(4, 14);
-          const total = a + answer + b;
-          if (total > state.max) return null;
-          return {
-            answer,
-            prompt: `${a} + ? + ${b} = ${total}`,
-            html: `<span>${a}</span><span>+</span><span class="blank">?</span><span>+</span><span>${b}</span><span>=</span><span>${total}</span>`,
-            hintText: `先把 ${a} 和 ${b} 合起来，再看还差多少到 ${total}。`
-          };
-        },
-        () => {
-          const total = randomInt(8, 30);
-          const a = randomInt(6, 18);
-          const b = randomInt(4, 16);
-          const answer = total + b - a;
-          if (answer < 1 || answer > state.max) return null;
-          return {
-            answer,
-            prompt: `${a} + ? - ${b} = ${total}`,
-            html: `<span>${a}</span><span>+</span><span class="blank">?</span><span>−</span><span>${b}</span><span>=</span><span>${total}</span>`,
-            hintText: `先从 ${total} 往回加 ${b}，再减 ${a}。`
-          };
-        },
-        () => {
-          const start = randomInt(22, state.max);
-          const answer = randomInt(3, 16);
-          const b = randomInt(3, 14);
-          const total = start - answer - b;
-          if (total < 0) return null;
-          return {
-            answer,
-            prompt: `${start} - ? - ${b} = ${total}`,
-            html: `<span>${start}</span><span>−</span><span class="blank">?</span><span>−</span><span>${b}</span><span>=</span><span>${total}</span>`,
-            hintText: `从 ${start} 先减到 ${total + b}，中间少掉的就是神秘数。`
-          };
-        },
-        () => {
-          const start = randomInt(18, state.max);
-          const a = randomInt(4, 14);
-          const total = randomInt(8, 32);
-          const answer = total - start + a;
-          if (answer < 1 || answer > 18) return null;
-          return {
-            answer,
-            prompt: `${start} - ${a} + ? = ${total}`,
-            html: `<span>${start}</span><span>−</span><span>${a}</span><span>+</span><span class="blank">?</span><span>=</span><span>${total}</span>`,
-            hintText: `先算 ${start} - ${a}，再看还差多少到 ${total}。`
-          };
-        }
-      ];
-
-      for (let i = 0; i < 20; i += 1) {
-        const candidate = patterns[randomInt(0, patterns.length - 1)]();
-        if (candidate) {
-          return {
-            kind: "missing",
-            answerType: "number",
-            operator: "+",
-            left: 0,
-            right: 0,
-            ...candidate
-          };
-        }
-      }
-
-      const base = makeBaseNumbers(Math.random() > 0.5 ? "add" : "sub");
-      return {
-        ...base,
-        kind: "missing",
-        answer: base.left,
-        answerType: "number",
-        prompt: `? ${base.operator} ${base.right} = ${base.answer}`,
-        html: `<span class="blank">?</span><span>${base.operator}</span><span>${base.right}</span><span>=</span><span>${base.answer}</span>`
-      };
-    }
-
-    function makeCompareProblem(op) {
-      const first = makeBaseNumbers(op).answer;
-      const secondOp = state.mode === "mix" ? (Math.random() > 0.5 ? "add" : "sub") : op;
-      const second = makeBaseNumbers(secondOp).answer;
-      const answer = first > second ? ">" : first < second ? "<" : "=";
-
-      return {
-        kind: "compare",
-        answer,
-        answerType: "symbol",
-        prompt: `${first} ? ${second}`,
-        html: `<span>${first}</span><span class="blank">?</span><span>${second}</span>`,
-        hintText: `${first} 和 ${second} 谁更大？一样大就选 =。`
-      };
-    }
-
-    function makeStoryProblem(op) {
-      const base = makeBaseNumbers(op);
-      const addStories = [
-        `火箭已经收集了 ${base.left} 颗星星，又找到 ${base.right} 颗，现在一共有几颗？`,
-        `小积木塔有 ${base.left} 块，再放上 ${base.right} 块，一共有几块？`
-      ];
-      const subStories = [
-        `佐佐有 ${base.left} 个数字贴纸，送给朋友 ${base.right} 个，还剩几个？`,
-        `小火箭带了 ${base.left} 颗能量豆，用掉 ${base.right} 颗，还剩几颗？`
-      ];
-      const pool = base.operator === "+" ? addStories : subStories;
-      const story = pool[randomInt(0, pool.length - 1)];
-
-      return {
-        ...base,
-        kind: "story",
-        answerType: "number",
-        prompt: story,
-        html: story
-      };
-    }
-
-    function makeChainProblem() {
-      const variants = [
-        () => {
-          const first = randomInt(8, Math.min(24, state.max - 8));
-          const second = randomInt(4, Math.min(16, state.max - first));
-          const subtotal = first + second;
-          const third = randomInt(3, Math.min(16, subtotal));
-          return {
-            answer: subtotal - third,
-            prompt: `${first} + ${second} - ${third} = ?`,
-            html: `<span>${first}</span><span>+</span><span>${second}</span><span>−</span><span>${third}</span><span>=</span><span>?</span>`,
-            hintText: `先算 ${first} + ${second}，再减 ${third}。`
-          };
-        },
-        () => {
-          const first = randomInt(18, state.max);
-          const second = randomInt(3, Math.min(16, first));
-          const subtotal = first - second;
-          const third = randomInt(3, Math.min(16, state.max - subtotal));
-          return {
-            answer: subtotal + third,
-            prompt: `${first} - ${second} + ${third} = ?`,
-            html: `<span>${first}</span><span>−</span><span>${second}</span><span>+</span><span>${third}</span><span>=</span><span>?</span>`,
-            hintText: `先算 ${first} - ${second}，再加 ${third}。`
-          };
-        }
-      ];
-      const chain = variants[randomInt(0, variants.length - 1)]();
-
-      return {
-        kind: "chain",
-        ...chain,
-        answerType: "number",
-        operator: "+"
-      };
-    }
-
-    function makePatternProblem() {
-      const animals = ["🐟", "🐸", "🐌", "🐝", "🦋"];
-      const animal = animals[randomInt(0, animals.length - 1)];
-      const patterns = [
-        () => {
-          const step = randomInt(2, state.max >= 40 ? 5 : 3);
-          const start = randomInt(2, Math.max(2, state.max - step * 5));
-          return Array.from({ length: 6 }, (_, index) => start + step * index);
-        },
-        () => {
-          const step = randomInt(2, state.max >= 40 ? 5 : 3);
-          const start = randomInt(Math.max(18, step * 5), state.max);
-          return Array.from({ length: 6 }, (_, index) => start - step * index).filter((item) => item >= 0);
-        },
-        () => {
-          const firstStart = randomInt(12, state.max);
-          const second = randomInt(2, 8);
-          return [firstStart, second, firstStart - 1, second, firstStart - 2, second];
-        },
-        () => {
-          const a = randomInt(0, 6);
-          const b = a + randomInt(3, 6);
-          return [a, b, a + 2, b + 2, a + 4, b + 4];
-        }
-      ];
-
-      let sequence = [];
-      for (let i = 0; sequence.length < 6 && i < 20; i += 1) {
-        sequence = patterns[randomInt(0, patterns.length - 1)]();
-      }
-      sequence = sequence.slice(0, 6);
-      const answer = sequence[4];
-      const visible = sequence.map((item, index) => index === 4
-        ? `<span class="pattern-item" data-animal="${animal}"><span class="blank">?</span></span>`
-        : `<span class="pattern-item" data-animal="${animal}">${item}</span>`
-      ).join("");
-
-      return {
-        kind: "pattern",
-        answer,
-        answerType: "number",
-        operator: "+",
-        prompt: `${sequence.slice(0, 4).join(", ")}, ?`,
-        html: `<div class="pattern-track">${visible}</div>`,
-        hintText: `看看前面的数字每次怎么变，再填第 5 个位置。完整规律会到 ${sequence[5]}。`
-      };
-    }
-
-    function makeGroupProblem() {
-      const groupCount = randomInt(3, 5);
-      const each = randomInt(3, Math.min(8, Math.floor(state.max / groupCount)));
-      const answer = groupCount * each;
-      const item = ["🍓", "🍬", "⭐", "🫐", "🍪"][randomInt(0, 4)];
-      const groups = Array.from({ length: groupCount }, () => (
-        `<span class="group-box">${Array.from({ length: each }, () => `<span>${item}</span>`).join("")}</span>`
-      )).join("");
-      const equation = Array.from({ length: groupCount }, () => each).join(" + ");
-
-      return {
-        kind: "group",
-        answer,
-        answerType: "number",
-        operator: "+",
-        prompt: `${equation} = ?`,
-        html: `<div class="group-scene"><div class="group-row">${groups}</div><div class="group-equation">${equation} = ?</div></div>`,
-        hintText: `这里有 ${groupCount} 组，每组 ${each} 个，也就是 ${equation}。`
-      };
+      return state.problemQueue.shift();
     }
 
     function nextProblem() {
@@ -3109,15 +2849,20 @@
       state.problem = next;
       state.attempts = 0;
       els.typePill.textContent = `${difficultySettings[state.difficulty].label} · ${kindLabels[next.kind]}`;
-      els.problemText.className = `problem ${["story", "pattern", "group"].includes(next.kind) ? next.kind : ""}`;
+      els.problemText.className = `problem ${["story", "pattern", "group", "chain", "compare"].includes(next.kind) ? next.kind : ""}`;
       els.problemText.innerHTML = next.html;
       els.input.value = "";
       els.input.setAttribute("inputmode", next.answerType === "symbol" ? "text" : "numeric");
       els.feedback.className = "feedback";
       els.feedback.textContent = "这一题是多少？";
       els.hintBox.classList.remove("is-visible");
+      delete els.hintBox.dataset.level;
       renderPad();
-      els.input.focus({ preventScroll: true });
+      const panelIsOpen = [els.mapPanel, els.achievementPanel, els.settingsPanel]
+        .some((panel) => panel.classList.contains("is-visible"));
+      if (!panelIsOpen && !state.rewardActive) {
+        els.input.focus({ preventScroll: true });
+      }
     }
 
     function renderPad() {
@@ -3135,9 +2880,7 @@
             els.input.value = choice;
             return;
           }
-          if (els.input.value.length < 2) {
-            els.input.value += choice;
-          }
+          els.input.value = appendDigit(els.input.value, choice, MAX_NUMBER);
         });
         els.pad.appendChild(button);
       });
@@ -3407,9 +3150,7 @@
         saveTask();
         els.feedback.className = "feedback good";
         els.feedback.textContent = `${pickEncouragement()} 加 ${points} 分。`;
-        maybeShowPracticeReward();
-        maybeShowReward();
-        maybeShowBonusReward();
+        handleCorrectAnswerRewards();
         window.setTimeout(nextProblem, 700);
         return;
       }
@@ -3424,16 +3165,6 @@
       els.input.select();
     }
 
-    function maybeShowPracticeReward() {
-      if (state.completed > 0 && state.completed % 10 === 0) {
-        showReward("ten");
-      }
-
-      if (state.streak > 0 && state.streak % 5 === 0) {
-        showMiniCelebration();
-      }
-    }
-
     function showMiniCelebration() {
       els.miniCelebrationTitle.textContent = "连续答对 5 题！";
       els.miniCelebrationText.textContent = "柴犬队长为你点亮一颗连对星星。";
@@ -3442,33 +3173,70 @@
       window.setTimeout(() => els.miniCelebration.classList.remove("is-visible"), 2850);
     }
 
-    function maybeShowReward() {
-      if (state.task.done < state.task.goal || state.task.rewarded) return;
-      state.task.rewarded = true;
-      const streak = markTodayComplete();
-      const sticker = unlockTodaySticker();
+    function handleCorrectAnswerRewards(includePracticeRewards = true) {
+      const events = [];
+
+      if (includePracticeRewards && state.completed > 0 && state.completed % 10 === 0) {
+        events.push({ type: "ten" });
+      }
+      if (includePracticeRewards && state.streak > 0 && state.streak % 5 === 0) {
+        events.push({ type: "combo" });
+      }
+
+      if (state.task.done >= state.task.goal && !state.task.rewarded) {
+        state.task.rewarded = true;
+        const checkinStreak = markTodayComplete();
+        const sticker = unlockTodaySticker();
+        events.push({ type: "daily", sticker });
+        const milestone = [10, 5, 3].find((days) => (
+          checkinStreak >= days && !state.streakRewards[`${todayKey()}-${days}`]
+        ));
+        if (milestone) {
+          state.streakRewards[`${todayKey()}-${milestone}`] = true;
+          events.push({ type: "streak", days: milestone });
+        }
+      }
+
+      if (
+        state.task.done >= state.task.goal &&
+        state.task.bonusDone >= 5 &&
+        !state.task.bonusRewarded
+      ) {
+        state.task.bonusRewarded = true;
+        events.push({ type: "bonus" });
+      }
+
       saveTask();
       renderTask();
-      const milestone = [10, 5, 3].find((days) => streak >= days && !state.streakRewards[`${todayKey()}-${days}`]);
-      if (milestone) {
-        state.streakRewards[`${todayKey()}-${milestone}`] = true;
-        saveTask();
-        showReward("streak", milestone);
-        return;
+
+      const priority = { streak: 4, daily: 3, bonus: 2, ten: 1 };
+      const largeEvents = events.filter((event) => priority[event.type]);
+      if (largeEvents.length) {
+        largeEvents.sort((left, right) => priority[right.type] - priority[left.type]);
+        const primary = largeEvents[0];
+        const extras = events.filter((event) => event !== primary);
+        showReward(primary.type, primary.days || 0, primary.sticker || null, extras);
+      } else if (events.some((event) => event.type === "combo")) {
+        showMiniCelebration();
       }
-      showReward("daily", 0, sticker);
     }
 
-    function maybeShowBonusReward() {
-      if (state.task.done < state.task.goal || state.task.bonusDone < 5 || state.task.bonusRewarded) return;
-      state.task.bonusRewarded = true;
-      saveTask();
-      showReward("bonus");
+    function rewardExtraText(event) {
+      if (event.type === "ten") return "十题勇士奖章也已经点亮";
+      if (event.type === "combo") return "连续答对 5 题的星星也亮了";
+      if (event.type === "bonus") return "额外 5 题挑战也完成了";
+      if (event.type === "daily") {
+        return event.sticker
+          ? `今日打卡完成，并获得${event.sticker.name}贴纸`
+          : "今日打卡也完成了";
+      }
+      if (event.type === "streak") return `连续 ${event.days} 天奖励也已解锁`;
+      return "";
     }
 
-    function showReward(type = "daily", days = 0, sticker = null) {
+    function showReward(type = "daily", days = 0, sticker = null, extras = []) {
       if (state.rewardActive) {
-        state.rewardQueue.push({ type, days, sticker });
+        state.rewardQueue.push({ type, days, sticker, extras });
         return;
       }
 
@@ -3497,6 +3265,11 @@
         els.rewardText.textContent = sticker
           ? `${sticker.name}贴纸加入小地图，柴犬和朋友们一起庆祝今天的数学打卡。`
           : "柴犬、兔子和熊猫一起跳舞，庆祝佐佐完成今天的数学打卡。";
+      }
+
+      const extraMessages = extras.map(rewardExtraText).filter(Boolean);
+      if (extraMessages.length) {
+        els.rewardText.textContent += ` 同时，${extraMessages.join("，")}。`;
       }
 
       els.reward.classList.add("is-visible");
@@ -3543,34 +3316,58 @@
       return group;
     }
 
+    function describePlaceValue(number) {
+      const hundreds = Math.floor(number / 100);
+      const tens = Math.floor((number % 100) / 10);
+      const ones = number % 10;
+      const parts = [];
+      if (hundreds) parts.push(`${hundreds} 个百`);
+      if (tens || hundreds) parts.push(`${tens} 个十`);
+      parts.push(`${ones} 个一`);
+      return parts.join("、");
+    }
+
+    function makePlaceValueGuide(problem) {
+      const guide = document.createElement("div");
+      guide.className = "place-value-guide";
+      [problem.left, problem.right].forEach((number) => {
+        const row = document.createElement("div");
+        row.className = "place-value-row";
+        const value = document.createElement("span");
+        value.className = "place-value-number";
+        value.textContent = number;
+        const description = document.createElement("span");
+        description.className = "hint-number-label";
+        description.textContent = describePlaceValue(number);
+        row.append(value, description);
+        guide.appendChild(row);
+      });
+      return guide;
+    }
+
     function showHint() {
       const p = state.problem;
       els.hintDots.innerHTML = "";
+      const hint = getProgressiveHint(p, state.attempts || 1);
+      els.hintBox.dataset.level = String(hint.level);
+      els.hintTitle.textContent = hint.text;
 
-      if (p.hintText || ["compare", "chain", "pattern", "group"].includes(p.kind)) {
-        els.hintTitle.textContent = p.hintText;
-        els.hintBox.classList.add("is-visible");
-        return;
-      }
-
-      els.hintTitle.textContent = p.operator === "+"
-        ? `先看 ${p.left}，再加上 ${p.right}。满一组就是 10。`
-        : `从 ${p.left} 里拿走 ${p.right}，看看还留下多少。`;
-      const frames = document.createElement("div");
-      frames.className = "hint-frames";
-
-      if (p.operator === "+") {
+      if (hint.visual === "place-value" && Number.isFinite(p.left) && Number.isFinite(p.right)) {
+        els.hintDots.appendChild(makePlaceValueGuide(p));
+      } else if (p.kind === "normal" && Math.max(p.left, p.right) <= 20 && hint.level >= 2) {
+        const frames = document.createElement("div");
+        frames.className = "hint-frames";
         frames.appendChild(makeTenFrames(p.left));
-        frames.appendChild(makeTenFrames(p.right, "is-added"));
-      } else {
-        frames.appendChild(makeTenFrames(p.left));
-        const note = document.createElement("div");
-        note.className = "hint-number-label";
-        note.textContent = `把 ${p.right} 个划掉，再数留下的。`;
-        frames.appendChild(note);
+        if (p.operator === "+") {
+          frames.appendChild(makeTenFrames(p.right, "is-added"));
+        } else {
+          const note = document.createElement("div");
+          note.className = "hint-number-label";
+          note.textContent = `把 ${p.right} 个划掉，再数留下的。`;
+          frames.appendChild(note);
+        }
+        els.hintDots.appendChild(frames);
       }
-
-      els.hintDots.appendChild(frames);
       els.hintBox.classList.add("is-visible");
     }
 
@@ -3579,25 +3376,41 @@
     els.input.addEventListener("keydown", (event) => {
       if (event.key === "Enter") checkAnswer();
     });
+    els.input.addEventListener("input", () => {
+      if (!state.problem || state.problem.answerType !== "number") return;
+      const digits = els.input.value.replace(/\D/g, "").slice(0, 3);
+      els.input.value = [...digits].reduce(
+        (value, digit) => appendDigit(value, digit, MAX_NUMBER),
+        ""
+      );
+    });
     els.rewardClose.addEventListener("click", () => {
       els.reward.classList.remove("is-visible");
       state.rewardActive = false;
       const nextReward = state.rewardQueue.shift();
       if (nextReward) {
-        window.setTimeout(() => showReward(nextReward.type, nextReward.days, nextReward.sticker), 120);
+        window.setTimeout(() => showReward(
+          nextReward.type,
+          nextReward.days,
+          nextReward.sticker,
+          nextReward.extras
+        ), 120);
         return;
       }
       els.input.focus({ preventScroll: true });
     });
-    els.openMap.addEventListener("click", () => openPanel(els.mapPanel));
-    els.openAchievements.addEventListener("click", () => openPanel(els.achievementPanel));
-    els.openSettings.addEventListener("click", () => openPanel(els.settingsPanel));
-    els.openSettingsRail.addEventListener("click", () => openPanel(els.settingsPanel));
+    els.openMap.addEventListener("click", () => openPanel(els.mapPanel, els.openMap));
+    els.openAchievements.addEventListener("click", () => openPanel(els.achievementPanel, els.openAchievements));
+    els.openSettings.addEventListener("click", () => openPanel(els.settingsPanel, els.openSettings));
+    els.openSettingsRail.addEventListener("click", () => openPanel(els.settingsPanel, els.openSettingsRail));
     els.panelCloseButtons.forEach((button) => button.addEventListener("click", closePanels));
     [els.mapPanel, els.achievementPanel, els.settingsPanel].forEach((panel) => {
       panel.addEventListener("click", (event) => {
         if (event.target === panel) closePanels();
       });
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") closePanels();
     });
     els.saveTask.addEventListener("click", () => {
       const nextGoal = Math.max(5, Math.min(20, Number(els.taskGoalInput.value) || 6));
@@ -3608,15 +3421,23 @@
       renderTask();
       renderCheckin();
       renderCalendar();
-      if (state.task.done >= state.task.goal && !state.task.rewarded) maybeShowReward();
+      if (state.task.done >= state.task.goal && !state.task.rewarded) {
+        handleCorrectAnswerRewards(false);
+      }
     });
 
     els.modeButtons.forEach((button) => {
       button.addEventListener("click", () => {
         state.mode = button.dataset.mode;
+        const allowedKinds = getAllowedKinds(state.difficulty, state.mode);
+        if (state.kind !== "mix" && !allowedKinds.includes(state.kind)) {
+          state.kind = "mix";
+          els.kindButtons.forEach((item) => item.classList.toggle("is-active", item.dataset.kind === "mix"));
+        }
         els.modeButtons.forEach((item) => {
           item.classList.toggle("is-active", item === button);
         });
+        syncDifficultyOptions();
         nextProblem();
       });
     });
@@ -3625,7 +3446,7 @@
       button.addEventListener("click", () => {
         state.difficulty = button.dataset.difficulty;
         state.max = difficultySettings[state.difficulty].max;
-        if (state.kind !== "mix" && !difficultySettings[state.difficulty].kinds.includes(state.kind)) {
+        if (state.kind !== "mix" && !getAllowedKinds(state.difficulty, state.mode).includes(state.kind)) {
           state.kind = "mix";
           els.kindButtons.forEach((item) => item.classList.toggle("is-active", item.dataset.kind === "mix"));
         }
