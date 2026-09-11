@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>佐佐的40以内加减法</title>
+  <title>佐佐的100以内加减法</title>
   <style>
     :root {
       --ink: #243244;
@@ -464,6 +464,16 @@
       gap: clamp(8px, 1.7vw, 14px);
       font-size: clamp(2.7rem, 8vw, 5.4rem);
       font-weight: 900;
+    }
+
+    .problem.chain,
+    .problem.compare {
+      font-size: 1rem;
+    }
+
+    .compare-line {
+      column-gap: clamp(8px, 1.4vw, 12px);
+      font-size: clamp(1.55rem, 4.7vw, 3.25rem);
     }
 
     .pattern-track {
@@ -1785,6 +1795,29 @@
       font-weight: 900;
     }
 
+    .place-value-guide {
+      display: grid;
+      gap: 8px;
+    }
+
+    .place-value-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      align-items: center;
+    }
+
+    .place-value-number {
+      min-width: 54px;
+      padding: 7px 9px;
+      border-radius: 8px;
+      color: #21405b;
+      background: rgba(255, 255, 255, 0.86);
+      border: 2px solid rgba(63, 139, 220, 0.2);
+      text-align: center;
+      font-weight: 900;
+    }
+
     .ten-frames {
       display: flex;
       flex-wrap: wrap;
@@ -1983,6 +2016,272 @@
       opacity: 0.72;
     }
 
+    .learning-sheet {
+      width: min(820px, 100%);
+    }
+
+    .learning-intro {
+      margin: -6px 0 18px;
+      color: var(--muted);
+      font-size: 0.88rem;
+      font-weight: 800;
+      line-height: 1.55;
+    }
+
+    .learning-metrics {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .learning-metric {
+      min-width: 0;
+      padding: 14px 10px;
+      border: 1px solid rgba(89, 142, 106, 0.2);
+      border-bottom: 4px solid #79bf8e;
+      border-radius: 6px;
+      background: rgba(235, 249, 237, 0.78);
+      text-align: center;
+    }
+
+    .learning-metric:nth-child(2) {
+      border-bottom-color: #ef927d;
+      background: rgba(255, 238, 231, 0.76);
+    }
+
+    .learning-metric:nth-child(3) {
+      border-bottom-color: #e6b94a;
+      background: rgba(255, 247, 216, 0.82);
+    }
+
+    .learning-metric:nth-child(4) {
+      border-bottom-color: #68a8d5;
+      background: rgba(231, 244, 252, 0.82);
+    }
+
+    .learning-metric b,
+    .learning-metric span {
+      display: block;
+    }
+
+    .learning-metric b {
+      color: #274f38;
+      font-size: 1.45rem;
+      line-height: 1.1;
+    }
+
+    .learning-metric span {
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: 0.76rem;
+      font-weight: 800;
+    }
+
+    .learning-today {
+      margin-bottom: 2px;
+      padding: 15px;
+      border: 1px solid rgba(89, 142, 106, 0.2);
+      border-radius: 6px;
+      background: rgba(238, 249, 232, 0.72);
+    }
+
+    .learning-today h3 {
+      margin-bottom: 5px;
+    }
+
+    .learning-plan-status {
+      margin: 0 0 12px;
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
+    .learning-plan-roles {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .learning-plan-role {
+      min-width: 0;
+      padding: 9px 6px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.76);
+      box-shadow: inset 0 0 0 1px rgba(91, 125, 100, 0.14);
+      text-align: center;
+      font-size: 0.74rem;
+      font-weight: 900;
+    }
+
+    .learning-plan-role b {
+      display: block;
+      margin-top: 3px;
+      color: #31533a;
+      font-size: 1rem;
+    }
+
+    .learning-plan-focus {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 12px;
+    }
+
+    .learning-plan-focus span {
+      padding: 6px 9px;
+      border-radius: 999px;
+      background: rgba(255, 245, 210, 0.82);
+      color: #4c5f4f;
+      font-size: 0.75rem;
+      font-weight: 900;
+    }
+
+    .adaptive-debug-list {
+      display: grid;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .adaptive-debug-item {
+      padding: 10px 12px;
+      border-radius: 6px;
+      background: rgba(246, 250, 244, 0.9);
+      box-shadow: inset 0 0 0 1px rgba(75, 112, 85, 0.16);
+      font-size: 0.74rem;
+      line-height: 1.5;
+    }
+
+    .adaptive-debug-item b,
+    .adaptive-debug-item code {
+      color: #31533a;
+    }
+
+    .learning-section {
+      padding: 16px 0;
+      border-top: 1px solid rgba(91, 125, 100, 0.17);
+    }
+
+    .learning-section h3 {
+      margin: 0 0 10px;
+      color: #31533a;
+      font-size: 1rem;
+    }
+
+    .learning-skill-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
+    }
+
+    .learning-skill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-width: 0;
+      padding: 10px 12px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.72);
+      box-shadow: inset 0 0 0 1px rgba(91, 125, 100, 0.14);
+      font-size: 0.84rem;
+      font-weight: 900;
+    }
+
+    .learning-skill small {
+      flex: 0 0 auto;
+      color: var(--muted);
+      font-size: 0.7rem;
+    }
+
+    .learning-empty {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+
+    .learning-observations {
+      display: grid;
+      gap: 8px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .learning-observations li {
+      position: relative;
+      padding: 11px 12px 11px 38px;
+      border-radius: 6px;
+      background: rgba(255, 245, 210, 0.64);
+      color: #4c5f4f;
+      font-size: 0.84rem;
+      font-weight: 800;
+      line-height: 1.5;
+    }
+
+    .learning-observations li::before {
+      content: "🐕";
+      position: absolute;
+      left: 11px;
+      top: 10px;
+    }
+
+    .learning-debug {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 2px dashed rgba(75, 112, 85, 0.24);
+    }
+
+    .learning-debug[hidden] {
+      display: none;
+    }
+
+    .learning-debug-note {
+      margin: 0 0 10px;
+      color: var(--muted);
+      font-size: 0.76rem;
+      font-weight: 800;
+    }
+
+    .learning-debug-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .learning-debug-card {
+      padding: 13px;
+      border: 1px solid rgba(75, 112, 85, 0.2);
+      border-radius: 6px;
+      background: #fff;
+      font-size: 0.74rem;
+      line-height: 1.55;
+    }
+
+    .learning-debug-card h4 {
+      margin: 0 0 8px;
+      color: #31533a;
+      font-size: 0.88rem;
+    }
+
+    .learning-debug-card dl {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 4px 10px;
+      margin: 0;
+    }
+
+    .learning-debug-card dt {
+      color: var(--muted);
+    }
+
+    .learning-debug-card dd {
+      margin: 0;
+      font-weight: 900;
+      text-align: right;
+    }
+
     @media (max-width: 860px) {
       .workspace {
         grid-template-columns: 1fr;
@@ -2032,6 +2331,23 @@
       .settings-section .segmented,
       .settings-section.types .segmented {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .learning-metrics {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .learning-plan-roles {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .learning-skill-list,
+      .learning-debug-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .learning-metric {
+        padding: 12px 8px;
       }
     }
     .hero {
@@ -2302,6 +2618,19 @@
       white-space: nowrap;
       border: 0;
     }
+
+    @media (max-width: 560px) {
+      .problem.chain {
+        padding-left: 8px;
+        padding-right: 8px;
+      }
+
+      .problem.chain .equation-line {
+        flex-wrap: nowrap;
+        gap: 4px;
+        font-size: 1.9rem;
+      }
+    }
   </style>
 </head>
 <body>
@@ -2329,11 +2658,11 @@
           <div class="control-group">
             <div class="control-label">难度</div>
             <div class="segmented" aria-label="选择难度">
-              <button type="button" class="is-active" data-difficulty="easy">🐾 启航</button>
-              <button type="button" data-difficulty="medium">🌈 巡航</button>
+              <button type="button" data-difficulty="easy">🐾 启航</button>
+              <button type="button" class="is-active" data-difficulty="medium">🌈 巡航</button>
               <button type="button" data-difficulty="hard">🏅 冲刺</button>
             </div>
-            <p class="control-helper" id="difficultyHelper">20 以内：算式、找缺口、规律和故事题。</p>
+            <p class="control-helper" id="difficultyHelper">100 以内日常主练：包含进位、退位、比大小和连续计算。</p>
           </div>
           <button class="settings-quick" type="button" id="openSettings">⚙️ 选题型和运算</button>
         </div>
@@ -2355,6 +2684,7 @@
             id="answerInput"
             type="text"
             inputmode="numeric"
+            maxlength="3"
             aria-label="答案"
             autocomplete="off"
           >
@@ -2383,6 +2713,9 @@
         </button>
         <button class="portal-button" type="button" id="openAchievements">
           <span class="portal-icon">🏆</span><span>我的成就<small>星星能量、连对和练习记录</small></span><span class="portal-arrow">›</span>
+        </button>
+        <button class="portal-button" type="button" id="openLearning">
+          <span class="portal-icon">📊</span><span>学习成长<small>家长查看最近练习和系统观察</small></span><span class="portal-arrow">›</span>
         </button>
         <button class="portal-button" type="button" id="openSettingsRail">
           <span class="portal-icon">⚙️</span><span>冒险设置<small>运算方式和综合题型</small></span><span class="portal-arrow">›</span>
@@ -2482,6 +2815,45 @@
     </section>
   </div>
 
+  <div class="panel-modal" id="learningPanel" role="dialog" aria-modal="true" aria-labelledby="learningPanelTitle" hidden>
+    <section class="panel-sheet learning-sheet">
+      <div class="panel-sheet-head"><h2 id="learningPanelTitle">📊 学习成长</h2><button class="panel-close" type="button" data-close-panel aria-label="关闭">×</button></div>
+      <p class="learning-intro">这里记录最近的练习情况，帮助家长了解哪些技能已经稳定，哪些适合继续练习。数据只保存在当前浏览器。</p>
+      <div class="learning-metrics" aria-label="最近7天学习概览">
+        <div class="learning-metric"><b id="learningDays">0</b><span>练习天数</span></div>
+        <div class="learning-metric"><b id="learningQuestions">0</b><span>完成题数</span></div>
+        <div class="learning-metric"><b id="learningFirstTry">—</b><span>首次答对率</span></div>
+        <div class="learning-metric"><b id="learningHints">0</b><span>使用提示</span></div>
+      </div>
+      <section class="learning-section learning-today">
+        <h3>今天怎么练</h3>
+        <p class="learning-plan-status" id="learningPlanStatus">正在准备今天的均衡练习。</p>
+        <div class="learning-plan-roles" aria-label="今日练习安排">
+          <div class="learning-plan-role">🌱 热身<b id="learningPlanWarmup">0</b></div>
+          <div class="learning-plan-role">🎯 主练<b id="learningPlanCore">0</b></div>
+          <div class="learning-plan-role">🔄 复练<b id="learningPlanReview">0</b></div>
+          <div class="learning-plan-role">🚀 挑战<b id="learningPlanChallenge">0</b></div>
+        </div>
+        <div class="learning-plan-focus" id="learningPlanFocus"></div>
+        <ul class="learning-observations" id="learningPlanObservations"></ul>
+      </section>
+      <section class="learning-section"><h3>已经很熟练</h3><div class="learning-skill-list" id="learningStrong"></div></section>
+      <section class="learning-section"><h3>正在进步</h3><div class="learning-skill-list" id="learningGrowing"></div></section>
+      <section class="learning-section"><h3>建议继续练</h3><div class="learning-skill-list" id="learningPractice"></div></section>
+      <section class="learning-section"><h3>系统观察</h3><ul class="learning-observations" id="learningObservations"></ul></section>
+      <section class="learning-debug" id="learningDebug" hidden>
+        <h3>开发调试详情</h3>
+        <p class="learning-debug-note">仅在网址带有 ?learningDebug=1 时显示，不影响儿童正常页面。</p>
+        <div class="adaptive-debug-list" id="adaptiveDebugPlan"></div>
+        <div class="learning-debug-grid" id="learningDebugGrid"></div>
+      </section>
+    </section>
+  </div>
+
+  <script src="problem-generator.js"></script>
+  <script src="app-state.js"></script>
+  <script src="learning-analytics.js"></script>
+  <script src="adaptive-planner.js"></script>
   <script>
     const memoryStore = {};
     const storage = {
@@ -2502,39 +2874,54 @@
           // Fall back to memory storage when a browser blocks localStorage.
         }
         memoryStore[key] = value;
+      },
+      removeItem(key) {
+        try {
+          if (window.localStorage) {
+            window.localStorage.removeItem(key);
+            return;
+          }
+        } catch {
+          // Fall back to memory storage when a browser blocks localStorage.
+        }
+        delete memoryStore[key];
       }
     };
 
-    const difficultySettings = {
-      easy: {
-        max: 20,
-        label: "启航",
-        description: "20 以内：算式、找缺口、规律和故事题。",
-        kinds: ["normal", "missing", "pattern", "story"]
-      },
-      medium: {
-        max: 40,
-        label: "巡航",
-        description: "40 以内：加入比大小和两步题，练习更灵活。",
-        kinds: ["normal", "missing", "compare", "pattern", "chain", "story"]
-      },
-      hard: {
-        max: 40,
-        label: "冲刺",
-        description: "40 以内综合闯关：挑战缺口、规律、两步题和分组。",
-        kinds: ["missing", "compare", "pattern", "chain", "group", "story"]
-      }
-    };
-
-    const kindLabels = {
-      normal: "普通算式",
-      missing: "找缺口",
-      compare: "比大小",
-      story: "故事题",
-      chain: "两步题",
-      pattern: "规律题",
-      group: "分组加法"
-    };
+    const {
+      MAX_NUMBER,
+      difficultySettings,
+      kindLabels,
+      generateProblem,
+      generatePracticeSequence,
+      getProgressiveHint,
+      getAllowedKinds,
+      appendDigit
+    } = window.MathProblemGenerator;
+    const { clampDailyGoal, resolveDailyTask } = window.MathAppState;
+    const {
+      PROFICIENCY_LABELS,
+      PROFICIENCY_ICONS,
+      loadLearningProfile,
+      saveLearningProfile,
+      recordLearningEvent,
+      getLearningProfileSummary,
+      getSkillDebugDetails,
+      getSkillEvaluation,
+      getSkillPriorityScores
+    } = window.MathLearningAnalytics;
+    const {
+      ADAPTIVE_CONFIG,
+      STORAGE_KEY: ADAPTIVE_PLAN_STORAGE_KEY,
+      readCurrentAdaptivePlan,
+      loadOrCreateAdaptivePlan,
+      saveCurrentAdaptivePlan,
+      getCurrentPlanProblem,
+      markCurrentPlanProblemCompleted,
+      isPlanComplete,
+      clearCurrentAdaptivePlan,
+      summarizeAdaptivePlan
+    } = window.MathAdaptivePlanner;
 
     const missionCatalog = [
       {
@@ -2592,13 +2979,16 @@
 
     const state = {
       mode: "mix",
-      difficulty: "easy",
+      difficulty: "medium",
       kind: "mix",
-      max: 20,
+      max: 100,
       score: 0,
       streak: 0,
       completed: 0,
       attempts: 0,
+      problemQueue: [],
+      problemQueueKey: "",
+      adaptivePlan: null,
       history: [],
       problem: null,
       task: null,
@@ -2608,7 +2998,14 @@
       streakRewards: {},
       rewardQueue: [],
       rewardActive: false,
-      lastEncouragement: ""
+      lastEncouragement: "",
+      learningProfile: null,
+      learningSessionId: createSessionId(),
+      learningEventCounter: 0,
+      hintsUsed: 0,
+      maxHintLevelUsed: 0,
+      problemCompleted: false,
+      questionTiming: null
     };
 
     const els = {
@@ -2666,12 +3063,261 @@
       mapPanel: document.querySelector("#mapPanel"),
       achievementPanel: document.querySelector("#achievementPanel"),
       settingsPanel: document.querySelector("#settingsPanel"),
+      learningPanel: document.querySelector("#learningPanel"),
       openMap: document.querySelector("#openMap"),
       openAchievements: document.querySelector("#openAchievements"),
+      openLearning: document.querySelector("#openLearning"),
       openSettings: document.querySelector("#openSettings"),
       openSettingsRail: document.querySelector("#openSettingsRail"),
-      panelCloseButtons: document.querySelectorAll("[data-close-panel]")
+      panelCloseButtons: document.querySelectorAll("[data-close-panel]"),
+      learningDays: document.querySelector("#learningDays"),
+      learningQuestions: document.querySelector("#learningQuestions"),
+      learningFirstTry: document.querySelector("#learningFirstTry"),
+      learningHints: document.querySelector("#learningHints"),
+      learningStrong: document.querySelector("#learningStrong"),
+      learningGrowing: document.querySelector("#learningGrowing"),
+      learningPractice: document.querySelector("#learningPractice"),
+      learningObservations: document.querySelector("#learningObservations"),
+      learningPlanStatus: document.querySelector("#learningPlanStatus"),
+      learningPlanWarmup: document.querySelector("#learningPlanWarmup"),
+      learningPlanCore: document.querySelector("#learningPlanCore"),
+      learningPlanReview: document.querySelector("#learningPlanReview"),
+      learningPlanChallenge: document.querySelector("#learningPlanChallenge"),
+      learningPlanFocus: document.querySelector("#learningPlanFocus"),
+      learningPlanObservations: document.querySelector("#learningPlanObservations"),
+      learningDebug: document.querySelector("#learningDebug"),
+      learningDebugGrid: document.querySelector("#learningDebugGrid"),
+      adaptiveDebugPlan: document.querySelector("#adaptiveDebugPlan")
     };
+
+    function createSessionId() {
+      if (window.crypto && typeof window.crypto.randomUUID === "function") {
+        return window.crypto.randomUUID();
+      }
+      return `session-${Date.now()}-${Math.random().toString(36).slice(2)}`;
+    }
+
+    function anyPanelOpen() {
+      return [els.mapPanel, els.achievementPanel, els.settingsPanel, els.learningPanel]
+        .some((panel) => panel.classList.contains("is-visible"));
+    }
+
+    function canRunQuestionTimer() {
+      return document.visibilityState === "visible" && document.hasFocus() && !anyPanelOpen() && !state.rewardActive;
+    }
+
+    function pauseQuestionTimer() {
+      const timing = state.questionTiming;
+      if (!timing || timing.activeStartedAt === null) return;
+      timing.activeMilliseconds += performance.now() - timing.activeStartedAt;
+      timing.activeStartedAt = null;
+    }
+
+    function resumeQuestionTimer() {
+      const timing = state.questionTiming;
+      if (!timing || timing.activeStartedAt !== null || state.problemCompleted || !canRunQuestionTimer()) return;
+      timing.activeStartedAt = performance.now();
+    }
+
+    function startQuestionTimer() {
+      state.questionTiming = {
+        wallStartedAt: Date.now(),
+        activeMilliseconds: 0,
+        activeStartedAt: null
+      };
+      resumeQuestionTimer();
+    }
+
+    function finishQuestionTimer() {
+      pauseQuestionTimer();
+      const timing = state.questionTiming || { wallStartedAt: Date.now(), activeMilliseconds: 0 };
+      return {
+        responseTimeSeconds: Math.round(timing.activeMilliseconds / 100) / 10,
+        rawResponseTimeSeconds: Math.round((Date.now() - timing.wallStartedAt) / 100) / 10
+      };
+    }
+
+    function initializeLearningProfile() {
+      state.learningProfile = loadLearningProfile(storage);
+      saveLearningProfile(storage, state.learningProfile);
+      window.zuozuoLearningDebug = {
+        getProfile: () => state.learningProfile,
+        getSkillEvaluation: (skillTag) => getSkillEvaluation(state.learningProfile, skillTag),
+        getSkillDetails: (skillTag) => getSkillDebugDetails(state.learningProfile, skillTag),
+        getSummary: () => getLearningProfileSummary(state.learningProfile),
+        getSkillPriorityScores: () => getSkillPriorityScores(state.learningProfile)
+      };
+      window.zuozuoAdaptiveDebug = {
+        getCurrentPlan: () => state.adaptivePlan,
+        getPlanSummary: () => summarizeAdaptivePlan(state.adaptivePlan),
+        clearCurrentPlan: () => resetAdaptivePlan()
+      };
+    }
+
+    function recordCurrentLearningEvent() {
+      const metadata = state.problem.metadata;
+      const timing = finishQuestionTimer();
+      state.learningEventCounter += 1;
+      const timestamp = new Date().toISOString();
+      const result = recordLearningEvent(state.learningProfile, {
+        eventId: metadata.adaptiveProblemId
+          ? `adaptive:${metadata.adaptiveProblemId}`
+          : `${state.learningSessionId}:${state.learningEventCounter}:${Date.now()}`,
+        timestamp,
+        difficulty: state.difficulty,
+        questionType: metadata.questionType,
+        skillTags: metadata.skillTags,
+        difficultyBand: metadata.difficultyBand,
+        cognitiveLoad: metadata.cognitiveLoad,
+        stepCount: metadata.stepCount,
+        requiresCarry: metadata.requiresCarry,
+        requiresBorrow: metadata.requiresBorrow,
+        operationMode: metadata.operationMode,
+        firstTryCorrect: state.attempts === 0,
+        totalAttempts: state.attempts + 1,
+        hintsUsed: state.hintsUsed,
+        maxHintLevelUsed: state.maxHintLevelUsed,
+        finalCorrect: true,
+        responseTimeSeconds: timing.responseTimeSeconds,
+        rawResponseTimeSeconds: timing.rawResponseTimeSeconds,
+        sessionId: state.learningSessionId,
+        dateKey: todayKey(),
+        problemId: metadata.adaptiveProblemId
+      });
+      state.learningProfile = result.profile;
+      saveLearningProfile(storage, state.learningProfile);
+    }
+
+    function formatLearningPercent(value, hasSamples = true) {
+      return hasSamples ? `${Math.round(value * 100)}%` : "—";
+    }
+
+    function renderLearningSkillList(container, skills, emptyText) {
+      container.innerHTML = "";
+      if (!skills.length) {
+        const empty = document.createElement("p");
+        empty.className = "learning-empty";
+        empty.textContent = emptyText;
+        container.appendChild(empty);
+        return;
+      }
+      skills.slice(0, 8).forEach((skill) => {
+        const row = document.createElement("div");
+        row.className = "learning-skill";
+        const label = document.createElement("span");
+        label.textContent = `${PROFICIENCY_ICONS[skill.proficiencyStatus]} ${skill.label}`;
+        const note = document.createElement("small");
+        const confidenceLabel = { low: "低", medium: "中", high: "高" }[skill.confidence];
+        note.textContent = `${skill.recentSampleCount}题 · ${confidenceLabel}信心`;
+        row.append(label, note);
+        container.appendChild(row);
+      });
+    }
+
+    function renderLearningDebugCard(skillTag) {
+      const details = getSkillDebugDetails(state.learningProfile, skillTag);
+      const card = document.createElement("article");
+      card.className = "learning-debug-card";
+      const history = details.recentHistory.map((event) => event.firstTryCorrect ? "✓" : `尝试${event.totalAttempts}`).join(" · ") || "暂无";
+      const bandText = ["warmup", "core", "challenge"].map((band) => {
+        const stats = details.difficultyBands[band];
+        return `${band}:${stats.sampleCount}/${formatLearningPercent(stats.firstTryRate, stats.sampleCount > 0)}`;
+      }).join(" · ");
+      card.innerHTML = `
+        <h4>${details.label}<br><code>${skillTag}</code></h4>
+        <dl>
+          <dt>样本 / 近期</dt><dd>${details.sampleCount} / ${details.recentSampleCount}</dd>
+          <dt>活跃天数（累计/近期）</dt><dd>${details.activeDays} / ${details.recentActiveDays}</dd>
+          <dt>首次答对</dt><dd>${formatLearningPercent(details.firstTryRate, details.recentSampleCount > 0)}</dd>
+          <dt>提示 / 高级提示</dt><dd>${formatLearningPercent(details.hintRate, details.recentSampleCount > 0)} / ${formatLearningPercent(details.highHintRate, details.recentSampleCount > 0)}</dd>
+          <dt>平均尝试</dt><dd>${details.averageAttempts || "—"}</dd>
+          <dt>熟练度</dt><dd>${PROFICIENCY_LABELS[details.proficiencyStatus]} (${details.proficiencyStatus})</dd>
+          <dt>难度匹配</dt><dd>${details.difficultyFit}</dd>
+          <dt>建议</dt><dd>${details.recommendedAction}</dd>
+          <dt>置信度</dt><dd>${details.confidence} (${details.confidenceScore})</dd>
+        </dl>
+        <p><b>难度分布：</b>${bandText}</p>
+        <p><b>近期：</b>${history}</p>`;
+      return card;
+    }
+
+    function renderAdaptivePlanSummary() {
+      const summary = summarizeAdaptivePlan(state.adaptivePlan);
+      els.learningPlanWarmup.textContent = summary.counts.warmup || 0;
+      els.learningPlanCore.textContent = summary.counts.core || 0;
+      els.learningPlanReview.textContent = summary.counts.review || 0;
+      els.learningPlanChallenge.textContent = summary.counts.challenge || 0;
+      els.learningPlanStatus.textContent = summary.personalized
+        ? `今天共 ${state.adaptivePlan.targetCount} 题，学习记录已参与今天的安排。`
+        : "今天以均衡练习为主，随着练习积累会逐渐更懂佐佐。";
+
+      els.learningPlanFocus.innerHTML = "";
+      summary.focusSkills.forEach((skill) => {
+        const item = document.createElement("span");
+        item.textContent = `今日重点 · ${skill.label}`;
+        els.learningPlanFocus.appendChild(item);
+      });
+
+      els.learningPlanObservations.innerHTML = "";
+      summary.observations.forEach((text) => {
+        const item = document.createElement("li");
+        item.textContent = text;
+        els.learningPlanObservations.appendChild(item);
+      });
+    }
+
+    function renderAdaptiveDebugPlan() {
+      els.adaptiveDebugPlan.innerHTML = "";
+      if (!state.adaptivePlan) return;
+      state.adaptivePlan.items.forEach((item, index) => {
+        const metadata = item.problem.metadata;
+        const evaluation = metadata.skillEvaluation;
+        const sourceEvaluation = metadata.selectionSourceEvaluation;
+        const sourceText = metadata.selectionSourceSkill !== metadata.selectedSkillTag
+          ? `<br>source: <code>${metadata.selectionSourceSkill}</code> · ${sourceEvaluation.proficiencyStatus} · ${sourceEvaluation.difficultyFit} · ${sourceEvaluation.recommendedAction} · ${sourceEvaluation.confidence}`
+          : "";
+        const row = document.createElement("div");
+        row.className = "adaptive-debug-item";
+        row.innerHTML = `<b>Q${index + 1} · ${item.problem.prompt}</b><br>` +
+          `role: <code>${metadata.selectionRole}</code> · skill: <code>${metadata.selectedSkillTag}</code> · ` +
+          `band/load: <code>${metadata.difficultyBand}/${metadata.cognitiveLoad}</code><br>` +
+          `reason: ${metadata.selectionReason}<br>` +
+          `skill state: ${evaluation.proficiencyStatus} · ${evaluation.difficultyFit} · ` +
+          `${evaluation.recommendedAction} · ${evaluation.confidence}${sourceText}`;
+        els.adaptiveDebugPlan.appendChild(row);
+      });
+    }
+
+    function renderLearningReport() {
+      const summary = getLearningProfileSummary(state.learningProfile);
+      const recent = summary.recentSevenDays;
+      els.learningDays.textContent = recent.practiceDays;
+      els.learningQuestions.textContent = recent.questionsCompleted;
+      els.learningFirstTry.textContent = formatLearningPercent(recent.firstTryCorrectRate, recent.questionsCompleted > 0);
+      els.learningHints.textContent = recent.hintsUsed;
+      renderAdaptivePlanSummary();
+      renderLearningSkillList(els.learningStrong, summary.categories.strong, "积累更多跨日练习后，会在这里显示稳定掌握的技能。");
+      renderLearningSkillList(els.learningGrowing, summary.categories.growing, "目前还没有足够数据形成这一判断。");
+      renderLearningSkillList(els.learningPractice, summary.categories.practice, "目前还没有足够数据形成这一判断。");
+      els.learningObservations.innerHTML = "";
+      summary.observations.forEach((text) => {
+        const item = document.createElement("li");
+        item.textContent = text;
+        els.learningObservations.appendChild(item);
+      });
+
+      const debugEnabled = new URLSearchParams(window.location.search).get("learningDebug") === "1";
+      els.learningDebug.hidden = !debugEnabled;
+      els.learningDebugGrid.innerHTML = "";
+      if (debugEnabled) {
+        renderAdaptiveDebugPlan();
+        const priority = ["borrow_subtraction", "gap_two_step"];
+        const remaining = Object.keys(state.learningProfile.skillStats).filter((tag) => !priority.includes(tag));
+        [...priority, ...remaining].forEach((skillTag) => {
+          els.learningDebugGrid.appendChild(renderLearningDebugCard(skillTag));
+        });
+      }
+    }
 
     function randomInt(min, max) {
       return Math.floor(Math.random() * (max - min + 1)) + min;
@@ -2688,7 +3334,7 @@
 
     function syncDifficultyOptions() {
       const settings = difficultySettings[state.difficulty];
-      const allowedKinds = settings.kinds;
+      const allowedKinds = getAllowedKinds(state.difficulty, state.mode);
       els.difficultyHelper.textContent = settings.description;
       els.kindHelper.textContent = `综合随机会从 ${settings.label} 难度适合的题型里出题。`;
 
@@ -2701,17 +3347,31 @@
       });
     }
 
-    function openPanel(panel) {
+    let panelReturnFocus = null;
+
+    function openPanel(panel, trigger) {
+      pauseQuestionTimer();
+      panelReturnFocus = trigger || document.activeElement;
       panel.hidden = false;
       panel.classList.add("is-visible");
+      window.requestAnimationFrame(() => {
+        const focusTarget = panel.querySelector("[data-close-panel], button, input");
+        if (focusTarget) focusTarget.focus();
+      });
     }
 
     function closePanels() {
-      [els.mapPanel, els.achievementPanel, els.settingsPanel].forEach((panel) => {
+      const hadVisiblePanel = [els.mapPanel, els.achievementPanel, els.settingsPanel, els.learningPanel]
+        .some((panel) => panel.classList.contains("is-visible"));
+      [els.mapPanel, els.achievementPanel, els.settingsPanel, els.learningPanel].forEach((panel) => {
         panel.classList.remove("is-visible");
         panel.hidden = true;
       });
-      els.input.focus({ preventScroll: true });
+      if (!hadVisiblePanel) return;
+      const focusTarget = panelReturnFocus && panelReturnFocus.isConnected ? panelReturnFocus : els.input;
+      focusTarget.focus({ preventScroll: true });
+      panelReturnFocus = null;
+      resumeQuestionTimer();
     }
 
     function todayKey() {
@@ -2743,7 +3403,9 @@
 
     function loadTask() {
       const taskVersion = storage.getItem("zuozuoTaskVersion");
-      const savedGoal = taskVersion === "2" ? Number(storage.getItem("zuozuoDailyGoal")) || 6 : 6;
+      const savedGoal = taskVersion === "2"
+        ? clampDailyGoal(storage.getItem("zuozuoDailyGoal"), 6)
+        : 6;
       const date = todayKey();
       const saved = taskVersion === "2" ? JSON.parse(storage.getItem("zuozuoDailyTask") || "null") : null;
       state.checkins = JSON.parse(storage.getItem("zuozuoCheckins") || "[]");
@@ -2751,27 +3413,7 @@
       state.streakRewards = JSON.parse(storage.getItem("zuozuoStreakRewards") || "{}");
       state.dailyMission = getTodayMission();
 
-      if (saved && saved.date === date) {
-        state.task = {
-          date,
-          goal: saved.goal || Math.min(8, Math.max(5, savedGoal)),
-          done: saved.done || 0,
-          rewarded: Boolean(saved.rewarded),
-          bonusDone: saved.bonusDone || 0,
-          bonusRewarded: Boolean(saved.bonusRewarded),
-          stickerAwarded: Boolean(saved.stickerAwarded)
-        };
-      } else {
-        state.task = {
-          date,
-          goal: Math.min(8, Math.max(5, savedGoal)),
-          done: 0,
-          rewarded: false,
-          bonusDone: 0,
-          bonusRewarded: false,
-          stickerAwarded: false
-        };
-      }
+      state.task = resolveDailyTask(date, savedGoal, saved);
 
       els.taskGoalInput.value = state.task.goal;
       if (state.task.done >= state.task.goal) {
@@ -2794,306 +3436,68 @@
       storage.setItem("zuozuoStreakRewards", JSON.stringify(state.streakRewards));
     }
 
+    function adaptiveOptions() {
+      return {
+        mode: state.mode,
+        difficulty: state.difficulty,
+        kind: state.kind
+      };
+    }
+
+    function syncActiveSettingButtons() {
+      els.modeButtons.forEach((button) => button.classList.toggle("is-active", button.dataset.mode === state.mode));
+      els.difficultyButtons.forEach((button) => button.classList.toggle("is-active", button.dataset.difficulty === state.difficulty));
+      els.kindButtons.forEach((button) => button.classList.toggle("is-active", button.dataset.kind === state.kind));
+    }
+
+    function restoreAdaptivePlanSettings() {
+      const saved = readCurrentAdaptivePlan(storage);
+      if (!saved || saved.dateKey !== todayKey() || saved.dailyGoal !== state.task.goal || isPlanComplete(saved)) return;
+      const settings = saved.settings || {};
+      if (!difficultySettings[settings.difficulty] || !["add", "sub", "mix"].includes(settings.mode)) return;
+      if (!getAllowedKinds(settings.difficulty, settings.mode).includes(settings.kind) && settings.kind !== "mix") return;
+      state.difficulty = settings.difficulty;
+      state.mode = settings.mode;
+      state.kind = settings.kind || "mix";
+      state.max = difficultySettings[state.difficulty].max;
+      state.adaptivePlan = saved;
+      syncActiveSettingButtons();
+    }
+
+    function resetAdaptivePlan() {
+      state.adaptivePlan = null;
+      state.problemQueue = [];
+      state.problemQueueKey = "";
+      clearCurrentAdaptivePlan(storage);
+    }
+
+    function nextAdaptivePlanSize() {
+      const remaining = Math.max(0, state.task.goal - state.task.done);
+      return remaining || ADAPTIVE_CONFIG.defaultPlanSize;
+    }
+
+    function ensureAdaptivePlan() {
+      if (state.adaptivePlan && isPlanComplete(state.adaptivePlan)) resetAdaptivePlan();
+      state.adaptivePlan = loadOrCreateAdaptivePlan(
+        storage,
+        adaptiveOptions(),
+        state.adaptivePlan ? state.adaptivePlan.targetCount : nextAdaptivePlanSize(),
+        state.task.goal,
+        state.learningProfile
+      );
+      return state.adaptivePlan;
+    }
+
+    function completeCurrentAdaptiveProblem() {
+      const problemId = state.problem && state.problem.metadata.adaptiveProblemId;
+      if (!problemId || !state.adaptivePlan) return;
+      markCurrentPlanProblemCompleted(state.adaptivePlan, problemId);
+      saveCurrentAdaptivePlan(storage, state.adaptivePlan);
+    }
+
     function makeProblem() {
-      const op = state.mode === "mix"
-        ? (Math.random() > 0.5 ? "add" : "sub")
-        : state.mode;
-
-      const allowedKinds = difficultySettings[state.difficulty].kinds;
-      const kind = state.kind === "mix"
-        ? allowedKinds[randomInt(0, allowedKinds.length - 1)]
-        : state.kind;
-
-      if (kind === "compare") return makeCompareProblem(op);
-      if (kind === "story") return makeStoryProblem(op);
-      if (kind === "chain") return makeChainProblem();
-      if (kind === "pattern") return makePatternProblem();
-      if (kind === "group") return makeGroupProblem();
-      if (kind === "missing") return makeMissingProblem(op);
-      return makeNormalProblem(op);
-    }
-
-    function makeBaseNumbers(op) {
-      if (op === "add") {
-        const target = randomInt(Math.min(11, state.max), state.max);
-        const left = randomInt(Math.max(2, target - 18), target - 1);
-        const right = target - left;
-        return { left, right, operator: "+", answer: left + right };
-      }
-
-      const left = randomInt(Math.min(11, state.max), state.max);
-      const right = randomInt(1, left);
-      return { left, right, operator: "-", answer: left - right };
-    }
-
-    function makeNormalProblem(op) {
-      const base = makeBaseNumbers(op);
-      return {
-        ...base,
-        kind: "normal",
-        answerType: "number",
-        prompt: `${base.left} ${base.operator} ${base.right} = ?`,
-        html: `<span>${base.left}</span><span>${base.operator}</span><span>${base.right}</span><span>=</span><span>?</span>`
-      };
-    }
-
-    function makeMissingProblem(op) {
-      if (state.max >= 40 && Math.random() > 0.25) {
-        return makeTwoStepMissingProblem();
-      }
-
-      const base = makeBaseNumbers(op);
-      const missingSide = randomInt(0, 1) === 0 ? "left" : "right";
-      const answer = base[missingSide];
-      const left = missingSide === "left" ? `<span class="blank">?</span>` : `<span>${base.left}</span>`;
-      const right = missingSide === "right" ? `<span class="blank">?</span>` : `<span>${base.right}</span>`;
-
-      return {
-        ...base,
-        kind: "missing",
-        answer,
-        answerType: "number",
-        prompt: `${missingSide === "left" ? "?" : base.left} ${base.operator} ${missingSide === "right" ? "?" : base.right} = ${base.answer}`,
-        html: `${left}<span>${base.operator}</span>${right}<span>=</span><span>${base.answer}</span>`
-      };
-    }
-
-    function makeTwoStepMissingProblem() {
-      const patterns = [
-        () => {
-          const answer = randomInt(8, 20);
-          const a = randomInt(4, 14);
-          const b = randomInt(4, 14);
-          const total = answer + a + b;
-          if (total > state.max) return null;
-          return {
-            answer,
-            prompt: `? + ${a} + ${b} = ${total}`,
-            html: `<span class="blank">?</span><span>+</span><span>${a}</span><span>+</span><span>${b}</span><span>=</span><span>${total}</span>`,
-            hintText: `从 ${total} 往回想：先减 ${b}，再减 ${a}。`
-          };
-        },
-        () => {
-          const a = randomInt(8, 22);
-          const answer = randomInt(3, 14);
-          const b = randomInt(4, 14);
-          const total = a + answer + b;
-          if (total > state.max) return null;
-          return {
-            answer,
-            prompt: `${a} + ? + ${b} = ${total}`,
-            html: `<span>${a}</span><span>+</span><span class="blank">?</span><span>+</span><span>${b}</span><span>=</span><span>${total}</span>`,
-            hintText: `先把 ${a} 和 ${b} 合起来，再看还差多少到 ${total}。`
-          };
-        },
-        () => {
-          const total = randomInt(8, 30);
-          const a = randomInt(6, 18);
-          const b = randomInt(4, 16);
-          const answer = total + b - a;
-          if (answer < 1 || answer > state.max) return null;
-          return {
-            answer,
-            prompt: `${a} + ? - ${b} = ${total}`,
-            html: `<span>${a}</span><span>+</span><span class="blank">?</span><span>−</span><span>${b}</span><span>=</span><span>${total}</span>`,
-            hintText: `先从 ${total} 往回加 ${b}，再减 ${a}。`
-          };
-        },
-        () => {
-          const start = randomInt(22, state.max);
-          const answer = randomInt(3, 16);
-          const b = randomInt(3, 14);
-          const total = start - answer - b;
-          if (total < 0) return null;
-          return {
-            answer,
-            prompt: `${start} - ? - ${b} = ${total}`,
-            html: `<span>${start}</span><span>−</span><span class="blank">?</span><span>−</span><span>${b}</span><span>=</span><span>${total}</span>`,
-            hintText: `从 ${start} 先减到 ${total + b}，中间少掉的就是神秘数。`
-          };
-        },
-        () => {
-          const start = randomInt(18, state.max);
-          const a = randomInt(4, 14);
-          const total = randomInt(8, 32);
-          const answer = total - start + a;
-          if (answer < 1 || answer > 18) return null;
-          return {
-            answer,
-            prompt: `${start} - ${a} + ? = ${total}`,
-            html: `<span>${start}</span><span>−</span><span>${a}</span><span>+</span><span class="blank">?</span><span>=</span><span>${total}</span>`,
-            hintText: `先算 ${start} - ${a}，再看还差多少到 ${total}。`
-          };
-        }
-      ];
-
-      for (let i = 0; i < 20; i += 1) {
-        const candidate = patterns[randomInt(0, patterns.length - 1)]();
-        if (candidate) {
-          return {
-            kind: "missing",
-            answerType: "number",
-            operator: "+",
-            left: 0,
-            right: 0,
-            ...candidate
-          };
-        }
-      }
-
-      const base = makeBaseNumbers(Math.random() > 0.5 ? "add" : "sub");
-      return {
-        ...base,
-        kind: "missing",
-        answer: base.left,
-        answerType: "number",
-        prompt: `? ${base.operator} ${base.right} = ${base.answer}`,
-        html: `<span class="blank">?</span><span>${base.operator}</span><span>${base.right}</span><span>=</span><span>${base.answer}</span>`
-      };
-    }
-
-    function makeCompareProblem(op) {
-      const first = makeBaseNumbers(op).answer;
-      const secondOp = state.mode === "mix" ? (Math.random() > 0.5 ? "add" : "sub") : op;
-      const second = makeBaseNumbers(secondOp).answer;
-      const answer = first > second ? ">" : first < second ? "<" : "=";
-
-      return {
-        kind: "compare",
-        answer,
-        answerType: "symbol",
-        prompt: `${first} ? ${second}`,
-        html: `<span>${first}</span><span class="blank">?</span><span>${second}</span>`,
-        hintText: `${first} 和 ${second} 谁更大？一样大就选 =。`
-      };
-    }
-
-    function makeStoryProblem(op) {
-      const base = makeBaseNumbers(op);
-      const addStories = [
-        `火箭已经收集了 ${base.left} 颗星星，又找到 ${base.right} 颗，现在一共有几颗？`,
-        `小积木塔有 ${base.left} 块，再放上 ${base.right} 块，一共有几块？`
-      ];
-      const subStories = [
-        `佐佐有 ${base.left} 个数字贴纸，送给朋友 ${base.right} 个，还剩几个？`,
-        `小火箭带了 ${base.left} 颗能量豆，用掉 ${base.right} 颗，还剩几颗？`
-      ];
-      const pool = base.operator === "+" ? addStories : subStories;
-      const story = pool[randomInt(0, pool.length - 1)];
-
-      return {
-        ...base,
-        kind: "story",
-        answerType: "number",
-        prompt: story,
-        html: story
-      };
-    }
-
-    function makeChainProblem() {
-      const variants = [
-        () => {
-          const first = randomInt(8, Math.min(24, state.max - 8));
-          const second = randomInt(4, Math.min(16, state.max - first));
-          const subtotal = first + second;
-          const third = randomInt(3, Math.min(16, subtotal));
-          return {
-            answer: subtotal - third,
-            prompt: `${first} + ${second} - ${third} = ?`,
-            html: `<span>${first}</span><span>+</span><span>${second}</span><span>−</span><span>${third}</span><span>=</span><span>?</span>`,
-            hintText: `先算 ${first} + ${second}，再减 ${third}。`
-          };
-        },
-        () => {
-          const first = randomInt(18, state.max);
-          const second = randomInt(3, Math.min(16, first));
-          const subtotal = first - second;
-          const third = randomInt(3, Math.min(16, state.max - subtotal));
-          return {
-            answer: subtotal + third,
-            prompt: `${first} - ${second} + ${third} = ?`,
-            html: `<span>${first}</span><span>−</span><span>${second}</span><span>+</span><span>${third}</span><span>=</span><span>?</span>`,
-            hintText: `先算 ${first} - ${second}，再加 ${third}。`
-          };
-        }
-      ];
-      const chain = variants[randomInt(0, variants.length - 1)]();
-
-      return {
-        kind: "chain",
-        ...chain,
-        answerType: "number",
-        operator: "+"
-      };
-    }
-
-    function makePatternProblem() {
-      const animals = ["🐟", "🐸", "🐌", "🐝", "🦋"];
-      const animal = animals[randomInt(0, animals.length - 1)];
-      const patterns = [
-        () => {
-          const step = randomInt(2, state.max >= 40 ? 5 : 3);
-          const start = randomInt(2, Math.max(2, state.max - step * 5));
-          return Array.from({ length: 6 }, (_, index) => start + step * index);
-        },
-        () => {
-          const step = randomInt(2, state.max >= 40 ? 5 : 3);
-          const start = randomInt(Math.max(18, step * 5), state.max);
-          return Array.from({ length: 6 }, (_, index) => start - step * index).filter((item) => item >= 0);
-        },
-        () => {
-          const firstStart = randomInt(12, state.max);
-          const second = randomInt(2, 8);
-          return [firstStart, second, firstStart - 1, second, firstStart - 2, second];
-        },
-        () => {
-          const a = randomInt(0, 6);
-          const b = a + randomInt(3, 6);
-          return [a, b, a + 2, b + 2, a + 4, b + 4];
-        }
-      ];
-
-      let sequence = [];
-      for (let i = 0; sequence.length < 6 && i < 20; i += 1) {
-        sequence = patterns[randomInt(0, patterns.length - 1)]();
-      }
-      sequence = sequence.slice(0, 6);
-      const answer = sequence[4];
-      const visible = sequence.map((item, index) => index === 4
-        ? `<span class="pattern-item" data-animal="${animal}"><span class="blank">?</span></span>`
-        : `<span class="pattern-item" data-animal="${animal}">${item}</span>`
-      ).join("");
-
-      return {
-        kind: "pattern",
-        answer,
-        answerType: "number",
-        operator: "+",
-        prompt: `${sequence.slice(0, 4).join(", ")}, ?`,
-        html: `<div class="pattern-track">${visible}</div>`,
-        hintText: `看看前面的数字每次怎么变，再填第 5 个位置。完整规律会到 ${sequence[5]}。`
-      };
-    }
-
-    function makeGroupProblem() {
-      const groupCount = randomInt(3, 5);
-      const each = randomInt(3, Math.min(8, Math.floor(state.max / groupCount)));
-      const answer = groupCount * each;
-      const item = ["🍓", "🍬", "⭐", "🫐", "🍪"][randomInt(0, 4)];
-      const groups = Array.from({ length: groupCount }, () => (
-        `<span class="group-box">${Array.from({ length: each }, () => `<span>${item}</span>`).join("")}</span>`
-      )).join("");
-      const equation = Array.from({ length: groupCount }, () => each).join(" + ");
-
-      return {
-        kind: "group",
-        answer,
-        answerType: "number",
-        operator: "+",
-        prompt: `${equation} = ?`,
-        html: `<div class="group-scene"><div class="group-row">${groups}</div><div class="group-equation">${equation} = ?</div></div>`,
-        hintText: `这里有 ${groupCount} 组，每组 ${each} 个，也就是 ${equation}。`
-      };
+      const plan = ensureAdaptivePlan();
+      return getCurrentPlanProblem(plan);
     }
 
     function nextProblem() {
@@ -3108,16 +3512,24 @@
 
       state.problem = next;
       state.attempts = 0;
+      state.hintsUsed = 0;
+      state.maxHintLevelUsed = 0;
+      state.problemCompleted = false;
       els.typePill.textContent = `${difficultySettings[state.difficulty].label} · ${kindLabels[next.kind]}`;
-      els.problemText.className = `problem ${["story", "pattern", "group"].includes(next.kind) ? next.kind : ""}`;
+      els.problemText.className = `problem ${["story", "pattern", "group", "chain", "compare"].includes(next.kind) ? next.kind : ""}`;
       els.problemText.innerHTML = next.html;
       els.input.value = "";
       els.input.setAttribute("inputmode", next.answerType === "symbol" ? "text" : "numeric");
       els.feedback.className = "feedback";
       els.feedback.textContent = "这一题是多少？";
       els.hintBox.classList.remove("is-visible");
+      delete els.hintBox.dataset.level;
       renderPad();
-      els.input.focus({ preventScroll: true });
+      const panelIsOpen = anyPanelOpen();
+      if (!panelIsOpen && !state.rewardActive) {
+        els.input.focus({ preventScroll: true });
+      }
+      startQuestionTimer();
     }
 
     function renderPad() {
@@ -3135,9 +3547,7 @@
             els.input.value = choice;
             return;
           }
-          if (els.input.value.length < 2) {
-            els.input.value += choice;
-          }
+          els.input.value = appendDigit(els.input.value, choice, MAX_NUMBER);
         });
         els.pad.appendChild(button);
       });
@@ -3370,6 +3780,7 @@
     }
 
     function checkAnswer() {
+      if (state.problemCompleted) return;
       const raw = els.input.value.trim();
       if (raw === "") {
         els.feedback.className = "feedback try";
@@ -3392,6 +3803,9 @@
       }
 
       if (typed === state.problem.answer) {
+        state.problemCompleted = true;
+        recordCurrentLearningEvent();
+        completeCurrentAdaptiveProblem();
         const points = state.attempts === 0 ? 10 : 5;
         state.score += points;
         state.streak += 1;
@@ -3407,9 +3821,7 @@
         saveTask();
         els.feedback.className = "feedback good";
         els.feedback.textContent = `${pickEncouragement()} 加 ${points} 分。`;
-        maybeShowPracticeReward();
-        maybeShowReward();
-        maybeShowBonusReward();
+        handleCorrectAnswerRewards();
         window.setTimeout(nextProblem, 700);
         return;
       }
@@ -3424,16 +3836,6 @@
       els.input.select();
     }
 
-    function maybeShowPracticeReward() {
-      if (state.completed > 0 && state.completed % 10 === 0) {
-        showReward("ten");
-      }
-
-      if (state.streak > 0 && state.streak % 5 === 0) {
-        showMiniCelebration();
-      }
-    }
-
     function showMiniCelebration() {
       els.miniCelebrationTitle.textContent = "连续答对 5 题！";
       els.miniCelebrationText.textContent = "柴犬队长为你点亮一颗连对星星。";
@@ -3442,36 +3844,74 @@
       window.setTimeout(() => els.miniCelebration.classList.remove("is-visible"), 2850);
     }
 
-    function maybeShowReward() {
-      if (state.task.done < state.task.goal || state.task.rewarded) return;
-      state.task.rewarded = true;
-      const streak = markTodayComplete();
-      const sticker = unlockTodaySticker();
+    function handleCorrectAnswerRewards(includePracticeRewards = true) {
+      const events = [];
+
+      if (includePracticeRewards && state.completed > 0 && state.completed % 10 === 0) {
+        events.push({ type: "ten" });
+      }
+      if (includePracticeRewards && state.streak > 0 && state.streak % 5 === 0) {
+        events.push({ type: "combo" });
+      }
+
+      if (state.task.done >= state.task.goal && !state.task.rewarded) {
+        state.task.rewarded = true;
+        const checkinStreak = markTodayComplete();
+        const sticker = unlockTodaySticker();
+        events.push({ type: "daily", sticker });
+        const milestone = [10, 5, 3].find((days) => (
+          checkinStreak >= days && !state.streakRewards[`${todayKey()}-${days}`]
+        ));
+        if (milestone) {
+          state.streakRewards[`${todayKey()}-${milestone}`] = true;
+          events.push({ type: "streak", days: milestone });
+        }
+      }
+
+      if (
+        state.task.done >= state.task.goal &&
+        state.task.bonusDone >= 5 &&
+        !state.task.bonusRewarded
+      ) {
+        state.task.bonusRewarded = true;
+        events.push({ type: "bonus" });
+      }
+
       saveTask();
       renderTask();
-      const milestone = [10, 5, 3].find((days) => streak >= days && !state.streakRewards[`${todayKey()}-${days}`]);
-      if (milestone) {
-        state.streakRewards[`${todayKey()}-${milestone}`] = true;
-        saveTask();
-        showReward("streak", milestone);
-        return;
+
+      const priority = { streak: 4, daily: 3, bonus: 2, ten: 1 };
+      const largeEvents = events.filter((event) => priority[event.type]);
+      if (largeEvents.length) {
+        largeEvents.sort((left, right) => priority[right.type] - priority[left.type]);
+        const primary = largeEvents[0];
+        const extras = events.filter((event) => event !== primary);
+        showReward(primary.type, primary.days || 0, primary.sticker || null, extras);
+      } else if (events.some((event) => event.type === "combo")) {
+        showMiniCelebration();
       }
-      showReward("daily", 0, sticker);
     }
 
-    function maybeShowBonusReward() {
-      if (state.task.done < state.task.goal || state.task.bonusDone < 5 || state.task.bonusRewarded) return;
-      state.task.bonusRewarded = true;
-      saveTask();
-      showReward("bonus");
+    function rewardExtraText(event) {
+      if (event.type === "ten") return "十题勇士奖章也已经点亮";
+      if (event.type === "combo") return "连续答对 5 题的星星也亮了";
+      if (event.type === "bonus") return "额外 5 题挑战也完成了";
+      if (event.type === "daily") {
+        return event.sticker
+          ? `今日打卡完成，并获得${event.sticker.name}贴纸`
+          : "今日打卡也完成了";
+      }
+      if (event.type === "streak") return `连续 ${event.days} 天奖励也已解锁`;
+      return "";
     }
 
-    function showReward(type = "daily", days = 0, sticker = null) {
+    function showReward(type = "daily", days = 0, sticker = null, extras = []) {
       if (state.rewardActive) {
-        state.rewardQueue.push({ type, days, sticker });
+        state.rewardQueue.push({ type, days, sticker, extras });
         return;
       }
 
+      pauseQuestionTimer();
       state.rewardActive = true;
       els.reward.dataset.reward = type;
 
@@ -3497,6 +3937,11 @@
         els.rewardText.textContent = sticker
           ? `${sticker.name}贴纸加入小地图，柴犬和朋友们一起庆祝今天的数学打卡。`
           : "柴犬、兔子和熊猫一起跳舞，庆祝佐佐完成今天的数学打卡。";
+      }
+
+      const extraMessages = extras.map(rewardExtraText).filter(Boolean);
+      if (extraMessages.length) {
+        els.rewardText.textContent += ` 同时，${extraMessages.join("，")}。`;
       }
 
       els.reward.classList.add("is-visible");
@@ -3543,34 +3988,62 @@
       return group;
     }
 
+    function describePlaceValue(number) {
+      const hundreds = Math.floor(number / 100);
+      const tens = Math.floor((number % 100) / 10);
+      const ones = number % 10;
+      const parts = [];
+      if (hundreds) parts.push(`${hundreds} 个百`);
+      if (tens || hundreds) parts.push(`${tens} 个十`);
+      parts.push(`${ones} 个一`);
+      return parts.join("、");
+    }
+
+    function makePlaceValueGuide(problem) {
+      const guide = document.createElement("div");
+      guide.className = "place-value-guide";
+      [problem.left, problem.right].forEach((number) => {
+        const row = document.createElement("div");
+        row.className = "place-value-row";
+        const value = document.createElement("span");
+        value.className = "place-value-number";
+        value.textContent = number;
+        const description = document.createElement("span");
+        description.className = "hint-number-label";
+        description.textContent = describePlaceValue(number);
+        row.append(value, description);
+        guide.appendChild(row);
+      });
+      return guide;
+    }
+
     function showHint() {
       const p = state.problem;
       els.hintDots.innerHTML = "";
-
-      if (p.hintText || ["compare", "chain", "pattern", "group"].includes(p.kind)) {
-        els.hintTitle.textContent = p.hintText;
-        els.hintBox.classList.add("is-visible");
-        return;
+      const hint = getProgressiveHint(p, state.attempts || 1);
+      if (hint.level > state.maxHintLevelUsed) {
+        state.hintsUsed += 1;
+        state.maxHintLevelUsed = hint.level;
       }
+      els.hintBox.dataset.level = String(hint.level);
+      els.hintTitle.textContent = hint.text;
 
-      els.hintTitle.textContent = p.operator === "+"
-        ? `先看 ${p.left}，再加上 ${p.right}。满一组就是 10。`
-        : `从 ${p.left} 里拿走 ${p.right}，看看还留下多少。`;
-      const frames = document.createElement("div");
-      frames.className = "hint-frames";
-
-      if (p.operator === "+") {
+      if (hint.visual === "place-value" && Number.isFinite(p.left) && Number.isFinite(p.right)) {
+        els.hintDots.appendChild(makePlaceValueGuide(p));
+      } else if (p.kind === "normal" && Math.max(p.left, p.right) <= 20 && hint.level >= 2) {
+        const frames = document.createElement("div");
+        frames.className = "hint-frames";
         frames.appendChild(makeTenFrames(p.left));
-        frames.appendChild(makeTenFrames(p.right, "is-added"));
-      } else {
-        frames.appendChild(makeTenFrames(p.left));
-        const note = document.createElement("div");
-        note.className = "hint-number-label";
-        note.textContent = `把 ${p.right} 个划掉，再数留下的。`;
-        frames.appendChild(note);
+        if (p.operator === "+") {
+          frames.appendChild(makeTenFrames(p.right, "is-added"));
+        } else {
+          const note = document.createElement("div");
+          note.className = "hint-number-label";
+          note.textContent = `把 ${p.right} 个划掉，再数留下的。`;
+          frames.appendChild(note);
+        }
+        els.hintDots.appendChild(frames);
       }
-
-      els.hintDots.appendChild(frames);
       els.hintBox.classList.add("is-visible");
     }
 
@@ -3579,28 +4052,56 @@
     els.input.addEventListener("keydown", (event) => {
       if (event.key === "Enter") checkAnswer();
     });
+    els.input.addEventListener("input", () => {
+      if (!state.problem || state.problem.answerType !== "number") return;
+      const digits = els.input.value.replace(/\D/g, "").slice(0, 3);
+      els.input.value = [...digits].reduce(
+        (value, digit) => appendDigit(value, digit, MAX_NUMBER),
+        ""
+      );
+    });
     els.rewardClose.addEventListener("click", () => {
       els.reward.classList.remove("is-visible");
       state.rewardActive = false;
       const nextReward = state.rewardQueue.shift();
       if (nextReward) {
-        window.setTimeout(() => showReward(nextReward.type, nextReward.days, nextReward.sticker), 120);
+        window.setTimeout(() => showReward(
+          nextReward.type,
+          nextReward.days,
+          nextReward.sticker,
+          nextReward.extras
+        ), 120);
         return;
       }
       els.input.focus({ preventScroll: true });
+      resumeQuestionTimer();
     });
-    els.openMap.addEventListener("click", () => openPanel(els.mapPanel));
-    els.openAchievements.addEventListener("click", () => openPanel(els.achievementPanel));
-    els.openSettings.addEventListener("click", () => openPanel(els.settingsPanel));
-    els.openSettingsRail.addEventListener("click", () => openPanel(els.settingsPanel));
+    els.openMap.addEventListener("click", () => openPanel(els.mapPanel, els.openMap));
+    els.openAchievements.addEventListener("click", () => openPanel(els.achievementPanel, els.openAchievements));
+    els.openLearning.addEventListener("click", () => {
+      renderLearningReport();
+      openPanel(els.learningPanel, els.openLearning);
+    });
+    els.openSettings.addEventListener("click", () => openPanel(els.settingsPanel, els.openSettings));
+    els.openSettingsRail.addEventListener("click", () => openPanel(els.settingsPanel, els.openSettingsRail));
     els.panelCloseButtons.forEach((button) => button.addEventListener("click", closePanels));
-    [els.mapPanel, els.achievementPanel, els.settingsPanel].forEach((panel) => {
+    [els.mapPanel, els.achievementPanel, els.settingsPanel, els.learningPanel].forEach((panel) => {
       panel.addEventListener("click", (event) => {
         if (event.target === panel) closePanels();
       });
     });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") closePanels();
+    });
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "hidden") pauseQuestionTimer();
+      else resumeQuestionTimer();
+    });
+    window.addEventListener("blur", pauseQuestionTimer);
+    window.addEventListener("focus", resumeQuestionTimer);
     els.saveTask.addEventListener("click", () => {
       const nextGoal = Math.max(5, Math.min(20, Number(els.taskGoalInput.value) || 6));
+      const goalChanged = nextGoal !== state.task.goal;
       state.task.goal = nextGoal;
       state.task.rewarded = state.task.done >= nextGoal ? state.task.rewarded : false;
       els.taskGoalInput.value = nextGoal;
@@ -3608,15 +4109,28 @@
       renderTask();
       renderCheckin();
       renderCalendar();
-      if (state.task.done >= state.task.goal && !state.task.rewarded) maybeShowReward();
+      if (state.task.done >= state.task.goal && !state.task.rewarded) {
+        handleCorrectAnswerRewards(false);
+      }
+      if (goalChanged) {
+        resetAdaptivePlan();
+        nextProblem();
+      }
     });
 
     els.modeButtons.forEach((button) => {
       button.addEventListener("click", () => {
         state.mode = button.dataset.mode;
+        const allowedKinds = getAllowedKinds(state.difficulty, state.mode);
+        if (state.kind !== "mix" && !allowedKinds.includes(state.kind)) {
+          state.kind = "mix";
+          els.kindButtons.forEach((item) => item.classList.toggle("is-active", item.dataset.kind === "mix"));
+        }
         els.modeButtons.forEach((item) => {
           item.classList.toggle("is-active", item === button);
         });
+        syncDifficultyOptions();
+        resetAdaptivePlan();
         nextProblem();
       });
     });
@@ -3625,7 +4139,7 @@
       button.addEventListener("click", () => {
         state.difficulty = button.dataset.difficulty;
         state.max = difficultySettings[state.difficulty].max;
-        if (state.kind !== "mix" && !difficultySettings[state.difficulty].kinds.includes(state.kind)) {
+        if (state.kind !== "mix" && !getAllowedKinds(state.difficulty, state.mode).includes(state.kind)) {
           state.kind = "mix";
           els.kindButtons.forEach((item) => item.classList.toggle("is-active", item.dataset.kind === "mix"));
         }
@@ -3633,6 +4147,7 @@
           item.classList.toggle("is-active", item === button);
         });
         syncDifficultyOptions();
+        resetAdaptivePlan();
         nextProblem();
       });
     });
@@ -3644,11 +4159,14 @@
         els.kindButtons.forEach((item) => {
           item.classList.toggle("is-active", item === button);
         });
+        resetAdaptivePlan();
         nextProblem();
       });
     });
 
     loadTask();
+    initializeLearningProfile();
+    restoreAdaptivePlanSettings();
     syncDifficultyOptions();
     renderStats();
     nextProblem();
