@@ -46,7 +46,7 @@ tar --extract --file "$archive" --directory "$site" --no-same-owner --no-same-pe
 
 while IFS= read -r path; do
   case "$path" in
-    index.html|problem-generator.js|app-state.js|learning-analytics.js|adaptive-planner.js|RELEASE_COMMIT|assets/*.png)
+    index.html|problem-generator.js|app-state.js|learning-analytics.js|adaptive-planner.js|RELEASE_COMMIT|DEPLOY_MANIFEST|assets/*.png)
       ;;
     *)
       echo "Unexpected deployment file: $path" >&2
@@ -62,7 +62,7 @@ for required in \
   learning-analytics.js \
   adaptive-planner.js \
   RELEASE_COMMIT \
-  assets/hero-storybook-source.png; do
+  DEPLOY_MANIFEST; do
   test -s "$site/$required" || {
     echo "Required deployment file is missing: $required" >&2
     exit 1
@@ -80,6 +80,70 @@ grep -q '<title>佐佐的100以内加减法</title>' "$site/index.html" || {
   exit 1
 }
 
+manifest="$site/DEPLOY_MANIFEST"
+if grep -Eq '(^/|(^|/)\.\.(/|$)|^$)' "$manifest"; then
+  echo "DEPLOY_MANIFEST contains an unsafe path." >&2
+  exit 1
+fi
+
+if ! cmp -s "$manifest" <(LC_ALL=C sort -u "$manifest"); then
+  echo "DEPLOY_MANIFEST must be sorted and contain no duplicates." >&2
+  exit 1
+fi
+
+for required in \
+  index.html \
+  problem-generator.js \
+  app-state.js \
+  learning-analytics.js \
+  adaptive-planner.js \
+  assets/hero-storybook-source.png; do
+  grep -Fxq "$required" "$manifest" || {
+    echo "Required production file is missing from DEPLOY_MANIFEST: $required" >&2
+    exit 1
+  }
+done
+
+candidate="$incoming/release"
+mkdir "$candidate"
+while IFS= read -r path; do
+  case "$path" in
+    index.html|problem-generator.js|app-state.js|learning-analytics.js|adaptive-planner.js|assets/*.png)
+      ;;
+    *)
+      echo "Unexpected production path in DEPLOY_MANIFEST: $path" >&2
+      exit 1
+      ;;
+  esac
+
+  source_path="$site/$path"
+  if [[ ! -f "$source_path" ]]; then
+    source_path="$BASE/current/$path"
+  fi
+  test -s "$source_path" || {
+    echo "Production file is unavailable in both the update and current release: $path" >&2
+    exit 1
+  }
+
+  install -d "$(dirname "$candidate/$path")"
+  cp "$source_path" "$candidate/$path"
+done < "$manifest"
+
+while IFS= read -r path; do
+  case "$path" in
+    index.html|problem-generator.js|app-state.js|learning-analytics.js|adaptive-planner.js|RELEASE_COMMIT|DEPLOY_MANIFEST)
+      ;;
+    assets/*.png)
+      grep -Fxq "$path" "$manifest" || {
+        echo "Archive asset is absent from DEPLOY_MANIFEST: $path" >&2
+        exit 1
+      }
+      ;;
+  esac
+done < <(find "$site" -type f -printf '%P\n' | sort)
+
+printf '%s\n' "$commit" > "$candidate/RELEASE_COMMIT"
+
 release="$BASE/releases/$commit"
 if [[ -e "$release" ]]; then
   test "$(tr -d '\r\n' < "$release/RELEASE_COMMIT")" = "$commit" || {
@@ -88,7 +152,7 @@ if [[ -e "$release" ]]; then
   }
 else
   mkdir -p "$BASE/releases"
-  mv "$site" "$release"
+  mv "$candidate" "$release"
 fi
 
 old_release=$(readlink -f "$BASE/current" 2>/dev/null || true)

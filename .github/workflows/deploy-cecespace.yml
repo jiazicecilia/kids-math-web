@@ -21,6 +21,8 @@ jobs:
     steps:
       - name: Check out the production commit
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Run logic regression tests
         run: |
@@ -36,6 +38,9 @@ jobs:
             tests/adaptive-planner.test.js
 
       - name: Build the static deployment archive
+        env:
+          BEFORE_SHA: ${{ github.event.before }}
+          EVENT_NAME: ${{ github.event_name }}
         run: |
           set -euo pipefail
           stage=$(mktemp -d)
@@ -46,9 +51,31 @@ jobs:
             learning-analytics.js \
             adaptive-planner.js \
             "$stage/"
-          cp -R assets "$stage/assets"
+          {
+            printf '%s\n' \
+              adaptive-planner.js \
+              app-state.js \
+              index.html \
+              learning-analytics.js \
+              problem-generator.js
+            find assets -type f -name '*.png' -print | LC_ALL=C sort
+          } | LC_ALL=C sort -u > "$stage/DEPLOY_MANIFEST"
+
+          include_assets=true
+          if [[ "$EVENT_NAME" == push \
+            && "$BEFORE_SHA" =~ ^[0-9a-f]{40}$ \
+            && "$BEFORE_SHA" != 0000000000000000000000000000000000000000 ]] \
+            && git cat-file -e "$BEFORE_SHA^{commit}" \
+            && git diff --quiet "$BEFORE_SHA" "$GITHUB_SHA" -- assets; then
+            include_assets=false
+          fi
+
+          if [[ "$include_assets" == true ]]; then
+            cp -R assets "$stage/assets"
+          fi
           printf '%s\n' "$GITHUB_SHA" > "$stage/RELEASE_COMMIT"
           COPYFILE_DISABLE=1 tar -C "$stage" -cf /tmp/kids-math-site.tar .
+          du -h /tmp/kids-math-site.tar
 
       - name: Configure the restricted SSH connection
         env:
@@ -77,8 +104,10 @@ jobs:
       - name: Verify the public site
         run: |
           set -euo pipefail
+          body=$(mktemp)
           for attempt in {1..12}; do
-            if curl -fsS --max-time 15 https://cecespace.com/math/ | grep -q '佐佐的100以内加减法'; then
+            if curl -fsS --max-time 15 --output "$body" https://cecespace.com/math/ \
+              && grep -q '佐佐的100以内加减法' "$body"; then
               exit 0
             fi
             sleep 5
