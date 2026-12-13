@@ -1,0 +1,87 @@
+name: Deploy to ceceSpace
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-kids-math-cecespace
+  cancel-in-progress: false
+
+jobs:
+  test-and-deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Check out the production commit
+        uses: actions/checkout@v4
+
+      - name: Run logic regression tests
+        run: |
+          node --check problem-generator.js
+          node --check app-state.js
+          node --check learning-analytics.js
+          node --check adaptive-planner.js
+          node --test \
+            tests/app-state.test.js \
+            tests/question-generator.test.js \
+            tests/final-revision.test.js \
+            tests/learning-analytics.test.js \
+            tests/adaptive-planner.test.js
+
+      - name: Build the static deployment archive
+        run: |
+          set -euo pipefail
+          stage=$(mktemp -d)
+          install -m 0644 \
+            index.html \
+            problem-generator.js \
+            app-state.js \
+            learning-analytics.js \
+            adaptive-planner.js \
+            "$stage/"
+          cp -R assets "$stage/assets"
+          printf '%s\n' "$GITHUB_SHA" > "$stage/RELEASE_COMMIT"
+          COPYFILE_DISABLE=1 tar -C "$stage" -cf /tmp/kids-math-site.tar .
+
+      - name: Configure the restricted SSH connection
+        env:
+          CECESPACE_SSH_PRIVATE_KEY: ${{ secrets.CECESPACE_SSH_PRIVATE_KEY }}
+          CECESPACE_KNOWN_HOSTS: ${{ secrets.CECESPACE_KNOWN_HOSTS }}
+        run: |
+          set -euo pipefail
+          install -m 0700 -d "$HOME/.ssh"
+          printf '%s\n' "$CECESPACE_SSH_PRIVATE_KEY" > "$HOME/.ssh/cecespace_kids_math"
+          chmod 0600 "$HOME/.ssh/cecespace_kids_math"
+          printf '%s\n' "$CECESPACE_KNOWN_HOSTS" > "$HOME/.ssh/known_hosts"
+          chmod 0600 "$HOME/.ssh/known_hosts"
+
+      - name: Deploy the static site
+        env:
+          CECESPACE_HOST: ${{ secrets.CECESPACE_HOST }}
+        run: |
+          set -euo pipefail
+          ssh \
+            -i "$HOME/.ssh/cecespace_kids_math" \
+            -o BatchMode=yes \
+            -o IdentitiesOnly=yes \
+            -o StrictHostKeyChecking=yes \
+            "kidsmath-deploy@$CECESPACE_HOST" < /tmp/kids-math-site.tar
+
+      - name: Verify the public site
+        run: |
+          set -euo pipefail
+          for attempt in {1..12}; do
+            if curl -fsS --max-time 15 https://cecespace.com/math/ | grep -q '佐佐的100以内加减法'; then
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "The public ceceSpace site did not pass its health check." >&2
+          exit 1
