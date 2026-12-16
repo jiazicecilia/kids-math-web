@@ -106,6 +106,13 @@ function validatePlan(plan, options, failures) {
     const problem = item.problem;
     const fail = (name) => { failures[name] = (failures[name] || 0) + 1; };
     if (expectedAnswer(problem) !== problem.answer) fail("math");
+    if (problem.kind === "normal") {
+      const range = Math.max(problem.left, problem.right, problem.answer);
+      if (range <= 10 || problem.right <= 1 ||
+          (problem.operator === "+" ? problem.left <= 1 : problem.left === problem.right)) fail("trivialCalculation");
+      if (range <= 20 && !(item.selectionRole === "review" && problem.metadata.adaptiveApplied)) fail("smallNonReview");
+      if (problem.hasCarry !== problem.metadata.requiresCarry || problem.hasBorrow !== problem.metadata.requiresBorrow) fail("regroupMetadata");
+    }
     const values = [...(problem.operands || []), ...(problem.intermediates || [])];
     if (values.some((value) => !Number.isInteger(value) || value < 0 || value > 100)) fail("range");
     if (problem.answerType === "number" && (!Number.isInteger(problem.answer) || problem.answer < 0 || problem.answer > 100)) fail("answerRange");
@@ -422,7 +429,7 @@ test("fifteen-thousand adaptive plans preserve generator boundaries", () => {
       pattern_fixed: { proficiencyStatus: "proficient", difficultyFit: "just_right", recommendedAction: "keep", confidence: "high" }
     })
   ];
-  const report = { totalPlans: 0, totalQuestions: 0, byDifficulty: {}, roleCounts: {}, highLoadCounts: {}, fallbacks: 0, failures: {} };
+  const report = { totalPlans: 0, totalQuestions: 0, normal: 0, smallReviews: 0, byDifficulty: {}, roleCounts: {}, highLoadCounts: {}, fallbacks: 0, failures: {} };
   for (const difficulty of ["easy", "medium", "hard"]) {
     report.byDifficulty[difficulty] = 0;
     for (let index = 0; index < 5000; index += 1) {
@@ -436,6 +443,11 @@ test("fifteen-thousand adaptive plans preserve generator boundaries", () => {
       const highCount = plan.items.filter((item) => item.problem.metadata.cognitiveLoad === "high").length;
       report.highLoadCounts[`${difficulty}:${highCount}`] = (report.highLoadCounts[`${difficulty}:${highCount}`] || 0) + 1;
       plan.items.forEach((item) => {
+        const p = item.problem;
+        if (p.kind === "normal") {
+          report.normal += 1;
+          if (Math.max(p.left, p.right, p.answer) <= 20) report.smallReviews += 1;
+        }
         report.roleCounts[item.selectionRole] = (report.roleCounts[item.selectionRole] || 0) + 1;
         if (!item.problem.metadata.adaptiveApplied) report.fallbacks += 1;
       });

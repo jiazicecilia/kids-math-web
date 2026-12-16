@@ -262,6 +262,8 @@
       firstTryCorrect: Boolean(event.firstTryCorrect),
       totalAttempts: Math.max(1, Number(event.totalAttempts) || 1),
       hintsUsed: Math.max(0, Number(event.hintsUsed) || 0),
+      manualHints: Math.max(0, Number(event.manualHints) || 0),
+      automaticHints: Math.max(0, Number(event.automaticHints) || 0),
       maxHintLevelUsed: clamp(Number(event.maxHintLevelUsed) || 0, 0, 3),
       finalCorrect: event.finalCorrect !== false,
       responseTimeSeconds: Math.max(0, Number(event.responseTimeSeconds) || 0),
@@ -424,8 +426,8 @@
     return stats;
   }
 
-  function updateDailySummary(profile, event) {
-    const summary = profile.dailySummaries[event.dateKey] || {
+  function dailySummary(profile, date) {
+    const summary = profile.dailySummaries[date] || {
       questionsCompleted: 0,
       firstTryCorrect: 0,
       hintsUsed: 0,
@@ -433,16 +435,35 @@
       sessionCount: 0,
       sessionIds: []
     };
+    profile.dailySummaries[date] = summary;
+    const retainedDates = Object.keys(profile.dailySummaries).sort().slice(-MAX_DAILY_SUMMARIES);
+    profile.dailySummaries = Object.fromEntries(retainedDates.map((key) => [key, profile.dailySummaries[key]]));
+    return summary;
+  }
+
+  // One active plan item at a time. An unfinished retry is not a completed
+  // exercise or a mastery sample, even when its plan is later replaced.
+  function noteUnfinishedRetry(profile, date, problemId) {
+    const summary = dailySummary(profile, date);
+    if (summary.pendingId === problemId) return;
+    summary.pendingId = problemId;
+    summary.unfinished = (summary.unfinished || 0) + 1;
+  }
+
+  function updateDailySummary(profile, event) {
+    const summary = dailySummary(profile, event.dateKey);
+    if (summary.pendingId && summary.pendingId === event.problemId) {
+      summary.unfinished -= 1;
+      delete summary.pendingId;
+    }
     summary.questionsCompleted += 1;
     summary.firstTryCorrect += Number(event.firstTryCorrect);
     summary.hintsUsed += event.hintsUsed;
+    summary.manualHints = (summary.manualHints || 0) + event.manualHints;
+    summary.automaticHints = (summary.automaticHints || 0) + event.automaticHints;
     summary.skillsPracticed = [...new Set([...summary.skillsPracticed, ...event.skillTags])];
     summary.sessionIds = [...new Set([...summary.sessionIds, event.sessionId])];
     summary.sessionCount = summary.sessionIds.length;
-    profile.dailySummaries[event.dateKey] = summary;
-
-    const retainedDates = Object.keys(profile.dailySummaries).sort().slice(-MAX_DAILY_SUMMARIES);
-    profile.dailySummaries = Object.fromEntries(retainedDates.map((key) => [key, profile.dailySummaries[key]]));
   }
 
   function recordLearningEvent(profileInput, eventInput, now = new Date()) {
@@ -530,6 +551,7 @@
     const questionsCompleted = summaries.reduce((sum, day) => sum + day.questionsCompleted, 0);
     const firstTryCorrect = summaries.reduce((sum, day) => sum + day.firstTryCorrect, 0);
     const hintsUsed = summaries.reduce((sum, day) => sum + day.hintsUsed, 0);
+    const practiceDays = summaries.filter(day => day.questionsCompleted > 0).length;
     const evaluatedSkills = Object.values(profile.skillStats)
       .filter((stats) => stats.proficiencyStatus !== "not_enough_data")
       .sort((left, right) => String(right.lastPracticedAt).localeCompare(String(left.lastPracticedAt)));
@@ -542,11 +564,14 @@
     if (!observations.length) observations.push("最近数据还比较少，再练几次后会有更准确的建议。");
     return {
       recentSevenDays: {
-        practiceDays: summaries.length,
+        practiceDays,
         questionsCompleted,
         firstTryCorrectRate: round(ratio(firstTryCorrect, questionsCompleted)),
         hintsUsed,
-        averageQuestionsPerDay: summaries.length ? round(questionsCompleted / summaries.length, 1) : 0
+        manualHints: summaries.reduce((sum, day) => sum + (day.manualHints || 0), 0),
+        automaticHints: summaries.reduce((sum, day) => sum + (day.automaticHints || 0), 0),
+        unfinished: summaries.reduce((sum, day) => sum + (day.unfinished || 0), 0),
+        averageQuestionsPerDay: practiceDays ? round(questionsCompleted / practiceDays, 1) : 0
       },
       categories,
       observations
@@ -606,6 +631,7 @@
     loadLearningProfile,
     saveLearningProfile,
     normalizeEvent,
+    noteUnfinishedRetry,
     recordLearningEvent,
     getSkillEvaluation,
     getLearningProfileSummary,
