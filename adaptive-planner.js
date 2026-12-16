@@ -610,6 +610,33 @@
       Object.values(familyCounts).every((count) => count <= ADAPTIVE_CONFIG.maxSameFamilyPerPlan);
   }
 
+  function suitableCalculation(problem, review) {
+    if (problem.kind !== "normal") return true;
+    const { left, right, answer, operator } = problem;
+    const range = Math.max(left, right, answer);
+    return range > (review ? 10 : 20) && right > 1 &&
+      (operator === "+" ? left > 1 : left !== right);
+  }
+
+  // Refine only the numbers, preserving the planner's skill, load and operation.
+  function refineCalculations(problems, difficulty, rng) {
+    const prompts = new Set(problems.map(problem => problem.prompt));
+    return problems.map(problem => {
+      const { metadata } = problem;
+      const review = metadata.selectionRole === "review" && metadata.adaptiveApplied;
+      if (suitableCalculation(problem, review)) return problem;
+      const mode = problem.operator === "+" ? "add" : "sub";
+      for (let attempt = 0; attempt < 120; attempt += 1) {
+        const next = generator.generateProblem({ difficulty, mode, kind: "normal" }, rng);
+        if (next.metadata.cognitiveLoad !== metadata.cognitiveLoad ||
+            !suitableCalculation(next, review) || prompts.has(next.prompt)) continue;
+        prompts.add(next.prompt);
+        return { ...next, metadata };
+      }
+      return problem;
+    });
+  }
+
   function buildAdaptivePracticePlan(options = {}, count = 6, profileInput = null, rng = Math.random, now = new Date(), dailyGoal = count, buildAttempt = 0) {
     const difficulty = generator.difficultySettings[options.difficulty] ? options.difficulty : "medium";
     const mode = ["add", "sub", "mix"].includes(options.mode) ? options.mode : "mix";
@@ -643,7 +670,7 @@
     }
     const generatedAt = new Date(now).toISOString();
     const planId = `${dateKey(now)}:${new Date(now).getTime()}:${Math.floor(rng() * 1000000)}`;
-    const items = arrangedProblems.map((problem, index) => {
+    const items = refineCalculations(arrangedProblems, difficulty, rng).map((problem, index) => {
       const problemId = `${planId}:${index + 1}`;
       problem.metadata.adaptivePlanId = planId;
       problem.metadata.adaptiveProblemId = problemId;

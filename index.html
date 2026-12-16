@@ -1770,16 +1770,6 @@
       font-size: 1.28rem;
     }
 
-    .number-pad button.pad-action {
-      color: #31533a;
-      background: var(--mint);
-    }
-
-    .number-pad button.pad-confirm {
-      color: #fff;
-      background: var(--coral);
-    }
-
     .hint-frames {
       display: grid;
       gap: 10px;
@@ -1990,6 +1980,7 @@
 
     .settings-section .segmented {
       display: grid;
+      grid-auto-flow: row;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       width: 100%;
     }
@@ -2631,6 +2622,190 @@
         font-size: 1.9rem;
       }
     }
+    /* Keep the exercise and touch controls together as the tablet rotates. */
+    .hero a { display: block; }
+    .hero a:focus-visible { outline-offset: -4px; }
+    .practice { scroll-margin-top: 8px; }
+    .practice button { touch-action: manipulation; }
+    .practice .toolbar { align-items: center; }
+    .practice .control-label, .practice .control-helper { display: none; }
+    .problem-panel { min-width: 0; }
+    .problem { padding-top: 56px; min-width: 0; }
+    .practice-count { left: auto; right: 14px; }
+    .answer-row { grid-template-columns: minmax(80px, 154px) auto auto auto; }
+    .answer-row:has(.erase[hidden]) { grid-template-columns: minmax(80px, 154px) auto auto; }
+    .erase { background: var(--mint); color: #31533a; font-size: 1.5rem; }
+    .number-pad.symbols { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .number-pad button { aspect-ratio: auto; min-height: 60px; font-size: 1.55rem; }
+    .hint-title { margin: 0; }
+    #hintDots:not(:empty) { margin-top: 8px; }
+    @media (max-width: 1366px), (pointer: coarse) {
+      .app { padding: 10px 0 16px; }
+      .workspace { margin-top: 10px; }
+      .practice { padding: 14px; }
+      .practice .toolbar { margin-bottom: 10px; }
+      .problem-panel { min-height: 180px; }
+      .problem { font-size: 4.6rem; gap: 10px; padding: 50px 10px 26px; }
+      .problem.story { font-size: 1.9rem; text-wrap: balance; }
+      .problem.chain .equation-line, .problem.missing .equation-line { font-size: 3.6rem; gap: 8px; }
+      .compare-line { font-size: 2.5rem; }
+      .answer-row { margin: 12px 0 0; }
+      .feedback { min-height: 24px; margin: 8px 0; }
+      .number-pad { margin-top: 8px; max-width: 510px; }
+      .hint { margin-top: 10px; padding: 10px; }
+      .hint-frames { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; }
+      .hint-number-group { min-width: 0; }
+    }
+    @media (max-width: 600px) {
+      .practice { padding: 10px; }
+      .practice .toolbar { grid-template-columns: 1fr; gap: 4px; }
+      .practice .segmented { grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 3px; }
+      .practice .segmented button { padding: 0; min-width: 0; }
+      .practice .settings-quick { justify-content: center; min-height: 44px; }
+      .problem-panel { min-height: 154px; }
+      .problem { font-size: 2.55rem; gap: 5px; }
+      .problem.story { font-size: 1.35rem; }
+      .problem.chain .equation-line, .problem.missing .equation-line, .compare-line { font-size: 1.6rem; gap: 4px; }
+      .pattern-item { font-size: 1.35rem; }
+      .group-box { font-size: 1.2rem; padding: 4px; }
+      .answer-row { gap: 5px; grid-template-columns: minmax(62px, 1fr) 46px auto auto; }
+      .answer-row button { padding: 0 7px; min-height: 50px; }
+      .answer-input { height: 50px; font-size: 1.55rem; }
+      .number-pad { gap: 6px; }
+      .number-pad button { min-height: 50px; }
+      .feedback { font-size: 0.95rem; }
+    }
+    @media (max-width: 370px) {
+      .problem.chain .equation-line, .problem.missing .equation-line, .compare-line { font-size: 1.3rem; }
+    }
+    .sprite {
+      display: block;
+      width: 64px;
+      aspect-ratio: 1;
+      background: url("assets/island-friends.png") var(--x,0%) var(--y,0%) / 300% 400% no-repeat;
+      pointer-events: none;
+    }
+    .s1,.s4,.s7,.s10 { --x: 50%; }
+    .s2,.s5,.s8,.s11 { --x: 100%; }
+    .s3,.s4,.s5 { --y: 35%; }
+    .s6,.s7,.s8 { --y: 64.4%; }
+    .s9,.s10,.s11 { --y: 98%; }
+    #journeyTitle { color: #285840; font-size: 1.26rem; }
+    #journeys:not([hidden]) { display: flex; gap: 10px; margin-bottom: 14px; }
+    #journeys button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      font-weight: 900;
+      flex: 1;
+      padding: 4px;
+      color: #654520;
+      background: #fff0cb;
+      border: 2px solid transparent;
+      border-radius: 8px;
+      box-shadow: inset 0 -4px rgba(55, 84, 67, .07);
+    }
+    #journeys button[hidden] { display: none; }
+    #journeys button:nth-child(2) { background: #daf2d9; color: #285840; }
+    #journeys button:nth-child(3) { background: #ffe2dc; color: #873d32; }
+    #journeys button[aria-pressed=true] { border-color: #258657; }
+    #journeys button[aria-pressed=true]::after { content: "✓"; color: #207045; }
+    #journeys.started button { padding: 3px 6px; border: 0; box-shadow: none; opacity: 1; }
+    #journeys.started button::after { display: none; }
+    #journeys.started .sprite { width: 44px; flex-shrink: 0; }
+    .practice::before { display: none; }
+    .route-steps { display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; }
+    .route-steps i { font-size: 1.3rem; font-style: normal; opacity: .25; filter: grayscale(1); }
+    .route-steps .lit { opacity: 1; filter: none; }
+    @media (prefers-reduced-motion: no-preference) {
+      .route-steps i.lit:not(:has(+ .lit)) { animation: popIn .38s ease-out; }
+    }
+    #restStop { text-align: center; padding: 18px 4px 32px; color: #30593c; }
+    #restFriend { margin: auto; width: 146px; }
+    #restStop button { margin: 4px; }
+    #dailyPrize { color: #785014; font-weight: 900; margin: 14px auto; padding: 10px; background: #fff0bc; border-radius: 8px; }
+    .reward { z-index: 14; }
+    .confetti { pointer-events: none; z-index: 15; }
+    .reward-card { max-height: calc(100dvh - 48px); overflow: auto; }
+    .reward-stage.island-party {
+      display: flex;
+      justify-content: center;
+      align-items: end;
+      padding-bottom: 26px;
+      background: url("assets/island.png") center / cover;
+    }
+    .island-party::after, .island-party .reward-animal, .island-party .reward-sun { display: none; }
+    .island-party .sprite { width: 26%; animation: party-hop 1s ease 4; }
+    .island-party .lead { width: 34%; animation-delay: .22s; }
+    @keyframes party-hop {
+      35% { transform: translateY(-16px) rotate(-5deg); }
+      65% { transform: translateY(-4px) rotate(5deg); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .island-party .sprite, .reward-card { animation: none; }
+      .confetti { display: none; }
+    }
+    #rewardFinish:not([hidden]) + button { color: #31533a; background: #d9f0d6; }
+    #island { color: #31533a; font-weight: 800; }
+    .island-summary { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px; margin-bottom: 10px; }
+    #islandStars { color: #95520d; }
+    #islandScene {
+      position: relative;
+      background: url("assets/island.png") center / 100% 100% no-repeat;
+      aspect-ratio: 1.65;
+      min-height: 248px;
+      max-height: 45dvh;
+      width: 100%;
+      border-radius: 8px;
+    }
+    #plots { position: absolute; inset: 5% 18% 7%; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); }
+    #island button { padding: 0; touch-action: manipulation; background: transparent; }
+    #plots button { position: relative; min-height: 0; }
+    #plots .sprite { width: auto; height: 100%; position: absolute; top: 0; left: 50%; transform: translateX(-50%); }
+    .build-here {
+      display: inline-grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      border: 2px dashed #55783a;
+      border-radius: 50%;
+      font-size: 1.5rem;
+      background: #fffce3c9;
+      color: #3a682e;
+    }
+    #islandFriend { position: absolute; bottom: 9%; left: 2%; width: 16%; }
+    #garden { position: absolute; right: 3%; top: 13%; bottom: 13%; display: grid; align-content: space-evenly; }
+    #garden button { width: 44px; height: 44px; font-size: 1.9rem; }
+    #buildStatus { margin: 10px 0; text-align: center; }
+    #buildings { display: grid; grid-template-columns: repeat(9, minmax(0,1fr)); gap: 4px; }
+    #buildings button { border-radius: 8px; border: 2px solid transparent; font-weight: 800; color: #37553e; }
+    #buildings button[aria-pressed=true] { background: #ffefb0; border-color: #df9720; }
+    #buildings .sprite { width: min(100%, 56px); margin: auto; }
+    #buildings button:disabled .sprite { filter: grayscale(.9); opacity: .55; }
+    #buildings small { display: block; font-size: .76rem; margin-bottom: 3px; }
+    @media (min-width: 601px) and (max-width: 860px) {
+      .adventure-rail { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    }
+    @media (max-width: 600px) {
+      .practice .toolbar { grid-template-columns: 1fr auto; }
+      .settings-quick { padding: 0 7px; font-size: .88rem; }
+      #journeyTitle { font-size: 1rem; }
+      #journeys:not([hidden]) { gap: 5px; margin-bottom: 8px; }
+      #journeys:not(.started) button { position: relative; flex-direction: column; gap: 2px; font-size: .9rem; padding-bottom: 7px; }
+      #journeys:not(.started) button[aria-pressed=true]::after { position: absolute; top: 2px; right: 5px; }
+      #journeys .sprite { width: 48px; }
+      .panel-modal, .panel-sheet, .reward-card { padding: 12px; }
+      .settings-section:not(.types) .segmented { grid-template-columns: repeat(3, minmax(0,1fr)); }
+      .settings-section .segmented button { padding: 0 2px; min-width: 0; font-size: .9rem; }
+      #buildings { grid-template-columns: repeat(5,minmax(0,1fr)); }
+      #buildings .sprite { width: 42px; }
+      .island-summary { font-size: .85rem; }
+      #plots { inset-inline: 14% 18%; }
+      #plots .sprite { max-height: 66px; top: 50%; transform: translate(-50%,-50%); }
+      .reward-card button { padding: 0 10px; margin: 3px; }
+      #garden { right: 1%; }
+    }
   </style>
 </head>
 <body>
@@ -2649,26 +2824,29 @@
   <main class="app">
     <section class="hero" aria-labelledby="page-title">
       <h1 class="screen-reader-only" id="page-title">柴犬队长的数学冒险</h1>
-      <img class="hero-selected-art" src="assets/hero-storybook-source.png" alt="柴犬队长和动物朋友沿着星星小路出发的数学冒险">
+      <a href="#practice" aria-label="进入今天的练习">
+        <img class="hero-selected-art" src="assets/hero-storybook-source.png" alt="柴犬队长和动物朋友沿着星星小路出发的数学冒险">
+      </a>
     </section>
 
     <section class="workspace" aria-label="练习区">
-      <div class="practice">
+      <div class="practice" id="practice">
         <div class="toolbar">
-          <div class="control-group">
-            <div class="control-label">难度</div>
-            <div class="segmented" aria-label="选择难度">
-              <button type="button" data-difficulty="easy">🐾 启航</button>
-              <button type="button" class="is-active" data-difficulty="medium">🌈 巡航</button>
-              <button type="button" data-difficulty="hard">🏅 冲刺</button>
-            </div>
-            <p class="control-helper" id="difficultyHelper">100 以内日常主练：包含进位、退位、比大小和连续计算。</p>
-          </div>
-          <button class="settings-quick" type="button" id="openSettings">⚙️ 选题型和运算</button>
+          <strong id="journeyTitle">今天和谁去冒险？</strong>
+          <button class="settings-quick" type="button" id="openSettings">⚙️ 冒险设置</button>
         </div>
-
+        <div id="journeys" role="group" aria-label="选择今日冒险"></div>
+        <section id="restStop" hidden>
+          <span class="sprite" id="restFriend"></span>
+          <h2>今天的冒险完成啦！</h2>
+          <p id="restMessage"></p>
+          <button type="button" id="visitIsland" class="primary">去动物岛</button>
+          <button type="button" id="playMore" class="secondary">再挑战一下</button>
+        </section>
+        <div id="exercise">
         <div class="problem-panel">
           <div class="type-pill" id="typePill">普通算式</div>
+          <div class="type-pill practice-count" id="practiceCount"></div>
           <div class="problem" id="problemText" aria-live="polite">
             <span id="leftNumber">8</span>
             <span id="operator">+</span>
@@ -2688,6 +2866,7 @@
             aria-label="答案"
             autocomplete="off"
           >
+          <button class="secondary erase" type="button" id="eraseButton" aria-label="删除一个数字">⌫</button>
           <button class="primary" type="button" id="checkButton">✓ 确认</button>
           <button class="secondary" type="button" id="hintButton">💡 提示</button>
         </div>
@@ -2696,9 +2875,10 @@
 
         <div class="number-pad" id="numberPad" aria-label="数字按钮"></div>
 
-        <div class="hint" id="hintBox">
+        <div class="hint" id="hintBox" aria-live="polite">
           <div class="hint-title" id="hintTitle">看小圆点来想一想</div>
           <div id="hintDots"></div>
+        </div>
         </div>
       </div>
 
@@ -2709,7 +2889,7 @@
           <div class="progress" aria-label="今日任务进度"><div class="progress-fill" id="quickTaskProgress"></div></div>
         </section>
         <button class="portal-button" type="button" id="openMap">
-          <span class="portal-icon">🗺️</span><span>我的小地图<small>任务、打卡、日历和贴纸</small></span><span class="portal-arrow">›</span>
+          <span class="portal-icon">🗺️</span><span>我的动物岛<small id="islandTeaser">小地图、打卡、日历和贴纸</small></span><span class="portal-arrow">›</span>
         </button>
         <button class="portal-button" type="button" id="openAchievements">
           <span class="portal-icon">🏆</span><span>我的成就<small>星星能量、连对和练习记录</small></span><span class="portal-arrow">›</span>
@@ -2738,6 +2918,8 @@
       </div>
       <h2 id="rewardTitle">今日任务完成！</h2>
       <p id="rewardText">小动物们一起给佐佐庆祝，今天的数学任务完成了。</p>
+      <div id="dailyPrize" hidden></div>
+      <button type="button" id="rewardFinish" hidden>去动物岛</button>
       <button type="button" id="rewardClose">继续练习</button>
     </div>
   </div>
@@ -2749,7 +2931,18 @@
 
   <div class="panel-modal" id="mapPanel" role="dialog" aria-modal="true" aria-labelledby="mapPanelTitle" hidden>
     <section class="panel-sheet">
-      <div class="panel-sheet-head"><h2 id="mapPanelTitle">🗺️ 我的动物小地图</h2><button class="panel-close" type="button" data-close-panel aria-label="关闭">×</button></div>
+      <div class="panel-sheet-head"><h2 id="mapPanelTitle">我的动物岛</h2><button class="panel-close" type="button" data-close-panel aria-label="关闭">×</button></div>
+      <section id="island" aria-label="动物岛建设">
+        <div class="island-summary"><strong id="islandStars"></strong><span id="nextBuild"></span></div>
+        <div id="islandScene">
+          <div id="plots"></div>
+          <span id="islandFriend" class="sprite"></span>
+          <div id="garden"></div>
+        </div>
+        <div id="buildStatus" aria-live="polite"></div>
+        <div id="buildings" role="group" aria-label="岛上建筑"></div>
+      </section>
+      <h3>打卡小地图</h3>
       <div class="panel-grid">
         <div class="task-box">
           <div class="task-head"><span>🐕 今日任务</span><span id="taskBadge">0/6</span></div>
@@ -2803,6 +2996,14 @@
     <section class="panel-sheet">
       <div class="panel-sheet-head"><h2 id="settingsPanelTitle">⚙️ 冒险设置</h2><button class="panel-close" type="button" data-close-panel aria-label="关闭">×</button></div>
       <div class="settings-section">
+        <h3>练习难度</h3><p id="difficultyHelper"></p>
+        <div class="segmented" aria-label="选择难度">
+          <button type="button" data-difficulty="easy">🐾 启航</button>
+          <button type="button" class="is-active" data-difficulty="medium">🌈 巡航</button>
+          <button type="button" data-difficulty="hard">🏅 冲刺</button>
+        </div>
+      </div>
+      <div class="settings-section">
         <h3>运算方式</h3><p>综合模式会交替出现加法和减法。</p>
         <div class="segmented" aria-label="选择运算"><button type="button" class="is-active" data-mode="mix">🎲 混合</button><button type="button" data-mode="add">➕ 加法</button><button type="button" data-mode="sub">➖ 减法</button></div>
       </div>
@@ -2825,6 +3026,7 @@
         <div class="learning-metric"><b id="learningFirstTry">—</b><span>首次答对率</span></div>
         <div class="learning-metric"><b id="learningHints">0</b><span>使用提示</span></div>
       </div>
+      <p class="learning-intro" id="learningHelpDetail"></p>
       <section class="learning-section learning-today">
         <h3>今天怎么练</h3>
         <p class="learning-plan-status" id="learningPlanStatus">正在准备今天的均衡练习。</p>
@@ -2854,6 +3056,114 @@
   <script src="app-state.js"></script>
   <script src="learning-analytics.js"></script>
   <script src="adaptive-planner.js"></script>
+  <script>
+    (function () {
+      "use strict";
+
+      const landmarks = [
+        [1, "柴犬小屋"], [2, "萝卜田"], [3, "竹桥"], [5, "森林火车"],
+        [7, "游乐场"], [10, "灯塔"], [14, "恐龙岛"], [21, "太空基地"], [30, "数学城堡"]
+      ];
+      const decorations = [["🌻", "向日葵"], ["🌷", "郁金香"], ["🌲", "松树"], ["🍄", "蘑菇"]];
+      const key = "zuozuoAnimalIsland";
+
+      function createIsland(storage) {
+        const plots = document.querySelector("#plots");
+        const buildings = document.querySelector("#buildings");
+        const garden = document.querySelector("#garden");
+        const status = document.querySelector("#buildStatus");
+        let saved;
+        try { saved = JSON.parse(storage.getItem(key)); } catch { saved = null; }
+        const layout = Array.isArray(saved?.layout) ? saved.layout.slice(0, 9) : [];
+        const flowers = Array.isArray(saved?.flowers) ? saved.flowers.slice(0, 4) : [];
+        let selected = null;
+        let stars = 0;
+
+        function save() {
+          storage.setItem(key, JSON.stringify({ layout, flowers }));
+        }
+
+        function draw() {
+          const unlocked = landmarks.filter(([days]) => days <= stars).length;
+          const next = landmarks[unlocked];
+          document.querySelector("#islandStars").textContent = `★ ${stars} 颗建设星`;
+          document.querySelector("#nextBuild").textContent = next
+            ? `再打卡 ${next[0] - stars} 天解锁${next[1]}` : "所有建筑都解锁啦！";
+          document.querySelector("#islandTeaser").textContent = `★ ${stars} 颗建设星 · 打卡小地图`;
+          status.textContent = !stars ? "第一次打卡，就能建一座柴犬小屋。"
+            : selected !== null ? `给${landmarks[selected][1]}选个位置吧！`
+            : "选一座建筑搬家，或点小花换装饰。";
+          buildings.replaceChildren();
+          landmarks.forEach(([days, name], i) => {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.disabled = days > stars;
+            button.title = button.disabled ? `累计打卡 ${days} 天解锁${name}` : name;
+            button.setAttribute("aria-label", button.title);
+            button.setAttribute("aria-pressed", String(i === selected));
+            button.innerHTML = `<span class="sprite s${i + 3}"></span><small>${button.disabled ? days + "天" : name}</small>`;
+            button.onclick = () => {
+              selected = selected === i ? null : i;
+              draw();
+              buildings.children[i].focus({ preventScroll: true });
+            };
+            buildings.appendChild(button);
+          });
+          plots.replaceChildren();
+          for (let index = 0; index < 9; index += 1) {
+            const id = layout[index];
+            const occupied = Number.isInteger(id) && id >= 0 && id < unlocked;
+            const plot = document.createElement("button");
+            plot.type = "button";
+            plot.disabled = !occupied && selected === null;
+            plot.setAttribute("aria-label", `位置 ${index + 1}，${occupied ? landmarks[id][1] : "空地"}`);
+            if (occupied) plot.innerHTML = `<span class="sprite s${id + 3}"></span>`;
+            else if (selected !== null) plot.innerHTML = "<span class='build-here'>+</span>";
+            plot.onclick = () => {
+              if (selected === null) selected = id;
+              else {
+                const from = layout.indexOf(selected);
+                if (from !== -1) layout[from] = occupied ? id : null;
+                else if (occupied) layout[Array.from({ length: 9 }, (_, i) => i).find(i => layout[i] == null)] = id;
+                layout[index] = selected;
+                save();
+                selected = null;
+              }
+              draw();
+              plots.children[index].focus({ preventScroll: true });
+            };
+            plots.appendChild(plot);
+          }
+          garden.replaceChildren();
+          for (let i = 0; i < Math.min(stars, 4); i += 1) {
+            const button = document.createElement("button");
+            button.type = "button";
+            const choice = flowers[i] ?? i;
+            button.textContent = decorations[choice][0];
+            button.setAttribute("aria-label", `${decorations[choice][1]}，换一种装饰`);
+            button.onclick = () => {
+              flowers[i] = (choice + 1) % decorations.length;
+              save();
+              draw();
+              garden.children[i].focus({ preventScroll: true });
+            };
+            garden.appendChild(button);
+          }
+        }
+
+        function update(days, friend) {
+          stars = days;
+          document.querySelector("#islandFriend").className = "sprite s" + friend;
+          const available = landmarks.findIndex(([n], i) => n <= days && !layout.includes(i));
+          selected = available === -1 ? null : available;
+          draw();
+        }
+        return { update };
+      }
+
+      window.AnimalIsland = { createIsland, landmarks };
+    }());
+  </script>
   <script>
     const memoryStore = {};
     const storage = {
@@ -2898,12 +3208,13 @@
       getAllowedKinds,
       appendDigit
     } = window.MathProblemGenerator;
-    const { clampDailyGoal, resolveDailyTask } = window.MathAppState;
+    const { clampDailyGoal, resolveDailyTask, dailyIndex, nextSticker } = window.MathAppState;
     const {
       PROFICIENCY_LABELS,
       PROFICIENCY_ICONS,
       loadLearningProfile,
       saveLearningProfile,
+      noteUnfinishedRetry,
       recordLearningEvent,
       getLearningProfileSummary,
       getSkillDebugDetails,
@@ -2924,31 +3235,9 @@
     } = window.MathAdaptivePlanner;
 
     const missionCatalog = [
-      {
-        icon: "🐕",
-        title: "帮柴犬收集数学星星",
-        subtitle: "完成基础任务，柴犬会把新贴纸带回小地图。"
-      },
-      {
-        icon: "🐰",
-        title: "陪小兔跳过数字荷叶",
-        subtitle: "答对几道题，荷叶路就会亮起来。"
-      },
-      {
-        icon: "🐼",
-        title: "给熊猫修好算式竹桥",
-        subtitle: "找出神秘数，帮熊猫顺利过桥。"
-      },
-      {
-        icon: "🐱",
-        title: "帮小猫整理规律小鱼",
-        subtitle: "看清数字规律，小鱼队伍就排整齐。"
-      },
-      {
-        icon: "🦊",
-        title: "和小狐狸完成森林挑战",
-        subtitle: "完成后可以继续追加 5 题拿额外星星。"
-      }
+      { icon: "🐕", title: "柴犬送信", token: "💌", subtitle: "送完信，岛上的伙伴就能收到邀请啦。", finish: "信送到啦，伙伴们要来做客了！" },
+      { icon: "🐼", title: "熊猫搭桥", token: "🎋", subtitle: "一起铺好竹桥，帮熊猫过小河。", finish: "竹桥搭好了，熊猫过河啦！" },
+      { icon: "🐰", title: "小兔寻宝", token: "🧩", subtitle: "拼好藏宝图，跟着小兔找到宝箱。", finish: "宝箱打开啦，小兔找到了宝藏！" }
     ];
 
     const stickerCatalog = [
@@ -3003,6 +3292,9 @@
       learningSessionId: createSessionId(),
       learningEventCounter: 0,
       hintsUsed: 0,
+      manualHints: 0,
+      automaticHints: 0,
+      replaceOnDigit: false,
       maxHintLevelUsed: 0,
       problemCompleted: false,
       questionTiming: null
@@ -3012,6 +3304,7 @@
       problemText: document.querySelector("#problemText"),
       typePill: document.querySelector("#typePill"),
       input: document.querySelector("#answerInput"),
+      erase: document.querySelector("#eraseButton"),
       check: document.querySelector("#checkButton"),
       hint: document.querySelector("#hintButton"),
       feedback: document.querySelector("#feedback"),
@@ -3090,6 +3383,29 @@
       adaptiveDebugPlan: document.querySelector("#adaptiveDebugPlan")
     };
 
+    const island = AnimalIsland.createIsland(storage);
+    const exercise = document.querySelector("#exercise");
+    const restStop = document.querySelector("#restStop");
+    const finishButton = document.querySelector("#rewardFinish");
+    const dailyPrize = document.querySelector("#dailyPrize");
+    const journeys = document.querySelector("#journeys");
+    missionCatalog.forEach((mission, index) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.innerHTML = `<span class="sprite s${index}"></span><span>${mission.title}</span>`;
+      button.addEventListener("click", () => {
+        if (refreshDay() || state.task.done || state.rewardActive) return;
+        state.task.mission = index;
+        state.dailyMission = mission;
+        saveTask();
+        renderTask();
+        renderMission();
+        els.feedback.textContent = mission.subtitle;
+        keepExerciseVisible();
+      });
+      journeys.appendChild(button);
+    });
+
     function createSessionId() {
       if (window.crypto && typeof window.crypto.randomUUID === "function") {
         return window.crypto.randomUUID();
@@ -3103,7 +3419,7 @@
     }
 
     function canRunQuestionTimer() {
-      return document.visibilityState === "visible" && document.hasFocus() && !anyPanelOpen() && !state.rewardActive;
+      return document.visibilityState === "visible" && document.hasFocus() && !anyPanelOpen() && !state.rewardActive && !state.task.resting;
     }
 
     function pauseQuestionTimer() {
@@ -3119,10 +3435,10 @@
       timing.activeStartedAt = performance.now();
     }
 
-    function startQuestionTimer() {
+    function startQuestionTimer(retry) {
       state.questionTiming = {
-        wallStartedAt: Date.now(),
-        activeMilliseconds: 0,
+        wallStartedAt: retry?.wallStartedAt || Date.now(),
+        activeMilliseconds: retry?.activeMilliseconds || 0,
         activeStartedAt: null
       };
       resumeQuestionTimer();
@@ -3176,6 +3492,8 @@
         firstTryCorrect: state.attempts === 0,
         totalAttempts: state.attempts + 1,
         hintsUsed: state.hintsUsed,
+        manualHints: state.manualHints,
+        automaticHints: state.automaticHints,
         maxHintLevelUsed: state.maxHintLevelUsed,
         finalCorrect: true,
         responseTimeSeconds: timing.responseTimeSeconds,
@@ -3242,14 +3560,22 @@
     }
 
     function renderAdaptivePlanSummary() {
-      const summary = summarizeAdaptivePlan(state.adaptivePlan);
+      // Keep the base task separate from optional practice and settings changes.
+      const plan = state.adaptivePlan;
+      const remaining = Math.max(0, state.task.goal - state.task.done);
+      const items = (state.task.practiceLog || []).slice(0, state.task.goal)
+        .concat(plan.items.slice(plan.currentIndex, plan.currentIndex + remaining));
+      const summary = summarizeAdaptivePlan({
+        items, adaptiveShare: Math.max(0, ...items.map(item => item.adaptiveShare ?? plan.adaptiveShare))
+      });
       els.learningPlanWarmup.textContent = summary.counts.warmup || 0;
       els.learningPlanCore.textContent = summary.counts.core || 0;
       els.learningPlanReview.textContent = summary.counts.review || 0;
       els.learningPlanChallenge.textContent = summary.counts.challenge || 0;
       els.learningPlanStatus.textContent = summary.personalized
-        ? `今天共 ${state.adaptivePlan.targetCount} 题，学习记录已参与今天的安排。`
+        ? `今天共 ${state.task.goal} 题，学习记录已参与今天的安排。`
         : "今天以均衡练习为主，随着练习积累会逐渐更懂佐佐。";
+      if (items.length < state.task.goal) els.learningPlanStatus.textContent += " 仅列出有安排记录的题目。";
 
       els.learningPlanFocus.innerHTML = "";
       summary.focusSkills.forEach((skill) => {
@@ -3259,7 +3585,8 @@
       });
 
       els.learningPlanObservations.innerHTML = "";
-      summary.observations.forEach((text) => {
+      els.learningPlanObservations.hidden = !summary.personalized;
+      if (summary.personalized) summary.observations.forEach((text) => {
         const item = document.createElement("li");
         item.textContent = text;
         els.learningPlanObservations.appendChild(item);
@@ -3295,6 +3622,11 @@
       els.learningQuestions.textContent = recent.questionsCompleted;
       els.learningFirstTry.textContent = formatLearningPercent(recent.firstTryCorrectRate, recent.questionsCompleted > 0);
       els.learningHints.textContent = recent.hintsUsed;
+      const unknownHints = recent.hintsUsed - recent.manualHints - recent.automaticHints;
+      document.querySelector("#learningHelpDetail").textContent =
+        `近 7 天已完成题目中，主动查看提示 ${recent.manualHints} 次，答错后自动提示 ${recent.automaticHints} 次。` +
+        (unknownHints > 0 ? `另有 ${unknownHints} 次旧提示未区分来源。` : "") +
+        (recent.unfinished ? `另有 ${recent.unfinished} 题答错后尚未完成，未计入首次答对率和熟练度。` : "");
       renderAdaptivePlanSummary();
       renderLearningSkillList(els.learningStrong, summary.categories.strong, "积累更多跨日练习后，会在这里显示稳定掌握的技能。");
       renderLearningSkillList(els.learningGrowing, summary.categories.growing, "目前还没有足够数据形成这一判断。");
@@ -3351,9 +3683,11 @@
 
     function openPanel(panel, trigger) {
       pauseQuestionTimer();
+      els.miniCelebration.classList.remove("is-visible");
       panelReturnFocus = trigger || document.activeElement;
       panel.hidden = false;
       panel.classList.add("is-visible");
+      panel.querySelector(".panel-sheet").scrollTop = 0;
       window.requestAnimationFrame(() => {
         const focusTarget = panel.querySelector("[data-close-panel], button, input");
         if (focusTarget) focusTarget.focus();
@@ -3385,22 +3719,6 @@
       return `${year}-${month}-${day}`;
     }
 
-    function stableIndex(seed, size) {
-      let total = 0;
-      for (let i = 0; i < seed.length; i += 1) {
-        total += seed.charCodeAt(i) * (i + 1);
-      }
-      return total % size;
-    }
-
-    function getTodayMission() {
-      return missionCatalog[stableIndex(todayKey(), missionCatalog.length)];
-    }
-
-    function getTodaySticker() {
-      return stickerCatalog[stableIndex(todayKey(), stickerCatalog.length)];
-    }
-
     function loadTask() {
       const taskVersion = storage.getItem("zuozuoTaskVersion");
       const savedGoal = taskVersion === "2"
@@ -3411,9 +3729,10 @@
       state.checkins = JSON.parse(storage.getItem("zuozuoCheckins") || "[]");
       state.stickers = JSON.parse(storage.getItem("zuozuoStickers") || "[]");
       state.streakRewards = JSON.parse(storage.getItem("zuozuoStreakRewards") || "{}");
-      state.dailyMission = getTodayMission();
-
       state.task = resolveDailyTask(date, savedGoal, saved);
+      if (!missionCatalog[state.task.mission]) state.task.mission = dailyIndex(date, missionCatalog.length);
+      state.dailyMission = missionCatalog[state.task.mission];
+      state.task.practiceLog ||= [];
 
       els.taskGoalInput.value = state.task.goal;
       if (state.task.done >= state.task.goal) {
@@ -3451,6 +3770,11 @@
     }
 
     function restoreAdaptivePlanSettings() {
+      const preference = storage.getItem("zuozuoDifficulty");
+      if (Object.hasOwn(difficultySettings, preference)) {
+        state.difficulty = preference;
+        syncActiveSettingButtons();
+      }
       const saved = readCurrentAdaptivePlan(storage);
       if (!saved || saved.dateKey !== todayKey() || saved.dailyGoal !== state.task.goal || isPlanComplete(saved)) return;
       const settings = saved.settings || {};
@@ -3491,49 +3815,70 @@
     function completeCurrentAdaptiveProblem() {
       const problemId = state.problem && state.problem.metadata.adaptiveProblemId;
       if (!problemId || !state.adaptivePlan) return;
+      const item = state.adaptivePlan.items[state.adaptivePlan.currentIndex];
+      if (state.task.done < state.task.goal) {
+        const { selectionNote, adaptiveApplied } = state.problem.metadata;
+        state.task.practiceLog.push({
+          selectionRole: item.selectionRole, selectedSkillTag: item.selectedSkillTag,
+          adaptiveShare: state.adaptivePlan.adaptiveShare,
+          problem: { metadata: { selectionNote, adaptiveApplied } }
+        });
+      }
+      delete item.retry;
       markCurrentPlanProblemCompleted(state.adaptivePlan, problemId);
       saveCurrentAdaptivePlan(storage, state.adaptivePlan);
     }
 
-    function makeProblem() {
-      const plan = ensureAdaptivePlan();
-      return getCurrentPlanProblem(plan);
+    const touchInput = navigator.maxTouchPoints > 0;
+    const exercisePanel = els.problemText.parentElement;
+    function keepExerciseVisible() {
+      if (anyPanelOpen() || state.rewardActive || state.task.resting) return;
+      const top = exercisePanel.getBoundingClientRect().top;
+      const bottom = (state.maxHintLevelUsed ? els.hintBox : els.pad).getBoundingClientRect().bottom;
+      const height = window.visualViewport?.height || window.innerHeight;
+      if (top < 0 || bottom > height) {
+        const margin = Math.max(6, Math.min(86, height - (bottom - top) - 8));
+        window.scrollBy(0, top - margin);
+      }
     }
 
     function nextProblem() {
-      let next = makeProblem();
-      const current = state.problem;
-
-      for (let i = 0; current && i < 8; i += 1) {
-        const same = next.prompt === current.prompt;
-        if (!same) break;
-        next = makeProblem();
-      }
+      const plan = ensureAdaptivePlan();
+      const next = getCurrentPlanProblem(plan);
+      const retry = plan.items[plan.currentIndex].retry;
+      const continuing = Boolean(state.problem || retry);
 
       state.problem = next;
-      state.attempts = 0;
-      state.hintsUsed = 0;
-      state.maxHintLevelUsed = 0;
+      state.attempts = retry?.attempts || 0;
+      state.replaceOnDigit = false;
+      state.manualHints = retry?.manualHints || 0;
+      state.automaticHints = retry?.automaticHints || 0;
+      state.hintsUsed = state.manualHints + state.automaticHints;
+      state.maxHintLevelUsed = retry?.level || 0;
       state.problemCompleted = false;
-      els.typePill.textContent = `${difficultySettings[state.difficulty].label} · ${kindLabels[next.kind]}`;
-      els.problemText.className = `problem ${["story", "pattern", "group", "chain", "compare"].includes(next.kind) ? next.kind : ""}`;
+      els.typePill.textContent = kindLabels[next.kind];
+      els.problemText.className = `problem ${next.kind}`;
       els.problemText.innerHTML = next.html;
       els.input.value = "";
-      els.input.setAttribute("inputmode", next.answerType === "symbol" ? "text" : "numeric");
+      els.input.inputMode = touchInput ? "none" : next.answerType === "symbol" ? "text" : "numeric";
       els.feedback.className = "feedback";
       els.feedback.textContent = "这一题是多少？";
       els.hintBox.classList.remove("is-visible");
       delete els.hintBox.dataset.level;
       renderPad();
+      if (retry) renderHint(getProgressiveHint(next, retry.level));
       const panelIsOpen = anyPanelOpen();
-      if (!panelIsOpen && !state.rewardActive) {
+      if (!touchInput && !panelIsOpen && !state.rewardActive && !state.task.resting) {
         els.input.focus({ preventScroll: true });
       }
-      startQuestionTimer();
+      if (continuing) keepExerciseVisible();
+      startQuestionTimer(retry);
     }
 
     function renderPad() {
       els.pad.innerHTML = "";
+      els.erase.hidden = state.problem.answerType === "symbol";
+      els.pad.classList.toggle("symbols", els.erase.hidden);
       const choices = state.problem && state.problem.answerType === "symbol"
         ? [">", "=", "<"]
         : [1, 2, 3, 4, 5, 6, 7, 8, 9, 0];
@@ -3543,33 +3888,18 @@
         button.type = "button";
         button.textContent = choice;
         button.addEventListener("click", () => {
+          if (state.problemCompleted || refreshDay()) return;
           if (state.problem.answerType === "symbol") {
             els.input.value = choice;
-            return;
+          } else {
+            els.input.value = appendDigit(state.replaceOnDigit ? "" : els.input.value, choice, MAX_NUMBER);
           }
-          els.input.value = appendDigit(els.input.value, choice, MAX_NUMBER);
+          state.replaceOnDigit = false;
+          if (exercisePanel.getBoundingClientRect().top < 0) keepExerciseVisible();
         });
         els.pad.appendChild(button);
       });
 
-      if (state.problem.answerType === "number") {
-        const erase = document.createElement("button");
-        erase.type = "button";
-        erase.className = "pad-action";
-        erase.textContent = "⌫";
-        erase.setAttribute("aria-label", "删除一个数字");
-        erase.addEventListener("click", () => {
-          els.input.value = els.input.value.slice(0, -1);
-        });
-        els.pad.appendChild(erase);
-      }
-
-      const confirm = document.createElement("button");
-      confirm.type = "button";
-      confirm.className = "pad-confirm";
-      confirm.textContent = "确认";
-      confirm.addEventListener("click", checkAnswer);
-      els.pad.appendChild(confirm);
     }
 
     function renderStats() {
@@ -3589,19 +3919,43 @@
 
     function renderTask() {
       const done = Math.min(state.task.done, state.task.goal);
+      const mission = state.dailyMission;
+      const complete = done >= state.task.goal;
+      exercise.hidden = Boolean(state.task.resting);
+      restStop.hidden = !state.task.resting;
+      journeys.hidden = complete;
+      document.querySelector("#journeyTitle").textContent = complete
+        ? mission.title + " · 已完成" : done ? mission.title + " · " + done + " / " + state.task.goal : "今天和谁去冒险？";
+      [...journeys.children].forEach((button, index) => {
+        button.setAttribute("aria-pressed", String(index === state.task.mission));
+        button.hidden = done > 0 && index !== state.task.mission;
+        button.disabled = done > 0;
+        const label = button.lastElementChild;
+        label.className = done ? "route-steps" : "";
+        if (!done) label.textContent = missionCatalog[index].title;
+        else if (!button.hidden) {
+          label.innerHTML = Array.from({ length: state.task.goal }, (_, i) =>
+            `<i class="${i < done ? "lit" : ""}">${mission.token}</i>`).join("");
+        }
+      });
+      journeys.classList.toggle("started", done > 0);
+      document.querySelector("#restFriend").className = "sprite s" + state.task.mission;
+      document.querySelector("#restMessage").textContent = mission.finish + " 明天再来一起玩吧。";
       const percent = Math.round((done / state.task.goal) * 100);
       els.taskBadge.textContent = `${done}/${state.task.goal}`;
       els.taskProgress.style.width = `${percent}%`;
       els.quickTaskBadge.textContent = `${done}/${state.task.goal}`;
+      document.querySelector("#practiceCount").textContent = done < state.task.goal
+        ? `今日 ${done}/${state.task.goal}` : "今日已完成";
       els.quickTaskProgress.style.width = `${percent}%`;
       const bonusDone = Math.min(state.task.bonusDone, 5);
       els.bonusBadge.textContent = `${bonusDone}/5`;
       els.taskText.textContent = done >= state.task.goal
-        ? "基础任务完成，今天的动物贴纸已经加入小地图。"
+        ? "基础任务完成，今天的打卡已点亮。"
         : `今天再答对 ${state.task.goal - done} 题，就能完成打卡。`;
       els.quickTaskText.textContent = done >= state.task.goal
-        ? "基础任务完成啦，去小地图看看新贴纸。"
-        : `${state.dailyMission.icon} ${state.dailyMission.title}`;
+        ? "建设星已点亮，去岛上看看吧！"
+        : mission.subtitle;
       els.bonusText.textContent = done >= state.task.goal
         ? (bonusDone >= 5 ? "追加挑战完成，额外星星到手。" : "还可以追加挑战，继续答对 5 题。")
         : "基础任务完成后，会开启额外 5 题挑战。";
@@ -3611,14 +3965,13 @@
       els.missionIcon.textContent = state.dailyMission.icon;
       els.missionTitle.textContent = state.dailyMission.title;
       els.missionSubtitle.textContent = state.dailyMission.subtitle;
+      island.update(getCheckinSet().size, state.task.mission);
     }
 
     function unlockTodaySticker() {
       if (state.task.stickerAwarded) return null;
-      const sticker = getTodaySticker();
-      if (!state.stickers.includes(sticker.id)) {
-        state.stickers.push(sticker.id);
-      }
+      const sticker = nextSticker(todayKey(), stickerCatalog, state.stickers);
+      if (sticker) state.stickers.push(sticker.id);
       state.task.stickerAwarded = true;
       renderCollection();
       return sticker;
@@ -3659,6 +4012,7 @@
       const done = getCheckinSet();
       let cursor = new Date();
       let streak = 0;
+      if (!done.has(dateKey(cursor))) cursor = addDays(cursor, -1);
 
       while (done.has(dateKey(cursor))) {
         streak += 1;
@@ -3780,11 +4134,11 @@
     }
 
     function checkAnswer() {
-      if (state.problemCompleted) return;
+      if (refreshDay() || state.problemCompleted || state.rewardActive || state.task.resting) return;
       const raw = els.input.value.trim();
       if (raw === "") {
         els.feedback.className = "feedback try";
-        els.feedback.textContent = "先选一个数字。";
+        els.feedback.textContent = state.problem.answerType === "symbol" ? "先选一个符号。" : "先选一个数字。";
         return;
       }
 
@@ -3822,7 +4176,9 @@
         els.feedback.className = "feedback good";
         els.feedback.textContent = `${pickEncouragement()} 加 ${points} 分。`;
         handleCorrectAnswerRewards();
-        window.setTimeout(nextProblem, 700);
+        window.setTimeout(() => {
+          if (state.problemCompleted && !refreshDay()) nextProblem();
+        }, 700);
         return;
       }
 
@@ -3832,15 +4188,22 @@
       renderStats();
       els.feedback.className = "feedback try";
       els.feedback.textContent = "差一点，再想一想。";
-      showHint();
-      els.input.select();
+      state.replaceOnDigit = true;
+      if (state.attempts === 1) {
+        noteUnfinishedRetry(state.learningProfile, todayKey(), state.problem.metadata.adaptiveProblemId);
+        saveLearningProfile(storage, state.learningProfile);
+      }
+      showHint(false);
+      if (!touchInput) els.input.select();
     }
 
     function showMiniCelebration() {
       els.miniCelebrationTitle.textContent = "连续答对 5 题！";
       els.miniCelebrationText.textContent = "柴犬队长为你点亮一颗连对星星。";
       els.miniCelebration.classList.remove("is-visible");
-      window.setTimeout(() => els.miniCelebration.classList.add("is-visible"), 20);
+      window.setTimeout(() => {
+        if (!state.rewardActive && !anyPanelOpen()) els.miniCelebration.classList.add("is-visible");
+      }, 20);
       window.setTimeout(() => els.miniCelebration.classList.remove("is-visible"), 2850);
     }
 
@@ -3856,11 +4219,13 @@
 
       if (state.task.done >= state.task.goal && !state.task.rewarded) {
         state.task.rewarded = true;
+        state.task.resting = true;
         const checkinStreak = markTodayComplete();
         const sticker = unlockTodaySticker();
+        renderMission();
         events.push({ type: "daily", sticker });
         const milestone = [10, 5, 3].find((days) => (
-          checkinStreak >= days && !state.streakRewards[`${todayKey()}-${days}`]
+          checkinStreak === days && !state.streakRewards[`${todayKey()}-${days}`]
         ));
         if (milestone) {
           state.streakRewards[`${todayKey()}-${milestone}`] = true;
@@ -3911,9 +4276,30 @@
         return;
       }
 
+      if (anyPanelOpen()) closePanels();
       pauseQuestionTimer();
       state.rewardActive = true;
+      els.miniCelebration.classList.remove("is-visible");
       els.reward.dataset.reward = type;
+      const daily = type === "daily" || type === "streak";
+      const stage = els.reward.querySelector(".reward-stage");
+      stage.classList.toggle("island-party", daily);
+      stage.querySelectorAll(".sprite").forEach(sprite => sprite.remove());
+      finishButton.hidden = !daily;
+      dailyPrize.hidden = !daily;
+      els.rewardClose.textContent = daily ? "再挑战一下" : "继续练习";
+      if (daily) {
+        for (const offset of [2, 0, 1]) {
+          const friend = document.createElement("span");
+          friend.className = "sprite s" + (state.task.mission + offset) % 3;
+          if (!offset) friend.classList.add("lead");
+          stage.appendChild(friend);
+        }
+        const days = getCheckinSet().size;
+        const unlocked = AnimalIsland.landmarks.find(([n]) => n === days);
+        dailyPrize.textContent = `连续打卡 ${computeCurrentStreak()} 天 · 建设星 +1` +
+          (unlocked ? ` · 解锁${unlocked[1]}` : ` · 累计 ${days} 颗`);
+      }
 
       if (type === "streak") {
         const names = {
@@ -3933,7 +4319,7 @@
         els.rewardTitle.textContent = "追加挑战完成！";
         els.rewardText.textContent = "森林小地图亮起额外星星，佐佐今天还多完成了 5 题。";
       } else {
-        els.rewardTitle.textContent = "今日任务完成！";
+        els.rewardTitle.textContent = state.dailyMission.finish;
         els.rewardText.textContent = sticker
           ? `${sticker.name}贴纸加入小地图，柴犬和朋友们一起庆祝今天的数学打卡。`
           : "柴犬、兔子和熊猫一起跳舞，庆祝佐佐完成今天的数学打卡。";
@@ -3945,6 +4331,7 @@
       }
 
       els.reward.classList.add("is-visible");
+      (daily ? finishButton : els.rewardClose).focus({ preventScroll: true });
       makeConfetti();
     }
 
@@ -3957,7 +4344,7 @@
         piece.style.background = colors[randomInt(0, colors.length - 1)];
         piece.style.animationDelay = `${Math.random() * 0.45}s`;
         piece.style.transform = `rotate(${randomInt(0, 180)}deg)`;
-        document.body.appendChild(piece);
+        els.reward.appendChild(piece);
         window.setTimeout(() => piece.remove(), 4800);
       }
     }
@@ -4017,14 +4404,32 @@
       return guide;
     }
 
-    function showHint() {
-      const p = state.problem;
-      els.hintDots.innerHTML = "";
-      const hint = getProgressiveHint(p, state.attempts || 1);
+    function showHint(manual) {
+      if (refreshDay() || state.problemCompleted || state.rewardActive) return;
+      const hint = getProgressiveHint(state.problem, state.maxHintLevelUsed + 1);
       if (hint.level > state.maxHintLevelUsed) {
+        if (manual) state.manualHints += 1;
+        else state.automaticHints += 1;
         state.hintsUsed += 1;
         state.maxHintLevelUsed = hint.level;
       }
+      const plan = state.adaptivePlan;
+      pauseQuestionTimer();
+      plan.items[plan.currentIndex].retry = {
+        attempts: state.attempts, manualHints: state.manualHints,
+        automaticHints: state.automaticHints, level: state.maxHintLevelUsed,
+        activeMilliseconds: state.questionTiming.activeMilliseconds,
+        wallStartedAt: state.questionTiming.wallStartedAt
+      };
+      resumeQuestionTimer();
+      saveCurrentAdaptivePlan(storage, plan);
+      renderHint(hint);
+      keepExerciseVisible();
+    }
+
+    function renderHint(hint) {
+      const p = state.problem;
+      els.hintDots.innerHTML = "";
       els.hintBox.dataset.level = String(hint.level);
       els.hintTitle.textContent = hint.text;
 
@@ -4048,11 +4453,16 @@
     }
 
     els.check.addEventListener("click", checkAnswer);
-    els.hint.addEventListener("click", showHint);
+    els.hint.addEventListener("click", () => showHint(true));
+    els.erase.addEventListener("click", () => {
+      state.replaceOnDigit = false;
+      els.input.value = els.input.value.slice(0, -1);
+    });
     els.input.addEventListener("keydown", (event) => {
       if (event.key === "Enter") checkAnswer();
     });
     els.input.addEventListener("input", () => {
+      state.replaceOnDigit = false;
       if (!state.problem || state.problem.answerType !== "number") return;
       const digits = els.input.value.replace(/\D/g, "").slice(0, 3);
       els.input.value = [...digits].reduce(
@@ -4060,9 +4470,30 @@
         ""
       );
     });
+    function continuePractice() {
+      if (refreshDay()) return;
+      state.task.resting = false;
+      saveTask();
+      renderTask();
+      if (state.problemCompleted) nextProblem();
+      keepExerciseVisible();
+      resumeQuestionTimer();
+    }
+    function visitIsland() {
+      if (anyPanelOpen()) closePanels();
+      openPanel(els.mapPanel, document.querySelector("#visitIsland"));
+    }
+    document.querySelector("#visitIsland").addEventListener("click", visitIsland);
+    document.querySelector("#playMore").addEventListener("click", continuePractice);
+    finishButton.addEventListener("click", () => {
+      els.reward.classList.remove("is-visible");
+      state.rewardActive = false;
+      visitIsland();
+    });
     els.rewardClose.addEventListener("click", () => {
       els.reward.classList.remove("is-visible");
       state.rewardActive = false;
+      if (state.task.resting) continuePractice();
       const nextReward = state.rewardQueue.shift();
       if (nextReward) {
         window.setTimeout(() => showReward(
@@ -4073,7 +4504,8 @@
         ), 120);
         return;
       }
-      els.input.focus({ preventScroll: true });
+      if (!touchInput) els.input.focus({ preventScroll: true });
+      keepExerciseVisible();
       resumeQuestionTimer();
     });
     els.openMap.addEventListener("click", () => openPanel(els.mapPanel, els.openMap));
@@ -4093,17 +4525,40 @@
     document.addEventListener("keydown", (event) => {
       if (event.key === "Escape") closePanels();
     });
+    function refreshDay() {
+      if (state.task.date === todayKey()) return false;
+      els.reward.classList.remove("is-visible");
+      state.rewardActive = false;
+      state.rewardQueue = [];
+      loadTask();
+      state.adaptivePlan = null;
+      nextProblem();
+      if (!els.learningPanel.hidden) renderLearningReport();
+      return true;
+    }
+
+    function resumePractice() {
+      refreshDay();
+      resumeQuestionTimer();
+    }
+
+    window.addEventListener("resize", () => {
+      if (touchInput && window.scrollY > 0 && els.pad.getBoundingClientRect().bottom > 0) {
+        requestAnimationFrame(keepExerciseVisible);
+      }
+    });
     document.addEventListener("visibilitychange", () => {
       if (document.visibilityState === "hidden") pauseQuestionTimer();
-      else resumeQuestionTimer();
+      else resumePractice();
     });
     window.addEventListener("blur", pauseQuestionTimer);
-    window.addEventListener("focus", resumeQuestionTimer);
+    window.addEventListener("focus", resumePractice);
     els.saveTask.addEventListener("click", () => {
-      const nextGoal = Math.max(5, Math.min(20, Number(els.taskGoalInput.value) || 6));
+      if (refreshDay()) return;
+      const nextGoal = clampDailyGoal(els.taskGoalInput.value);
       const goalChanged = nextGoal !== state.task.goal;
       state.task.goal = nextGoal;
-      state.task.rewarded = state.task.done >= nextGoal ? state.task.rewarded : false;
+      if (nextGoal > state.task.done) state.task.resting = false;
       els.taskGoalInput.value = nextGoal;
       saveTask();
       renderTask();
@@ -4120,6 +4575,7 @@
 
     els.modeButtons.forEach((button) => {
       button.addEventListener("click", () => {
+        if (state.mode === button.dataset.mode) return;
         state.mode = button.dataset.mode;
         const allowedKinds = getAllowedKinds(state.difficulty, state.mode);
         if (state.kind !== "mix" && !allowedKinds.includes(state.kind)) {
@@ -4137,7 +4593,9 @@
 
     els.difficultyButtons.forEach((button) => {
       button.addEventListener("click", () => {
+        if (state.difficulty === button.dataset.difficulty) return;
         state.difficulty = button.dataset.difficulty;
+        storage.setItem("zuozuoDifficulty", state.difficulty);
         state.max = difficultySettings[state.difficulty].max;
         if (state.kind !== "mix" && !getAllowedKinds(state.difficulty, state.mode).includes(state.kind)) {
           state.kind = "mix";
@@ -4154,7 +4612,7 @@
 
     els.kindButtons.forEach((button) => {
       button.addEventListener("click", () => {
-        if (button.disabled) return;
+        if (button.disabled || state.kind === button.dataset.kind) return;
         state.kind = button.dataset.kind;
         els.kindButtons.forEach((item) => {
           item.classList.toggle("is-active", item === button);
